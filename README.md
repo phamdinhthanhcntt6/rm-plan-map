@@ -1,4 +1,4 @@
-# Map luồng: Danh sách khách → Customer 360
+# Tiến độ luồng Danh sách khách → Customer 360
 
 Trang xem: https://phamdinhthanhcntt6.github.io/rm-plan-map/
 

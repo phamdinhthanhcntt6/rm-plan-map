@@ -2,261 +2,232 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<title>Map luồng: Danh sách khách → Customer 360</title>
+<title>Tiến độ: Danh sách khách → Customer 360</title>
 <style>
-:root{--ink:#333;--mute:#5f5f5f;--line:#d6d6d6}
+:root{--ink:#26292e;--mute:#62666d;--line:#e2e4e8;--soft:#f6f7f9;
+  --y:#2f7d4f;--yb:#e6f3eb;--d:#1f6fb2;--db:#e5eff9;--p:#a3670a;--pb:#fcf1dc;--n:#b8403f;--nb:#fbe8e7}
 *{box-sizing:border-box}
-body{margin:0;background:#fcfcfc;color:var(--ink);font:15px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-main{width:1440px;margin:0 auto;padding:14px 20px 28px}
-header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-header p{margin:0;color:var(--mute)}
-#all{font:inherit;background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px 12px;cursor:pointer}
-.map{position:relative;display:grid;grid-template-columns:1fr 160px 1fr;gap:44px;align-items:center;margin-top:20px}
-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-path{fill:none;stroke-width:2}
-.root{position:relative;background:#333;color:#fff;border-radius:14px;padding:18px 12px;text-align:center}
-.root h1{margin:0;font-size:19px;line-height:1.3}
-.root small{display:block;margin-top:6px;font-size:13px;color:#ddd}
-.side{position:relative;display:flex;flex-direction:column;gap:22px}
-.branch{display:flex;align-items:center;gap:40px}
-.left .branch{flex-direction:row-reverse}
-h2{flex:0 0 168px;margin:0;font-size:15px;line-height:1.3;text-align:center;padding:10px 8px;border-radius:10px;background:var(--c);color:#fff}
-h2 small{display:block;margin-top:2px;font-size:13px;font-weight:400;opacity:.92}
-.leaves{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
-details{background:#fff;border:1px solid var(--line);border-radius:8px}
-summary{list-style:none;cursor:pointer;padding:6px 12px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-summary::-webkit-details-marker{display:none}
-summary b{font-weight:600;color:var(--c);margin-right:6px}
-summary small{font-size:13px;color:var(--c);white-space:nowrap}
-summary>span::before{content:'+';display:inline-block;width:16px;color:var(--c)}
-details[open] summary>span::before{content:'−'}
-details:hover,details[open]{border-color:var(--c)}
-summary:focus-visible,#all:focus-visible{outline:2px solid #3b57c9;outline-offset:2px}
-details>div{padding:2px 12px 10px;color:var(--mute)}
-p{margin:0}
-.meta{margin-bottom:6px}
-.meta p+p{margin-top:3px}
-.meta b,.next b{color:var(--ink);font-weight:600}
-ol{margin:0;padding-left:22px}
-li+li{margin-top:6px}
-li .res{display:block;color:var(--c)}
-li .res::before{content:'→ '}
-.next{margin-top:8px}
+body{margin:0;background:#fafbfc;color:var(--ink);font:15px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{width:1280px;margin:0 auto;padding:28px 0 48px}
+h1{margin:0;font-size:24px;line-height:1.25}
+.sub{margin:6px 0 0;color:var(--mute)}
+code{font:13px ui-monospace,Menlo,monospace;background:var(--soft);padding:1px 4px;border-radius:4px}
+
+.top{display:grid;grid-template-columns:1fr 360px;gap:20px;margin-top:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px}
+.overall{padding:18px 20px}
+.nums{display:flex;gap:28px;margin-top:12px}
+.nums div{display:flex;flex-direction:column}
+.nums b{font-size:28px;line-height:1.1}
+.nums span{color:var(--mute);font-size:14px}
+.nums .y b{color:var(--y)}.nums .p b{color:var(--p)}.nums .n b{color:var(--n)}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--nb)}
+.bar i{display:block}.bar .y{background:var(--y)}.bar .p{background:#e0a43a}
+.bar.sm{height:6px;border-radius:3px}
+.how{padding:16px 18px;font-size:14px;color:var(--mute)}
+.how b{color:var(--ink)}
+.how p{margin:0}.how p+p{margin-top:8px}
+.how .btns{display:flex;gap:8px;margin-top:12px}
+
+button{font:inherit;font-size:14px;background:#fff;border:1px solid #cfd3d9;border-radius:6px;padding:5px 11px;cursor:pointer;color:var(--ink)}
+button:hover{border-color:#9aa0a8}
+button:focus-visible,input:focus-visible{outline:2px solid #3b57c9;outline-offset:2px}
+
+.stages{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:20px}
+.stages a{display:block;text-decoration:none;color:inherit;padding:12px 14px;border-top:4px solid var(--c)}
+.stages a:hover{border-color:var(--c)}
+.stages h3{margin:0;font-size:15px}
+.stages p{margin:2px 0 8px;font-size:13px;color:var(--mute)}
+.stages .cnt{margin-top:6px;font-size:13px;color:var(--mute)}
+
+.tools{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;margin-top:22px;padding:10px 0;background:#fafbfcee;backdrop-filter:blur(4px)}
+.tools .lbl{color:var(--mute);margin-right:4px}
+.tools button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+
+section.stage{margin-top:26px}
+section.stage>header{display:flex;align-items:baseline;gap:12px;padding-bottom:8px;border-bottom:2px solid var(--c)}
+section.stage>header h2{margin:0;font-size:19px;color:var(--c)}
+section.stage>header p{margin:0;color:var(--mute)}
+section.stage>header .cnt{margin-left:auto;font-size:14px;color:var(--mute)}
+
+.story{margin-top:14px;overflow:hidden}
+.story>header{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--soft);border-bottom:1px solid var(--line)}
+.story .id{font-weight:700;color:var(--c)}
+.story h4{margin:0;font-size:16px}
+.story .pain{color:var(--mute);font-size:14px}
+.tag{font-size:12px;font-weight:600;padding:2px 7px;border-radius:10px;background:#fff;border:1px solid #d4d7dc;color:var(--mute);white-space:nowrap}
+.pills{margin-left:auto;display:flex;gap:5px}
+
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;font-weight:600;color:var(--mute);text-align:left;padding:7px 12px;border-bottom:1px solid var(--line)}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14.5px}
+tr:last-child td{border-bottom:0}
+td.chk{width:40px;text-align:center}
+td.chk input{width:16px;height:16px;margin:2px 0 0;accent-color:var(--y);cursor:pointer}
+td.chk input:disabled{cursor:default}
+td.num{width:28px;color:var(--mute)}
+td.step{width:290px;font-weight:500}
+td.st{width:104px}
+td.has{width:340px;color:#3d4148}
+td.miss{color:#3d4148}
+td .dash{color:#b3b7bd}
+tr.d td.step{color:var(--mute)}
+tr.d td.miss{text-decoration:line-through;color:#9aa0a8}
+
+.pill{display:inline-block;font-size:12px;font-weight:600;line-height:1;padding:4px 8px;border-radius:5px;white-space:nowrap}
+.pill.y{color:var(--y);background:var(--yb)}.pill.d{color:var(--d);background:var(--db)}
+.pill.p{color:var(--p);background:var(--pb)}.pill.n{color:var(--n);background:var(--nb)}
+
+body[data-show] tbody tr:not(.hit){display:none}
+body[data-show] .story.none,body[data-show] section.stage.none{display:none}
 .s1{--c:#3b57c9}.s2{--c:#2f7d4f}.s3{--c:#7a4bb0}.s4{--c:#a8501e}.s5{--c:#4a5a6a}
-.flows{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
-.flows div{background:#fff;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:8px;padding:10px 14px}
-.flows b{color:var(--c)}
-.y{--st:#2f7d4f;--bg:#e8f4ec}.p{--st:#a86a00;--bg:#fdf3de}.n{--st:#b8403f;--bg:#fbe9e8}
-.st{display:inline-block;font-size:12px;font-weight:600;line-height:1;padding:3px 6px;border-radius:4px;color:var(--st);background:var(--bg);margin-right:6px;vertical-align:1px}
-li .now{display:block;margin-top:3px;padding:4px 8px;border-left:3px solid var(--st);background:var(--bg);color:#444;font-size:14px}
-li .now code{font:12.5px ui-monospace,Menlo,monospace;color:#555}
-.cnt{display:inline-flex;gap:4px;margin-left:8px}
-.cnt i{font-style:normal;font-size:12px;font-weight:600;padding:1px 6px;border-radius:9px;color:var(--st);background:var(--bg)}
-h2 .bar{display:flex;height:6px;border-radius:3px;overflow:hidden;margin:6px 4px 0;background:#fff3}
-h2 .bar span{background:#fff}h2 .bar span.p{background:#fff9}
-.legend{display:flex;align-items:center;gap:18px;margin-top:10px;color:var(--mute)}
-.legend .tot{color:var(--ink);font-weight:600}
-.legend button{font:inherit;font-size:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:3px 10px;cursor:pointer;color:var(--ink)}
-.legend button[aria-pressed=true]{border-color:var(--ink);background:#333;color:#fff}
-body[data-show] li:not(.hit){display:none}
-.d{--st:#1f6fb2;--bg:#e6f0fa}
-li.d>.st{text-decoration:none}
-.tick{display:inline-flex;vertical-align:-2px;margin-right:6px;cursor:pointer}
-.tick input{width:15px;height:15px;margin:0;accent-color:#2f7d4f;cursor:pointer}
-.tick input:disabled{cursor:default}
-li.d .now{opacity:.6}
-.sync{margin-left:auto;display:flex;gap:8px}
-.legend .sync button{border-radius:6px}
-.hint{margin:8px 0 0;color:var(--mute);font-size:14px}
-.hint code{font:13px ui-monospace,Menlo,monospace}
-.flows .note{--c:#5f5f5f;grid-column:1/-1}
+footer{margin-top:28px;color:var(--mute);font-size:13px}
 </style>
 </head>
 <body>
 <main>
-<header>
-  <p>5 giai đoạn · 8 user story · 36 bước, đối chiếu với code hiện tại. Bấm từng story để xem từng bước đã có gì trong code.</p>
-  <button id="all" type="button">Mở hết chi tiết</button>
-</header>
-<div class="legend"><span class="tot" id="tot"></span>
-  <span>Chỉ hiện:</span>
+<h1>Tiến độ luồng Danh sách khách → Customer 360</h1>
+<p class="sub">So từng bước của kịch bản với code trên <code>dev_backoffice</code> ngày 08/12/2026 (BE <code>938e8c4</code>, FE <code>1972fa4</code>).</p>
+
+<div class="top">
+  <div class="card overall">
+    <div class="bar" id="bar"></div>
+    <div class="nums">
+      <div class="y"><b id="ny"></b><span>đã có / đã làm</span></div>
+      <div class="p"><b id="np"></b><span>có một phần</span></div>
+      <div class="n"><b id="nn"></b><span>chưa có</span></div>
+      <div><b id="nt"></b><span>tổng số bước</span></div>
+    </div>
+  </div>
+  <div class="card how">
+    <p><b>Đánh dấu đã làm:</b> tick ô đầu dòng. Tick lưu trên trình duyệt này.</p>
+    <p>Muốn mọi người cùng thấy: copy trạng thái rồi dán vào <code>done.json</code> trên repo.</p>
+    <div class="btns"><button type="button" id="copy">Copy trạng thái</button><button type="button" id="reset">Dùng bản trên repo</button></div>
+  </div>
+</div>
+
+<nav class="stages" id="stages"></nav>
+
+<div class="tools">
+  <span class="lbl">Hiện:</span>
   <button type="button" data-f="" aria-pressed="true">Tất cả</button>
-  <button type="button" data-f="y"><span class="st y">Đã có</span></button>
-  <button type="button" data-f="p"><span class="st p">Một phần</span></button>
-  <button type="button" data-f="n"><span class="st n">Chưa có</span></button>
-  <span class="sync"><button type="button" id="copy">Copy trạng thái để lưu lên repo</button><button type="button" id="reset">Dùng bản trên repo</button></span>
+  <button type="button" data-f="y">Đã có / đã làm</button>
+  <button type="button" data-f="p">Một phần</button>
+  <button type="button" data-f="n">Chưa có</button>
 </div>
-<p class="hint">Tick ô vuông ở từng bước khi đã làm xong. Tick lưu trên trình duyệt này; muốn mọi người cùng thấy thì bấm "Copy trạng thái" rồi dán vào <code>done.json</code> trên repo.</p>
-<div class="map"><svg aria-hidden="true"></svg>
-  <div class="side left"></div>
-  <div class="root"><h1>Danh sách khách → Customer 360</h1><small>Luồng tác nghiệp end-to-end của broker</small></div>
-  <div class="side right"></div>
-</div>
-<div class="flows">
-  <div class="s4"><b>Luồng nhanh:</b> đã đủ thông tin thì từ Danh sách bấm <b>Z</b> soạn Zalo ngay, rồi ghi chú và đánh dấu xong (US-01 → US-07 → US-08).</div>
-  <div class="s5"><b>Vòng lặp khép kín:</b> lưu xong thì hệ thống tự hạ mức khẩn cấp của khách vừa xử lý và đẩy khách kế tiếp lên đầu hàng đợi (US-08 → US-01).</div>
-  <div class="note"><b>Nguồn đối chiếu (08/12):</b> BE <code>origin/customer360</code> (đã gộp <code>dev_backoffice</code>, còn 27 commit chưa merge) · FE <code>origin/customer360-ui</code> (13 commit chưa merge). Chấm theo code và nhãn giao diện, chưa bấm thử từng màn.</div>
-</div>
+
+<div id="list"></div>
+
+<footer>"Đã có" nghĩa là code trên <code>dev_backoffice</code> đã làm đúng ý của bước. "Một phần" là có phần dữ liệu hoặc giao diện liên quan nhưng chưa đủ. Bảng chấm theo code và nhãn giao diện, chưa bấm thử từng màn.</footer>
 </main>
 <script>
 const STAGES=[
- {id:'s1',side:'left',name:'1. Hàng đợi ưu tiên',sub:'Màn Danh sách',goal:'Sàng lọc đúng 5–10 khách cần xử lý trước'},
- {id:'s2',side:'left',name:'2. Customer 360',sub:'Mặt tiền 65/35%',goal:'Nắm trọn ngữ cảnh khách trong 10 giây'},
- {id:'s3',side:'right',name:'3. Ngăn kéo soi sâu',sub:'Drawer 65%',goal:'Kiểm chứng chi tiết, lấy bằng chứng thuyết phục'},
- {id:'s4',side:'right',name:'4. Tác nghiệp 1 chạm',sub:'Zalo / Gọi điện',goal:'Chuyển insight thành hành động tư vấn tự nhiên'},
- {id:'s5',side:'right',name:'5. Đóng vòng lặp',sub:'Ghi chú & chuyển tiếp',goal:'Ghi nhận kết quả, tự tái ưu tiên'}
+ {id:'s1',name:'1. Hàng đợi ưu tiên',screen:'Màn Danh sách',goal:'Lọc đúng 5–10 khách cần xử lý trước'},
+ {id:'s2',name:'2. Customer 360',screen:'Trang khách',goal:'Nắm bối cảnh khách trong 10 giây'},
+ {id:'s3',name:'3. Soi sâu',screen:'Ngăn kéo chi tiết',goal:'Kiểm chứng số liệu, lấy bằng chứng'},
+ {id:'s4',name:'4. Liên hệ 1 chạm',screen:'Zalo / Gọi điện',goal:'Biến nhận định thành tin nhắn tư vấn'},
+ {id:'s5',name:'5. Khép vòng',screen:'Ghi nhận & chuyển khách',goal:'Ghi kết quả, tự xếp lại hàng đợi'}
 ];
+// steps: [bước, trạng thái code, code đang có, còn thiếu]
 const STORIES=[
- {id:'US-01',stage:'s1',fast:true,title:'Mở đầu phiên & quét hàng đợi ưu tiên',pain:'Quá tải, không biết gọi ai trước',trigger:'Broker bắt đầu phiên giao dịch, hoặc quay lại danh sách sau khi xử lý xong 1 khách.',next:'US-02 lọc mã · US-04 mở Customer 360 · US-07 gửi Zalo ngay (luồng nhanh)',steps:[
-  ['Mở màn Danh sách, liếc 4 thẻ chỉ số tổng (Tổng tài sản, Khách sát Call Margin, Tiền nhàn rỗi, Ý định nóng).','Nắm trọn sức khỏe toàn tệp khách và số điểm nóng cần ưu tiên trong 3 giây.'],
-  ['Chọn bộ lọc dựng sẵn theo mục tiêu (Cần xử lý, Cảnh báo Margin, Ý định nóng, Sự kiện DN).','Bảng thu gọn đúng nhóm khách khớp mục tiêu công việc hiện tại, loại bỏ nhiễu.'],
-  ['Xem danh sách tự xếp theo độ khẩn cấp kèm 1 lý do nổi bật (VD: VPS-6 sát Call 0.36, SSI dư 450tr).','Nhìn rõ vì sao khách đứng đầu hàng đợi và thấy sẵn hướng xử lý liên CTCK.'],
-  ['Dùng chuột hoặc phím mũi tên chọn khách cần xử lý đầu tiên.','Dòng khách được đánh dấu tiêu điểm rõ ràng, sẵn sàng thao tác tiếp bằng phím tắt.'],
-  ['Quyết định: mở Customer 360 để soi kỹ, hoặc đi luồng nhanh gửi Zalo ngay tại dòng.','Chuyển mượt vào màn 360 với ca phức tạp, hoặc tiết kiệm 80% thời gian với ca đã rõ.']]},
- {id:'US-02',stage:'s1',title:'Tìm mã ảnh hưởng, lọc đa chiều & chống nhảy dòng',pain:'Khó khoanh vùng mã tin xấu, nhảy dòng bấm nhầm',trigger:'Một cổ phiếu ra tin đột biến trong phiên, hoặc cần tra nhanh nhóm khách theo CTCK / hộ gia đình.',next:'US-03 chạy stress-test · US-04 mở Customer 360',steps:[
-  ['Gõ hoặc bấm vào 1 mã đang biến động (VD: HPG) để lọc toàn bộ khách đang cầm kèm tỷ trọng.','Khoanh vùng tức thì khách chịu ảnh hưởng nặng nhất bởi mã đó, xếp theo tỷ trọng.'],
-  ['Lọc thêm theo CTCK (VPS, SSI, TCBS) hoặc bật gom theo hộ gia đình để xem tổng tài sản người thân.','Thấy đúng quy mô tài sản thực của cả cụm gia đình hoặc tách riêng từng nơi lưu ký.'],
-  ['Chuyển sang chế độ tra cứu chuẩn khi cần sắp theo Tổng tài sản, Tiền mặt hoặc Ngày chưa gọi.','Dễ rà soát tệp khách theo nhu cầu kinh doanh ngoài giờ cao điểm.'],
-  ['Khi giá chạy, số liệu nhấp nháy cập nhật tại chỗ nhưng giữ nguyên vị trí dòng.','Theo dõi được giá trong phiên mà không bấm nhầm sang khách khác.'],
-  ['Khi thứ tự ưu tiên thay đổi, bấm thanh thông báo trên đỉnh bảng để sắp xếp lại.','Danh sách làm mới thứ tự đúng lúc broker muốn.']]},
- {id:'US-03',stage:'s1',title:'Chạy stress-test giả lập toàn tệp',pain:'Bị động đợi CTCK báo Call mới chữa cháy',trigger:'Thị trường rung lắc mạnh hoặc trước sự kiện lớn, broker muốn rà sớm rủi ro giải chấp.',next:'US-04 mở 360 nhóm dự báo Call',steps:[
-  ['Chọn kịch bản cú sốc trên đầu bảng (VN-Index −3%, −5% hoặc mã chủ lực giảm sàn −7%).','Toàn bảng chuyển sang chế độ mô phỏng rủi ro đa CTCK cho từng tiểu khoản.'],
-  ['Cột Rtt thấp nhất tự chuyển sang Rtt dự báo cho tiểu khoản yếu nhất của từng khách.','Thấy ngay tiểu khoản nào tụt ngưỡng an toàn, không bị che bởi tài sản ở CTCK khác.'],
-  ['Nhận diện khách mới hiện nhãn Dự báo Call / Force Sell và xem thẻ tổng rủi ro tăng thêm.','Đếm chính xác số khách có nguy cơ bị bán giải chấp nếu kịch bản xảy ra.'],
-  ['Lọc riêng nhóm sắp gặp nguy hiểm để mở 360 chuẩn bị cứu hộ trước 1–2 phiên.','Đi trước thị trường, giữ uy tín và bảo vệ tài sản cho khách VIP.']]},
- {id:'US-04',stage:'s2',title:'Đọc bức tranh tài sản & bối cảnh trong 10 giây',pain:'Tụt nhịp khi khách gọi bất ngờ',trigger:'Broker bấm vào một khách từ Danh sách, hoặc khách bất ngờ gọi tới.',next:'US-05 dòng sự kiện & lọc chéo · US-06 mở ngăn kéo soi sâu',steps:[
-  ['Mở khách từ Danh sách vào mặt tiền Customer 360 (65% trái: AI & sự kiện, 35% phải: tài sản).','Thông tin quan trọng hiện trên một khung hình, không phải chuyển qua lại nhiều tab.'],
-  ['Đọc 3 dòng AI tóm tắt để nắm biến động NAV, lần hẹn trước và đề xuất hành động.','Bắt nhịp câu chuyện cũ và vấn đề nóng nhất trước khi nhấc máy.'],
-  ['Quét 4 khối cột phải: NAV & hiệu suất so VN-Index, thanh Rtt từng tiểu khoản, top mã & Beta, hoa hồng & tính cách.','Nắm sức khỏe danh mục, rủi ro margin và gu giao tiếp của khách trong vài giây.'],
-  ['Gạt Cá nhân ↔ Hộ gia đình trên đầu trang nếu khách quản lý chung tài khoản người thân.','Số liệu tài sản, tóm tắt AI và danh mục tự gộp hoặc tách đúng phạm vi trao đổi.']]},
- {id:'US-05',stage:'s2',title:'Đọc dòng sự kiện, ý định & lọc chéo',pain:'Nhiễu log lệnh T+, không thấy ý định ngầm, lỗi đồng bộ',trigger:'Đã nắm bức tranh chung, cần xem diễn biến gần nhất, tín hiệu trên app hoặc lọc theo 1 mã.',next:'US-06 mở ngăn kéo lấy bằng chứng · US-07 đủ thông tin thì soạn Zalo ngay',steps:[
-  ['Kiểm tra chấm màu đồng bộ từng CTCK trên đầu trang (đỏ là đứt kết nối → nhắc khách cấp lại quyền).','Chắc số liệu đang tư vấn là mới nhất, tránh nói sai do tài khoản mất kết nối.'],
-  ['Xem dòng sự kiện đã gom lệnh lướt sóng T+, lịch sự kiện DN (BCTC, chốt quyền, ETF) và ý định trên app.','Dòng thời gian gọn, nổi bật sự kiện sắp tác động giá và dấu hiệu khách đang soi mã / lo lắng.'],
-  ['Bấm 1 mã ở cột phải (VD: HPG) hoặc 1 chip CTCK để lọc chéo cả AI Spotlight và dòng sự kiện.','Lịch sử khớp lệnh, phím hàng và tóm tắt AI chỉ còn xoay quanh mã đang trao đổi.'],
-  ['Đọc thẻ gợi ý hành động tiếp theo (cứu margin liên CTCK, tối ưu lãi vay, tư vấn giải ngân).','Chốt được phương án tư vấn mang lại giá trị rõ nhất lúc này.'],
-  ['Gõ câu hỏi tự nhiên vào ô Hỏi AI nếu cần tra thêm trên dữ liệu của khách.','Có câu trả lời ngay từ dữ liệu thật, không phải tự cộng trừ.']]},
- {id:'US-06',stage:'s3',title:'Soi đa tiểu khoản, hành vi & lãi vay',pain:'Tư vấn cảm tính, thiếu bằng chứng thuyết phục',trigger:'Cần số liệu phân rã từng tiểu khoản hoặc dẫn chứng giao dịch cụ thể để thuyết phục khách.',next:'US-07 đóng ngăn kéo → soạn Zalo / gọi',steps:[
-  ['Bấm "Xem đầy đủ" ở bất kỳ thẻ nào cột phải để mở ngăn kéo 65% (giữ nguyên nền 360).','Không gian phân tích rộng hiện ra mà không mất bối cảnh hay bộ lọc đang chọn.'],
-  ['Tab Danh mục: mở từng tiểu khoản xem giá vốn BQ đa CTCK, hàng/tiền chờ về T+2.5 và tập trung ngành.','Biết lãi/lỗ thực từng lô và thời điểm hàng/tiền về khả dụng.'],
-  ['Tab Hành vi & Ý định: win-rate theo ngành, tật chốt non vs gồng lỗ, mở 5–7 lệnh đóng làm bằng chứng.','Có dẫn chứng khách quan giúp khách nhận ra điểm mù mà không thấy bị phán xét.'],
-  ['Tab Stress-test & Lãi vay: giả lập từng tiểu khoản xem số tiền thiếu, so chênh lệch lãi margin giữa các CTCK.','Ra con số cần nộp thêm, hoặc tiền lãi tiết kiệm mỗi năm khi cơ cấu lại nợ vay.'],
-  ['Nhấn ESC hoặc bấm ra ngoài để đóng, quay lại mặt tiền 360.','Trở về mặt tiền với đủ lập luận, sẵn sàng tư vấn.']]},
- {id:'US-07',stage:'s4',fast:true,title:'Soạn tin Zalo & gửi tư vấn',pain:'Tốn thời gian soạn tin, dễ lộ việc theo dõi gây khó chịu',trigger:'Đã chốt phương án từ màn 360, hoặc bấm phím Z ngay ở Danh sách theo luồng nhanh.',next:'US-08 ghi chú & đóng vòng lặp',steps:[
-  ['Bấm "Soạn tin Zalo" ở thẻ gợi ý hành động (hoặc phím Z ngay tại Danh sách).','Khung soạn tin mở ra, nội dung đã điền sẵn số liệu của khách.'],
-  ['Chọn giọng văn hợp gu khách (Khẩn cấp, Lịch sự, Ngắn gọn); mẫu tin dùng lý do thị trường, không lộ việc theo dõi click.','Lời mở đầu tự nhiên, giữ cảm giác tin cậy và tôn trọng quyền riêng tư của khách.'],
-  ['Sửa nhanh 1–2 câu và chèn link báo cáo/nhận định (nếu muốn đo khách có mở đọc không).','Tin mang dấu ấn riêng của broker và có kênh đo mức độ quan tâm của khách.'],
-  ['Bấm "Copy & Mở Zalo" để gửi, hoặc bấm "Gọi điện" để trao đổi trực tiếp.','Truyền đạt xong tư vấn chỉ trong vài giây thao tác.']]},
- {id:'US-08',stage:'s5',fast:true,title:'Ghi chú 5 giây, lưu phím hàng & chuyển khách kế tiếp',pain:'Quên ghi log, báo trùng cảnh báo, không đo được hiệu quả phím hàng',trigger:'Ngay sau khi gửi tin Zalo hoặc kết thúc cuộc gọi.',next:'↺ quay lại US-01 xử lý khách kế tiếp',steps:[
-  ['Mở hộp Ghi nhận nhanh ngay sau khi gửi Zalo hoặc kết thúc cuộc gọi.','Ghi khi trí nhớ còn mới, không dồn việc đến cuối ngày.'],
-  ['Chọn trạng thái: Đã xử lý, Hẹn nhắc lại (2 giờ / sáng mai / tuần sau), hoặc lưu mã vừa phím kèm vùng giá.','Lưu đúng lịch chăm sóc tiếp và tạo mốc đo hiệu quả khuyến nghị.'],
-  ['Bấm "Lưu & Hoàn tất" (có nút Hoàn tác trong 5 giây nếu bấm nhầm).','Tương tác ghi ngay vào hồ sơ khách, an toàn nếu bấm nhầm.'],
-  ['Hệ thống tự hạ độ khẩn cấp, bỏ khách khỏi nhóm Cần xử lý và đẩy khách tiếp theo lên.','Hàng đợi gọn dần trong phiên, hôm sau không báo trùng cảnh báo cũ.']]}
+ {id:'US-01',stage:'s1',fast:true,title:'Mở đầu phiên, quét hàng đợi',pain:'Quá tải, không biết gọi ai trước',steps:[
+  ['Xem 4 thẻ tổng trên đầu danh sách: tổng tài sản, khách sát call, tiền nhàn rỗi, ý định nóng','n','NAV, tỷ lệ ký quỹ, tiền cần nộp có trên từng dòng và trong ô xem nhanh.','Thẻ tổng trên đầu danh sách.'],
+  ['Chọn bộ lọc dựng sẵn theo mục tiêu','p','Lọc "Khách của đội", "Cần chú ý"; lọc theo loại vấn đề: gọi ký quỹ, sát call, tin đáng chú ý về mã đang nắm...','Lọc "Ý định nóng" và "Sự kiện doanh nghiệp".'],
+  ['Danh sách tự xếp theo độ khẩn cấp, kèm một lý do nổi bật','y','Mặc định xếp theo điểm ưu tiên. Cột Vấn đề có chấm đỏ/xanh, cột Còn bao lâu.',''],
+  ['Chọn khách bằng chuột hoặc phím mũi tên','n','','Di chuyển giữa các dòng bằng bàn phím.'],
+  ['Mở Customer 360, hoặc gửi Zalo ngay tại dòng','p','Bấm dòng mở trang khách. Ô xem nhanh có NAV, ký quỹ, ngưỡng bán giải chấp, nút "Xem giải pháp".','Gửi Zalo ngay từ dòng.']]},
+ {id:'US-02',stage:'s1',title:'Tìm khách bị ảnh hưởng, lọc nhiều chiều',pain:'Khó khoanh vùng khách khi một mã ra tin xấu',steps:[
+  ['Bấm một mã (VD: HPG) để lọc khách đang cầm, xếp theo tỷ trọng','n','Có cảnh báo "Tin đáng chú ý về mã đang nắm" theo từng khách.','Lọc khách theo mã đang cầm.'],
+  ['Lọc theo CTCK, hoặc gom theo hộ gia đình','n','Lọc theo CTCK mới có trong tab Danh mục của trang khách.','Lọc theo CTCK trên danh sách; gom theo hộ gia đình.'],
+  ['Sắp xếp theo tổng tài sản, tiền mặt, số ngày chưa gọi','p','Sắp được theo NAV, tỷ lệ ký quỹ, số tiền có thể mất, lần liên hệ gần nhất.','Sắp theo tiền mặt.'],
+  ['Giá chạy trực tiếp nhưng dòng giữ nguyên vị trí','n','','Cập nhật giá trực tiếp và khoá vị trí dòng.'],
+  ['Thanh báo khi thứ tự ưu tiên đổi, bấm để xếp lại','n','','Thanh báo "thứ tự đã đổi".']]},
+ {id:'US-03',stage:'s1',title:'Giả lập thị trường giảm cho cả tệp khách',pain:'Bị động chờ CTCK báo call mới xử lý',steps:[
+  ['Chọn kịch bản: VN-Index −3%, −5%, mã chủ lực giảm sàn','n','','Chọn kịch bản giả lập.'],
+  ['Xem tỷ lệ ký quỹ dự báo của tiểu khoản yếu nhất','n','Trang khách có câu "giá giảm X% thì chạm ngưỡng call" theo từng tài khoản.','Cột tỷ lệ ký quỹ dự báo trên danh sách.'],
+  ['Thấy khách mới bị gắn "Dự báo call / bán giải chấp" và tổng rủi ro tăng thêm','p','Nhãn hiện tại "Gọi ký quỹ", "Sát call"; cột "AI dự báo giảm"; ngưỡng bán giải chấp trong ô xem nhanh.','Nhãn theo kịch bản giả lập; tổng rủi ro tăng thêm.'],
+  ['Lọc riêng nhóm sắp nguy hiểm để chuẩn bị trước','p','Lọc được nhóm đang sát call hoặc đang bị gọi ký quỹ.','Lọc theo kết quả giả lập.']]},
+ {id:'US-04',stage:'s2',title:'Đọc bức tranh tài sản trong 10 giây',pain:'Lúng túng khi khách gọi bất ngờ',steps:[
+  ['Mở trang khách: bên trái nhận định và sự kiện, bên phải tài sản','y','Trang khách có khối "Khách nhìn nhanh" và các tab Tổng quan, Danh mục, Hoạt động, Phân tích.','Bố cục chưa chia trái/phải 65/35 như mẫu.'],
+  ['Đọc 3 dòng tóm tắt AI: biến động NAV, lần hẹn trước, việc nên làm','p','Khối "Đáng chú ý" và "Đọc nhanh" do hệ thống tính theo quy tắc: tiền nhàn rỗi, dấu hiệu rời bỏ, nộp tiền chưa giao dịch, lời hứa cần kiểm tra.','Tóm tắt do AI viết; khối "Hôm nay nên làm gì" (đang ở nhánh customer360-ui, chưa vào dev_backoffice).'],
+  ['Quét các khối tài sản: NAV so VN-Index, ký quỹ từng tiểu khoản, top mã, Beta, hoa hồng, tính cách','p','Hiệu suất so VN-Index, tỷ lệ ký quỹ từng tài khoản, mã nắm lớn nhất, ngành lớn nhất, phí giao dịch.','Beta; hoa hồng của broker; tính cách khách.'],
+  ['Gạt Cá nhân ↔ Hộ gia đình để gộp hoặc tách số liệu','n','Hiện quan hệ "Cùng hộ gia đình với", "Đồng sở hữu với".','Gộp số liệu theo hộ gia đình.']]},
+ {id:'US-05',stage:'s2',title:'Đọc dòng sự kiện, tín hiệu và lọc chéo',pain:'Nhiều lệnh T+ gây nhiễu, không thấy ý định của khách, không biết dữ liệu có mới không',steps:[
+  ['Kiểm tra trạng thái đồng bộ từng CTCK; mất kết nối thì nhắc khách cấp lại quyền','p','Ghi "Dữ liệu tới ..." cho tiền, lệnh, danh mục; hạn 15 phút cho tiền và lệnh, 1 ngày cho danh mục.','Trạng thái theo từng CTCK; nhắc khách cấp lại quyền.'],
+  ['Xem dòng sự kiện đã gom lệnh T+, lịch sự kiện doanh nghiệp, ý định trên app','p','Lịch sử tương tác, dòng tiền 90 ngày, lệnh mua/bán, cổ tức tiền mặt.','Gom lệnh lướt T+; lịch sự kiện doanh nghiệp sắp tới; ý định trên app.'],
+  ['Bấm một mã hoặc CTCK để lọc chéo khối nhận định và dòng sự kiện','n','','Lọc chéo theo mã hoặc CTCK.'],
+  ['Đọc gợi ý hành động tiếp theo','y','Mỗi điểm đáng chú ý kèm câu gợi ý việc nên làm; bảng Giải pháp ký quỹ ghi phương án được phép / bị chặn.',''],
+  ['Hỏi AI trên dữ liệu của khách','y','Ô Hỏi trợ lý ngay trên trang khách.','']]},
+ {id:'US-06',stage:'s3',title:'Soi từng tiểu khoản, hành vi và lãi vay',pain:'Tư vấn theo cảm tính, thiếu bằng chứng',steps:[
+  ['Bấm "Xem đầy đủ" để mở ngăn kéo chi tiết, giữ nguyên trang khách','p','"Xem tất cả ›" chuyển sang tab chi tiết.','Ngăn kéo trượt giữ nguyên trang nền.'],
+  ['Danh mục từng tiểu khoản: giá vốn, hàng/tiền chờ về, mức tập trung ngành','p','Giá vốn, lãi/lỗ từng mã, lọc theo CTCK, ngành lớn nhất, mức tập trung.','Hàng và tiền đang chờ về (T+).'],
+  ['Hành vi: tỷ lệ thắng theo ngành, chốt non hay gồng lỗ, lệnh đã đóng làm dẫn chứng','p','Số lệnh thắng/thua, chốt non hay gồng lỗ, thời gian giữ trung vị, hành vi so với khẩu vị đã khai.','Tỷ lệ thắng theo ngành; danh sách lệnh đã đóng làm dẫn chứng.'],
+  ['Giả lập từng tiểu khoản, so lãi vay giữa các CTCK','p','Mức giảm giá chạm ngưỡng call; lãi vay 30 ngày; phí và thuế bán.','Giả lập số tiền thiếu theo kịch bản; so lãi suất giữa các CTCK.'],
+  ['Nhấn ESC để đóng ngăn kéo, quay lại trang khách','n','','Phụ thuộc ngăn kéo ở bước 1.']]},
+ {id:'US-07',stage:'s4',fast:true,title:'Soạn tin Zalo và gửi tư vấn',pain:'Soạn tin mất thời gian, dễ lộ việc đang theo dõi khách',steps:[
+  ['Bấm "Soạn tin Zalo" ở gợi ý, hoặc phím Z ngay ở danh sách','p','Từ một vấn đề có nút "Gửi email" và "Chat"; AI viết sẵn email.','Nút soạn tin Zalo; phím tắt Z.'],
+  ['Chọn giọng văn: khẩn, lịch sự, ngắn gọn','n','','Chọn giọng văn cho tin nhắn.'],
+  ['Sửa vài câu, chèn link báo cáo có đo lượt mở','n','','Chèn link có đo lượt mở.'],
+  ['Copy và mở Zalo, hoặc gọi điện','p','Ghi cuộc gọi bằng nút "Log a call".','Nút "Copy & Mở Zalo".']]},
+ {id:'US-08',stage:'s5',fast:true,title:'Ghi nhận nhanh và chuyển khách kế tiếp',pain:'Quên ghi lại, cảnh báo cũ báo lặp, không đo được hiệu quả khuyến nghị',steps:[
+  ['Mở hộp ghi nhận ngay sau khi gửi tin hoặc gọi xong','y','Hộp ghi lại đã làm gì (gọi, nhắn, xem danh mục, tạo việc) và kết quả (khách trả lời, cần theo dõi, chưa trả lời).',''],
+  ['Chọn trạng thái: đã xong, hẹn nhắc lại, lưu mã vừa khuyến nghị kèm vùng giá','p','"Đã xử lý xong"; hoãn 1, 3, 7 ngày; nhắc kiểm tra lời hứa của khách.','Mốc 2 giờ / sáng mai; lưu mã vừa khuyến nghị kèm vùng giá.'],
+  ['Bấm Lưu, có Hoàn tác trong 5 giây','p','Lưu được.','Nút Hoàn tác 5 giây.'],
+  ['Hệ thống hạ mức khẩn cấp và đưa khách kế tiếp lên','p','Xử lý xong thì mức của khách được tính lại, danh sách tự xếp lại.','Tự mở khách kế tiếp.']]}
 ];
 
-const ST={y:'Đã có',p:'Một phần',n:'Chưa có'};
-const STATUS={
- 'US-01':[
-  ['n','Danh sách chưa có thẻ tổng trên đầu. Số NAV, tỷ lệ ký quỹ, tiền cần nộp chỉ có trên từng dòng và ô xem nhanh (<code>book_panel</code>).'],
-  ['p','Có lọc nhanh "Khách của tôi", "Khách của đội", "Cần chú ý" và lọc theo loại vấn đề (gọi ký quỹ, sát call, tin đáng chú ý...). Chưa có "Ý định nóng".'],
-  ['y','Mặc định xếp theo điểm ưu tiên (<code>book_score desc</code>), cột Vấn đề có chấm đỏ/xanh và cột Còn bao lâu.'],
-  ['n','Chưa thấy chọn dòng bằng phím mũi tên trên danh sách.'],
-  ['p','Bấm dòng mở được Customer 360, có ô xem nhanh với nút "Xem giải pháp". Chưa gửi Zalo được ngay tại dòng.']],
- 'US-02':[
-  ['n','Chưa lọc khách theo mã đang cầm. Hiện chỉ có cảnh báo "Tin đáng chú ý về mã đang nắm".'],
-  ['n','Danh sách chưa lọc theo CTCK (chỉ có trong tab Danh mục của 360). Chưa gom theo hộ gia đình.'],
-  ['p','Sắp xếp được theo NAV, tỷ lệ ký quỹ, tiền có thể mất, lần liên hệ gần nhất. Chưa có chế độ "Tra cứu" riêng, chưa sắp theo tiền mặt.'],
-  ['n','Chưa có giá chạy trực tiếp và khoá vị trí dòng trên danh sách.'],
-  ['n','Chưa có thanh báo "thứ tự đã đổi, bấm để xếp lại".']],
- 'US-03':[
-  ['n','Chưa có chọn kịch bản giả lập (VN-Index −3%, −5%, mã giảm sàn).'],
-  ['n','Chưa có cột Rtt dự báo. Trang 360 mới ghi từng tài khoản "giá giảm X% thì chạm ngưỡng call".'],
-  ['p','Có nhãn hiện tại "Gọi ký quỹ" / "Sát call", ngưỡng bán giải chấp trong ô xem nhanh, cột "AI dự báo giảm". Chưa có nhãn theo kịch bản giả lập.'],
-  ['p','Lọc được nhóm sát call / gọi ký quỹ hiện tại, chưa lọc theo kết quả giả lập.']],
- 'US-04':[
-  ['y','Có trang Customer 360: cột trái thông tin khách, phần tổng quan tuỳ chỉnh được, các tab. Bố cục khác mẫu 65/35.'],
-  ['y','Có khối AI "Đáng chú ý" (tối đa 3 điểm, ghi "AI viết"), "Hôm nay nên làm gì" và tóm tắt hệ thống.'],
-  ['p','Có NAV và hiệu suất so VN-Index, tỷ lệ ký quỹ từng tài khoản, mã nắm giữ, phí giao dịch. Chưa có Beta, hoa hồng của broker, tính cách khách.'],
-  ['n','Chưa có gạt Cá nhân ↔ Hộ gia đình, chỉ hiện dòng "Cùng hộ gia đình với".']],
- 'US-05':[
-  ['p','Có độ mới dữ liệu theo loại (tiền, lệnh 15 phút, danh mục 1 ngày) và dải "dữ liệu cũ". Chưa có chấm màu theo từng CTCK và nhắc khách cấp lại quyền.'],
-  ['p','Có tab Hoạt động / Tương tác và lịch cổ tức, quyền 30 ngày. Chưa gom lệnh T+, chưa có ý định trên app.'],
-  ['n','Chưa có lọc chéo theo mã hoặc CTCK cho cả khối AI và dòng sự kiện.'],
-  ['y','Có "Hôm nay nên làm gì" và bảng Giải pháp ký quỹ (phương án, Được phép / Bị chặn).'],
-  ['y','Có ô Hỏi trợ lý trên trang khách.']],
- 'US-06':[
-  ['p','Chưa có ngăn kéo 65%. Nội dung chi tiết nằm ở tab Danh mục và tab Phân tích.'],
-  ['p','Có giá vốn, lãi/lỗ từng mã, lọc theo CTCK, ngành lớn nhất, cảnh báo dồn vào một mã. Chưa rõ hàng/tiền chờ về T+.'],
-  ['p','Có thắng/thua, chốt non hay gồng lỗ, thời gian giữ trung vị, hành vi so khẩu vị khai báo. Chưa có win-rate theo ngành và danh sách lệnh đóng làm dẫn chứng.'],
-  ['p','Có lãi suất vay từng tài khoản, mức giảm giá chạm call, số tiền cần nộp tối thiểu. Chưa so chênh lệch lãi giữa các CTCK.'],
-  ['n','Không có ngăn kéo nên chưa có bước đóng bằng ESC.']],
- 'US-07':[
-  ['p','Từ vấn đề có nút "Gửi email" và "Chat", AI viết sẵn email. Chưa có nút soạn Zalo riêng, chưa có phím Z.'],
-  ['n','Chưa chọn được giọng văn.'],
-  ['n','Chưa chèn link báo cáo có đo lượt mở.'],
-  ['p','Ghi được cuộc gọi qua nút Hành động. Chưa có "Copy & Mở Zalo".']],
- 'US-08':[
-  ['y','Có hộp ghi nhận sau khi xử lý (đã gọi, đã nhắn, đã xem danh mục, tạo việc; khách trả lời / chưa trả lời) và nút Ghi cuộc gọi.'],
-  ['p','Có "Đã xử lý xong", "Cần theo dõi", hoãn 1, 3, 7 ngày, có cảnh báo "Cam kết giá". Chưa có các mốc 2 giờ / sáng mai, chưa lưu mã vừa phím kèm vùng giá từ hộp này.'],
-  ['p','Lưu được. Chưa có nút Hoàn tác 5 giây.'],
-  ['p','Xử lý xong thì trạng thái và mức của khách được tính lại, danh sách tự xếp lại. Chưa tự mở khách kế tiếp.']]
-};
-const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-const KEY='rm-plan-done',orig=(id,i)=>STATUS[id][i][0];
-let done=new Set();
-for(const st of STAGES){
-  const stories=STORIES.filter(s=>s.stage===st.id);
-  const leaves=stories.map(s=>`<details><summary><span><b>${s.id}</b>${esc(s.title)}</span><small>${s.fast?'nhanh':''}<span class="cnt" data-story="${s.id}"></span></small></summary><div>
-    <div class="meta"><p><b>Giải quyết:</b> ${esc(s.pain)}</p><p><b>Khi nào:</b> ${esc(s.trigger)}</p></div>
-    <ol>${s.steps.map(([t,r],i)=>{const k=STATUS[s.id][i][0],id=`${s.id}:${i+1}`;return `<li value="${i+1}" data-id="${id}"><label class="tick" title="${k==='y'?'Code đã có':'Tick khi đã làm xong'}"><input type="checkbox" data-id="${id}"${k==='y'?' checked disabled':''}></label><span class="st"></span>${esc(t)}<span class="res">${esc(r)}</span><span class="now">${STATUS[s.id][i][1]}</span></li>`}).join('')}</ol>
-    <p class="next"><b>Tiếp theo:</b> ${esc(s.next)}</p></div></details>`).join('');
-  document.querySelector('.'+st.side).insertAdjacentHTML('beforeend',
-    `<section class="branch ${st.id}" data-stage="${st.id}"><h2 title="${esc(st.goal)}">${esc(st.name)}<small>${esc(st.sub)}</small><small class="sc"></small><span class="bar"><span></span><span class="p"></span></span></h2><div class="leaves">${leaves}</div></section>`);
-}
-const kOf=id=>{const [sid,n]=id.split(':');const o=orig(sid,n-1);return o==='y'?'y':done.has(id)?'d':o};
-const LBL={y:'Đã có',d:'Đã làm',p:'Một phần',n:'Chưa có'};
+const KEY='rm-plan-done',LBL={y:'Đã có',d:'Đã làm',p:'Một phần',n:'Chưa có'};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let done=new Set(),filter='';
+const steps=STORIES.flatMap(s=>s.steps.map((x,i)=>({story:s,id:`${s.id}:${i+1}`,code:x[1]})));
+const kOf=st=>st.code==='y'?'y':done.has(st.id)?'d':st.code;
+const tally=list=>{const t={y:0,p:0,n:0};list.forEach(st=>t[kOf(st)==='d'?'y':kOf(st)]++);return t};
+const bar=t=>{const n=t.y+t.p+t.n;return `<i class="y" style="width:${t.y/n*100}%"></i><i class="p" style="width:${t.p/n*100}%"></i>`};
+const pills=t=>['y','p','n'].map(k=>t[k]?`<span class="pill ${k}">${t[k]} ${LBL[k].toLowerCase()}</span>`:'').join('');
+
+document.getElementById('list').innerHTML=STAGES.map(g=>`<section class="stage ${g.id}" id="${g.id}">
+  <header><h2>${g.name}</h2><p>${g.screen} · ${g.goal}</p><span class="cnt" data-g="${g.id}"></span></header>
+  ${STORIES.filter(s=>s.stage===g.id).map(s=>`<article class="card story" data-s="${s.id}">
+    <header><span class="id">${s.id}</span><div><h4>${esc(s.title)}</h4><div class="pain">Giải quyết: ${esc(s.pain)}</div></div>${s.fast?'<span class="tag">luồng nhanh</span>':''}<span class="pills"></span></header>
+    <table><thead><tr><th title="Đã làm"></th><th>#</th><th>Bước</th><th>Trạng thái</th><th>Code đang có</th><th>Còn thiếu</th></tr></thead><tbody>
+    ${s.steps.map(([t,k,has,miss],i)=>{const id=`${s.id}:${i+1}`;return `<tr data-id="${id}">
+      <td class="chk"><input type="checkbox" data-id="${id}" aria-label="Đã làm bước ${i+1} của ${s.id}"${k==='y'?' checked disabled title="Code đã có"':''}></td>
+      <td class="num">${i+1}</td><td class="step">${esc(t)}</td><td class="st"><span class="pill"></span></td>
+      <td class="has">${has?esc(has):'<span class="dash">—</span>'}</td><td class="miss">${miss?esc(miss):'<span class="dash">—</span>'}</td></tr>`}).join('')}
+    </tbody></table></article>`).join('')}
+</section>`).join('');
+document.getElementById('stages').innerHTML=STAGES.map(g=>`<a class="card ${g.id}" href="#${g.id}"><h3>${g.name}</h3><p>${g.screen}</p><div class="bar sm" data-bar="${g.id}"></div><div class="cnt" data-sc="${g.id}"></div></a>`).join('');
+
 function update(){
-  document.querySelectorAll('li[data-id]').forEach(li=>{const k=kOf(li.dataset.id);li.className=k;li.dataset.k=k==='d'?'y':k;li.querySelector('.st').textContent=LBL[k];
-    if(document.body.dataset.show)li.classList.toggle('hit',li.dataset.k===document.body.dataset.show)});
-  const tally=ids=>{const t={y:0,p:0,n:0};ids.forEach(id=>t[kOf(id)==='d'?'y':kOf(id)]++);return t};
-  const idsOf=sid=>STATUS[sid].map((_,i)=>`${sid}:${i+1}`);
-  document.querySelectorAll('.cnt').forEach(c=>{const t=tally(idsOf(c.dataset.story));
-    c.innerHTML=['y','p','n'].map(k=>t[k]?`<i class="${k}" title="${ST[k]}">${t[k]}</i>`:'').join('')});
-  document.querySelectorAll('[data-stage]').forEach(b=>{const ids=STORIES.filter(s=>s.stage===b.dataset.stage).flatMap(s=>idsOf(s.id)),t=tally(ids),n=ids.length;
-    b.querySelector('.sc').textContent=`${t.y} có · ${t.p} một phần · ${t.n} chưa`;
-    const [a,p]=b.querySelectorAll('.bar span');a.style.width=t.y/n*100+'%';p.style.width=t.p/n*100+'%'});
-  const t=tally(Object.keys(STATUS).flatMap(idsOf));
-  document.getElementById('tot').textContent=`Tổng ${t.y+t.p+t.n} bước: ${t.y} đã có/đã làm · ${t.p} một phần · ${t.n} chưa có`;
-  document.querySelectorAll('input[data-id]:not([disabled])').forEach(x=>x.checked=done.has(x.dataset.id));
-  draw()}
+  document.querySelectorAll('tr[data-id]').forEach(tr=>{const st=steps.find(x=>x.id===tr.dataset.id),k=kOf(st);
+    tr.className=(k==='d'?'d ':'')+(filter&&(k==='d'?'y':k)===filter?'hit':'');tr.dataset.k=k==='d'?'y':k;
+    const p=tr.querySelector('.st .pill');p.className='pill '+k;p.textContent=LBL[k];
+    const box=tr.querySelector('input');if(!box.disabled)box.checked=done.has(st.id)});
+  document.querySelectorAll('.story').forEach(a=>{const t=tally(steps.filter(x=>x.story.id===a.dataset.s));
+    a.querySelector('.pills').innerHTML=pills(t);a.classList.toggle('none',!!filter&&!a.querySelector('tr.hit'))});
+  STAGES.forEach(g=>{const t=tally(steps.filter(x=>x.story.stage===g.id)),n=t.y+t.p+t.n;
+    document.querySelector(`[data-g="${g.id}"]`).textContent=`${t.y}/${n} đã có · ${t.p} một phần · ${t.n} chưa có`;
+    document.querySelector(`[data-sc="${g.id}"]`).textContent=`${t.y}/${n} có · ${t.p} một phần · ${t.n} chưa`;
+    document.querySelector(`[data-bar="${g.id}"]`).innerHTML=bar(t);
+    document.getElementById(g.id).classList.toggle('none',!!filter&&!document.querySelector(`#${g.id} tr.hit`))});
+  const t=tally(steps);
+  document.getElementById('bar').innerHTML=bar(t);
+  [['ny',t.y],['np',t.p],['nn',t.n],['nt',steps.length]].forEach(([i,v])=>document.getElementById(i).textContent=v)}
+
 document.addEventListener('change',e=>{const id=e.target.dataset?.id;if(!id)return;
   e.target.checked?done.add(id):done.delete(id);localStorage.setItem(KEY,JSON.stringify([...done].sort()));update()});
+document.querySelectorAll('.tools button[data-f]').forEach(b=>b.onclick=()=>{
+  filter=b.dataset.f;document.querySelectorAll('.tools button[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  filter?document.body.dataset.show=filter:delete document.body.dataset.show;update()});
 document.getElementById('copy').onclick=async e=>{const txt=JSON.stringify([...done].sort(),null,1);
   try{await navigator.clipboard.writeText(txt);e.target.textContent='Đã copy, dán vào done.json'}catch{prompt('Copy nội dung này vào done.json:',txt)}
-  setTimeout(()=>e.target.textContent='Copy trạng thái để lưu lên repo',2500)};
+  setTimeout(()=>e.target.textContent='Copy trạng thái',2500)};
 document.getElementById('reset').onclick=()=>{if(confirm('Bỏ tick trên trình duyệt này và dùng lại bản trên repo (done.json)?')){localStorage.removeItem(KEY);load()}};
 async function load(){
   const local=localStorage.getItem(KEY);let list=[];
   if(local)list=JSON.parse(local);else try{const r=await fetch('done.json',{cache:'no-store'});if(r.ok)list=await r.json()}catch{}
   done=new Set(list);update()}
-const map=document.querySelector('.map'),svg=map.querySelector('svg'),root=map.querySelector('.root'),all=document.getElementById('all'),items=[...document.querySelectorAll('details')];
-function draw(){
-  all.textContent=items.every(d=>d.open)?'Thu gọn':'Mở hết chi tiết';
-  const o=map.getBoundingClientRect();let out='';
-  const line=(a,b,left,c)=>{
-    const x1=(left?a.left:a.right)-o.left,x2=(left?b.right:b.left)-o.left,y1=a.top+a.height/2-o.top,y2=b.top+b.height/2-o.top,m=(x1+x2)/2;
-    out+=`<path stroke="${c}" d="M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}"/>`};
-  document.querySelectorAll('.branch').forEach(b=>{
-    const left=!!b.closest('.left'),h=b.querySelector('h2').getBoundingClientRect(),c=getComputedStyle(b).getPropertyValue('--c');
-    line(root.getBoundingClientRect(),h,left,c);
-    b.querySelectorAll('summary').forEach(s=>line(h,s.getBoundingClientRect(),left,c))});
-  svg.innerHTML=out}
-document.querySelectorAll('.legend button[data-f]').forEach(b=>b.onclick=()=>{
-  const f=b.dataset.f;document.querySelectorAll('.legend button[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  if(f){document.body.dataset.show=f;document.querySelectorAll('li[data-k]').forEach(li=>li.classList.toggle('hit',li.dataset.k===f));
-    items.forEach(d=>d.open=!!d.querySelector('li.hit'))}else{delete document.body.dataset.show;items.forEach(d=>d.open=false)}
-  draw()});
-all.onclick=()=>{const open=!items.every(d=>d.open);items.forEach(d=>d.open=open)};
-new ResizeObserver(draw).observe(map);items.forEach(d=>d.addEventListener('toggle',draw));document.fonts.ready.then(draw);load();
+load();
 </script>
 </body>
 </html>
