@@ -8,7 +8,7 @@
   --y:#2f7d4f;--yb:#e6f3eb;--d:#1f6fb2;--db:#e5eff9;--p:#a3670a;--pb:#fcf1dc;--n:#b8403f;--nb:#fbe8e7}
 *{box-sizing:border-box}
 body{margin:0;background:#fafbfc;color:var(--ink);font:15px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-main{width:1280px;margin:0 auto;padding:28px 0 48px}
+main{width:1400px;margin:0 auto;padding:28px 0 48px}
 h1{margin:0;font-size:24px;line-height:1.25}
 .sub{margin:6px 0 0;color:var(--mute)}
 code{font:13px ui-monospace,Menlo,monospace;background:var(--soft);padding:1px 4px;border-radius:4px}
@@ -66,9 +66,12 @@ td.chk{width:40px;text-align:center}
 td.chk input{width:16px;height:16px;margin:2px 0 0;accent-color:var(--y);cursor:pointer}
 td.chk input:disabled{cursor:default}
 td.num{width:28px;color:var(--mute)}
-td.step{width:290px;font-weight:500}
+td.step{width:230px;font-weight:500}
 td.st{width:104px}
-td.has{width:340px;color:#3d4148}
+td.has{width:270px;color:#3d4148}
+td.vd{width:250px}
+.why{margin-top:5px;font-size:13px;color:var(--mute);line-height:1.4}
+.pill.cv{color:#fff;background:#2f7d4f}.pill.lv{color:#5a4a00;background:#f2e3a6}.pill.bv{color:#555;background:#e6e7ea}
 td.miss{color:#3d4148}
 td .dash{color:#b3b7bd}
 tr.d td.step{color:var(--mute)}
@@ -114,11 +117,15 @@ footer{margin-top:28px;color:var(--mute);font-size:13px}
   <button type="button" data-f="y">Đã có / đã làm</button>
   <button type="button" data-f="p">Một phần</button>
   <button type="button" data-f="n">Chưa có</button>
+  <span class="lbl" style="margin-left:16px">Đánh giá:</span>
+  <button type="button" data-f="v:c">Cần làm <b id="vc"></b></button>
+  <button type="button" data-f="v:l">Làm sau <b id="vl"></b></button>
+  <button type="button" data-f="v:b">Xem lại <b id="vb"></b></button>
 </div>
 
 <div id="list"></div>
 
-<footer>"Đã có" nghĩa là code trên <code>dev_backoffice</code> đã làm đúng ý của bước. "Một phần" là có phần dữ liệu hoặc giao diện liên quan nhưng chưa đủ. Bảng chấm theo code và nhãn giao diện, chưa bấm thử từng màn.</footer>
+<footer><b>Đánh giá</b> là nhận định dựa trên code, chưa có số liệu broker dùng thật: <b>Cần làm</b> là phần lõi của luồng, chi phí vừa phải; <b>Làm sau</b> là có ích nhưng cần dữ liệu hoặc công lớn; <b>Xem lại</b> là trùng cái đã có, tốn tài nguyên hoặc mâu thuẫn với yêu cầu khác. "Đã có" nghĩa là code trên <code>dev_backoffice</code> đã làm đúng ý của bước. "Một phần" là có phần dữ liệu hoặc giao diện liên quan nhưng chưa đủ. Bảng chấm theo code và nhãn giao diện, chưa bấm thử từng màn.</footer>
 </main>
 <script>
 const STAGES=[
@@ -128,55 +135,55 @@ const STAGES=[
  {id:'s4',name:'4. Liên hệ 1 chạm',screen:'Zalo / Gọi điện',goal:'Biến nhận định thành tin nhắn tư vấn'},
  {id:'s5',name:'5. Khép vòng',screen:'Ghi nhận & chuyển khách',goal:'Ghi kết quả, tự xếp lại hàng đợi'}
 ];
-// steps: [bước, trạng thái code, code đang có, còn thiếu]
+// steps: [bước, trạng thái code, code đang có, còn thiếu, đánh giá (c cần làm, l làm sau, b xem lại), lý do]
 const STORIES=[
  {id:'US-01',stage:'s1',fast:true,title:'Mở đầu phiên, quét hàng đợi',pain:'Quá tải, không biết gọi ai trước',steps:[
-  ['Xem 4 thẻ tổng trên đầu danh sách: tổng tài sản, khách sát call, tiền nhàn rỗi, ý định nóng','n','NAV, tỷ lệ ký quỹ, tiền cần nộp có trên từng dòng và trong ô xem nhanh.','Thẻ tổng trên đầu danh sách.'],
-  ['Chọn bộ lọc dựng sẵn theo mục tiêu','p','Lọc "Khách của đội", "Cần chú ý"; lọc theo loại vấn đề: gọi ký quỹ, sát call, tin đáng chú ý về mã đang nắm...','Lọc "Ý định nóng" và "Sự kiện doanh nghiệp".'],
-  ['Danh sách tự xếp theo độ khẩn cấp, kèm một lý do nổi bật','y','Mặc định xếp theo điểm ưu tiên. Cột Vấn đề có chấm đỏ/xanh, cột Còn bao lâu.',''],
-  ['Chọn khách bằng chuột hoặc phím mũi tên','n','','Di chuyển giữa các dòng bằng bàn phím.'],
-  ['Mở Customer 360, hoặc gửi Zalo ngay tại dòng','p','Bấm dòng mở trang khách. Ô xem nhanh có NAV, ký quỹ, ngưỡng bán giải chấp, nút "Xem giải pháp".','Gửi Zalo ngay từ dòng.']]},
+  ['Xem 4 thẻ tổng trên đầu danh sách: tổng tài sản, khách sát call, tiền nhàn rỗi, ý định nóng','n','NAV, tỷ lệ ký quỹ, tiền cần nộp có trên từng dòng và trong ô xem nhanh.','Thẻ tổng trên đầu danh sách.','c','Dữ liệu đã có trên từng dòng, chỉ cần cộng lại; nhìn một lần biết hôm nay nặng hay nhẹ.'],
+  ['Chọn bộ lọc dựng sẵn theo mục tiêu','p','Lọc "Khách của đội", "Cần chú ý"; lọc theo loại vấn đề: gọi ký quỹ, sát call, tin đáng chú ý về mã đang nắm...','Lọc "Ý định nóng" và "Sự kiện doanh nghiệp".','b','Phần thiếu là "Ý định nóng": chưa có nguồn dữ liệu, có rủi ro quyền riêng tư.'],
+  ['Danh sách tự xếp theo độ khẩn cấp, kèm một lý do nổi bật','y','Mặc định xếp theo điểm ưu tiên. Cột Vấn đề có chấm đỏ/xanh, cột Còn bao lâu.','','',''],
+  ['Chọn khách bằng chuột hoặc phím mũi tên','n','','Di chuyển giữa các dòng bằng bàn phím.','l','Công nhỏ nếu khung danh sách chung hỗ trợ; chỉ broker dùng nhiều mới cần.'],
+  ['Mở Customer 360, hoặc gửi Zalo ngay tại dòng','p','Bấm dòng mở trang khách. Ô xem nhanh có NAV, ký quỹ, ngưỡng bán giải chấp, nút "Xem giải pháp".','Gửi Zalo ngay từ dòng.','c','Đi cùng nút soạn Zalo (US-07); không có thì luồng nhanh bị đứt.']]},
  {id:'US-02',stage:'s1',title:'Tìm khách bị ảnh hưởng, lọc nhiều chiều',pain:'Khó khoanh vùng khách khi một mã ra tin xấu',steps:[
-  ['Bấm một mã (VD: HPG) để lọc khách đang cầm, xếp theo tỷ trọng','n','Có cảnh báo "Tin đáng chú ý về mã đang nắm" theo từng khách.','Lọc khách theo mã đang cầm.'],
-  ['Lọc theo CTCK, hoặc gom theo hộ gia đình','n','Lọc theo CTCK mới có trong tab Danh mục của trang khách.','Lọc theo CTCK trên danh sách; gom theo hộ gia đình.'],
-  ['Sắp xếp theo tổng tài sản, tiền mặt, số ngày chưa gọi','p','Sắp được theo NAV, tỷ lệ ký quỹ, số tiền có thể mất, lần liên hệ gần nhất.','Sắp theo tiền mặt.'],
-  ['Giá chạy trực tiếp nhưng dòng giữ nguyên vị trí','n','','Cập nhật giá trực tiếp và khoá vị trí dòng.'],
-  ['Thanh báo khi thứ tự ưu tiên đổi, bấm để xếp lại','n','','Thanh báo "thứ tự đã đổi".']]},
+  ['Bấm một mã (VD: HPG) để lọc khách đang cầm, xếp theo tỷ trọng','n','Có cảnh báo "Tin đáng chú ý về mã đang nắm" theo từng khách.','Lọc khách theo mã đang cầm.','c','Câu hỏi đầu tiên khi một mã ra tin xấu; hiện chưa lọc ngược từ mã ra khách được.'],
+  ['Lọc theo CTCK, hoặc gom theo hộ gia đình','n','Lọc theo CTCK mới có trong tab Danh mục của trang khách.','Lọc theo CTCK trên danh sách; gom theo hộ gia đình.','c','Lọc CTCK: công nhỏ, đã có ở tab Danh mục. Gom hộ gia đình làm sau khi chốt quyền xem.'],
+  ['Sắp xếp theo tổng tài sản, tiền mặt, số ngày chưa gọi','p','Sắp được theo NAV, tỷ lệ ký quỹ, số tiền có thể mất, lần liên hệ gần nhất.','Sắp theo tiền mặt.','l','Thêm cột tiền mặt vào sắp xếp, công nhỏ.'],
+  ['Giá chạy trực tiếp nhưng dòng giữ nguyên vị trí','n','','Cập nhật giá trực tiếp và khoá vị trí dòng.','b','Tốn tài nguyên (kết nối luôn mở). Danh sách để chọn người gọi, giá xem ở bảng giá.'],
+  ['Thanh báo khi thứ tự ưu tiên đổi, bấm để xếp lại','n','','Thanh báo "thứ tự đã đổi".','b','Chỉ cần khi có giá chạy trực tiếp; bỏ cùng bước 4.']]},
  {id:'US-03',stage:'s1',title:'Giả lập thị trường giảm cho cả tệp khách',pain:'Bị động chờ CTCK báo call mới xử lý',steps:[
-  ['Chọn kịch bản: VN-Index −3%, −5%, mã chủ lực giảm sàn','n','','Chọn kịch bản giả lập.'],
-  ['Xem tỷ lệ ký quỹ dự báo của tiểu khoản yếu nhất','n','Trang khách có câu "giá giảm X% thì chạm ngưỡng call" theo từng tài khoản.','Cột tỷ lệ ký quỹ dự báo trên danh sách.'],
-  ['Thấy khách mới bị gắn "Dự báo call / bán giải chấp" và tổng rủi ro tăng thêm','p','Nhãn hiện tại "Gọi ký quỹ", "Sát call"; cột "AI dự báo giảm"; ngưỡng bán giải chấp trong ô xem nhanh.','Nhãn theo kịch bản giả lập; tổng rủi ro tăng thêm.'],
-  ['Lọc riêng nhóm sắp nguy hiểm để chuẩn bị trước','p','Lọc được nhóm đang sát call hoặc đang bị gọi ký quỹ.','Lọc theo kết quả giả lập.']]},
+  ['Chọn kịch bản: VN-Index −3%, −5%, mã chủ lực giảm sàn','n','','Chọn kịch bản giả lập.','l','Giá trị cao với khách margin nhưng phải tính lại toàn tệp; cần đo hiệu năng trước.'],
+  ['Xem tỷ lệ ký quỹ dự báo của tiểu khoản yếu nhất','n','Trang khách có câu "giá giảm X% thì chạm ngưỡng call" theo từng tài khoản.','Cột tỷ lệ ký quỹ dự báo trên danh sách.','l','Làm trước cho trang một khách, nơi đã có "giá giảm X% thì chạm call".'],
+  ['Thấy khách mới bị gắn "Dự báo call / bán giải chấp" và tổng rủi ro tăng thêm','p','Nhãn hiện tại "Gọi ký quỹ", "Sát call"; cột "AI dự báo giảm"; ngưỡng bán giải chấp trong ô xem nhanh.','Nhãn theo kịch bản giả lập; tổng rủi ro tăng thêm.','l','Đi cùng giả lập ở bước 1.'],
+  ['Lọc riêng nhóm sắp nguy hiểm để chuẩn bị trước','p','Lọc được nhóm đang sát call hoặc đang bị gọi ký quỹ.','Lọc theo kết quả giả lập.','l','Đi cùng giả lập ở bước 1.']]},
  {id:'US-04',stage:'s2',title:'Đọc bức tranh tài sản trong 10 giây',pain:'Lúng túng khi khách gọi bất ngờ',steps:[
-  ['Mở trang khách: bên trái nhận định và sự kiện, bên phải tài sản','y','Trang khách có khối "Khách nhìn nhanh" và các tab Tổng quan, Danh mục, Hoạt động, Phân tích.','Bố cục chưa chia trái/phải 65/35 như mẫu.'],
-  ['Đọc 3 dòng tóm tắt AI: biến động NAV, lần hẹn trước, việc nên làm','p','Khối "Đáng chú ý" và "Đọc nhanh" do hệ thống tính theo quy tắc: tiền nhàn rỗi, dấu hiệu rời bỏ, nộp tiền chưa giao dịch, lời hứa cần kiểm tra.','Tóm tắt do AI viết; khối "Hôm nay nên làm gì" (đang ở nhánh customer360-ui, chưa vào dev_backoffice).'],
-  ['Quét các khối tài sản: NAV so VN-Index, ký quỹ từng tiểu khoản, top mã, Beta, hoa hồng, tính cách','p','Hiệu suất so VN-Index, tỷ lệ ký quỹ từng tài khoản, mã nắm lớn nhất, ngành lớn nhất, phí giao dịch.','Beta; hoa hồng của broker; tính cách khách.'],
-  ['Gạt Cá nhân ↔ Hộ gia đình để gộp hoặc tách số liệu','n','Hiện quan hệ "Cùng hộ gia đình với", "Đồng sở hữu với".','Gộp số liệu theo hộ gia đình.']]},
+  ['Mở trang khách: bên trái nhận định và sự kiện, bên phải tài sản','y','Trang khách có khối "Khách nhìn nhanh" và các tab Tổng quan, Danh mục, Hoạt động, Phân tích.','Bố cục chưa chia trái/phải 65/35 như mẫu.','',''],
+  ['Đọc 3 dòng tóm tắt AI: biến động NAV, lần hẹn trước, việc nên làm','p','Khối "Đáng chú ý" và "Đọc nhanh" do hệ thống tính theo quy tắc: tiền nhàn rỗi, dấu hiệu rời bỏ, nộp tiền chưa giao dịch, lời hứa cần kiểm tra.','Tóm tắt do AI viết; khối "Hôm nay nên làm gì" (đang ở nhánh customer360-ui, chưa vào dev_backoffice).','c','Đã làm xong ở nhánh customer360-ui, chỉ cần merge; tác động lớn nhất, rẻ nhất.'],
+  ['Quét các khối tài sản: NAV so VN-Index, ký quỹ từng tiểu khoản, top mã, Beta, hoa hồng, tính cách','p','Hiệu suất so VN-Index, tỷ lệ ký quỹ từng tài khoản, mã nắm lớn nhất, ngành lớn nhất, phí giao dịch.','Beta; hoa hồng của broker; tính cách khách.','b','Beta ít dùng khi gọi khách; "tính cách" do máy suy ra dễ sai và nhạy cảm.'],
+  ['Gạt Cá nhân ↔ Hộ gia đình để gộp hoặc tách số liệu','n','Hiện quan hệ "Cùng hộ gia đình với", "Đồng sở hữu với".','Gộp số liệu theo hộ gia đình.','l','Đã có quan hệ hộ gia đình; gộp số liệu cần xử lý quyền xem và che dữ liệu người thân.']]},
  {id:'US-05',stage:'s2',title:'Đọc dòng sự kiện, tín hiệu và lọc chéo',pain:'Nhiều lệnh T+ gây nhiễu, không thấy ý định của khách, không biết dữ liệu có mới không',steps:[
-  ['Kiểm tra trạng thái đồng bộ từng CTCK; mất kết nối thì nhắc khách cấp lại quyền','p','Ghi "Dữ liệu tới ..." cho tiền, lệnh, danh mục; hạn 15 phút cho tiền và lệnh, 1 ngày cho danh mục.','Trạng thái theo từng CTCK; nhắc khách cấp lại quyền.'],
-  ['Xem dòng sự kiện đã gom lệnh T+, lịch sự kiện doanh nghiệp, ý định trên app','p','Lịch sử tương tác, dòng tiền 90 ngày, lệnh mua/bán, cổ tức tiền mặt.','Gom lệnh lướt T+; lịch sự kiện doanh nghiệp sắp tới; ý định trên app.'],
-  ['Bấm một mã hoặc CTCK để lọc chéo khối nhận định và dòng sự kiện','n','','Lọc chéo theo mã hoặc CTCK.'],
-  ['Đọc gợi ý hành động tiếp theo','y','Mỗi điểm đáng chú ý kèm câu gợi ý việc nên làm; bảng Giải pháp ký quỹ ghi phương án được phép / bị chặn.',''],
-  ['Hỏi AI trên dữ liệu của khách','y','Ô Hỏi trợ lý ngay trên trang khách.','']]},
+  ['Kiểm tra trạng thái đồng bộ từng CTCK; mất kết nối thì nhắc khách cấp lại quyền','p','Ghi "Dữ liệu tới ..." cho tiền, lệnh, danh mục; hạn 15 phút cho tiền và lệnh, 1 ngày cho danh mục.','Trạng thái theo từng CTCK; nhắc khách cấp lại quyền.','l','Giúp tránh tư vấn sai số; nối thêm theo CTCK vào phần độ mới dữ liệu đã có.'],
+  ['Xem dòng sự kiện đã gom lệnh T+, lịch sự kiện doanh nghiệp, ý định trên app','p','Lịch sử tương tác, dòng tiền 90 ngày, lệnh mua/bán, cổ tức tiền mặt.','Gom lệnh lướt T+; lịch sự kiện doanh nghiệp sắp tới; ý định trên app.','l','Lịch sự kiện doanh nghiệp cần nguồn dữ liệu thị trường; ý định trên app chưa có nguồn.'],
+  ['Bấm một mã hoặc CTCK để lọc chéo khối nhận định và dòng sự kiện','n','','Lọc chéo theo mã hoặc CTCK.','b','Phức tạp, ít lần dùng; lọc CTCK ở tab Danh mục đã đủ phần lớn trường hợp.'],
+  ['Đọc gợi ý hành động tiếp theo','y','Mỗi điểm đáng chú ý kèm câu gợi ý việc nên làm; bảng Giải pháp ký quỹ ghi phương án được phép / bị chặn.','','',''],
+  ['Hỏi AI trên dữ liệu của khách','y','Ô Hỏi trợ lý ngay trên trang khách.','','','']]},
  {id:'US-06',stage:'s3',title:'Soi từng tiểu khoản, hành vi và lãi vay',pain:'Tư vấn theo cảm tính, thiếu bằng chứng',steps:[
-  ['Bấm "Xem đầy đủ" để mở ngăn kéo chi tiết, giữ nguyên trang khách','p','"Xem tất cả ›" chuyển sang tab chi tiết.','Ngăn kéo trượt giữ nguyên trang nền.'],
-  ['Danh mục từng tiểu khoản: giá vốn, hàng/tiền chờ về, mức tập trung ngành','p','Giá vốn, lãi/lỗ từng mã, lọc theo CTCK, ngành lớn nhất, mức tập trung.','Hàng và tiền đang chờ về (T+).'],
-  ['Hành vi: tỷ lệ thắng theo ngành, chốt non hay gồng lỗ, lệnh đã đóng làm dẫn chứng','p','Số lệnh thắng/thua, chốt non hay gồng lỗ, thời gian giữ trung vị, hành vi so với khẩu vị đã khai.','Tỷ lệ thắng theo ngành; danh sách lệnh đã đóng làm dẫn chứng.'],
-  ['Giả lập từng tiểu khoản, so lãi vay giữa các CTCK','p','Mức giảm giá chạm ngưỡng call; lãi vay 30 ngày; phí và thuế bán.','Giả lập số tiền thiếu theo kịch bản; so lãi suất giữa các CTCK.'],
-  ['Nhấn ESC để đóng ngăn kéo, quay lại trang khách','n','','Phụ thuộc ngăn kéo ở bước 1.']]},
+  ['Bấm "Xem đầy đủ" để mở ngăn kéo chi tiết, giữ nguyên trang khách','p','"Xem tất cả ›" chuyển sang tab chi tiết.','Ngăn kéo trượt giữ nguyên trang nền.','b','Trùng với tab chi tiết đã có, làm lại tốn công mà không thêm thông tin.'],
+  ['Danh mục từng tiểu khoản: giá vốn, hàng/tiền chờ về, mức tập trung ngành','p','Giá vốn, lãi/lỗ từng mã, lọc theo CTCK, ngành lớn nhất, mức tập trung.','Hàng và tiền đang chờ về (T+).','l','Hàng/tiền chờ về có ích khi tư vấn mua thêm; phần còn lại đã có.'],
+  ['Hành vi: tỷ lệ thắng theo ngành, chốt non hay gồng lỗ, lệnh đã đóng làm dẫn chứng','p','Số lệnh thắng/thua, chốt non hay gồng lỗ, thời gian giữ trung vị, hành vi so với khẩu vị đã khai.','Tỷ lệ thắng theo ngành; danh sách lệnh đã đóng làm dẫn chứng.','l','Đã có thắng/thua, chốt non hay gồng lỗ; phần thêm là "có thì tốt".'],
+  ['Giả lập từng tiểu khoản, so lãi vay giữa các CTCK','p','Mức giảm giá chạm ngưỡng call; lãi vay 30 ngày; phí và thuế bán.','Giả lập số tiền thiếu theo kịch bản; so lãi suất giữa các CTCK.','l','Cần biểu phí từng CTCK, hiện dữ liệu chưa có.'],
+  ['Nhấn ESC để đóng ngăn kéo, quay lại trang khách','n','','Phụ thuộc ngăn kéo ở bước 1.','b','Không làm ngăn kéo thì không cần.']]},
  {id:'US-07',stage:'s4',fast:true,title:'Soạn tin Zalo và gửi tư vấn',pain:'Soạn tin mất thời gian, dễ lộ việc đang theo dõi khách',steps:[
-  ['Bấm "Soạn tin Zalo" ở gợi ý, hoặc phím Z ngay ở danh sách','p','Từ một vấn đề có nút "Gửi email" và "Chat"; AI viết sẵn email.','Nút soạn tin Zalo; phím tắt Z.'],
-  ['Chọn giọng văn: khẩn, lịch sự, ngắn gọn','n','','Chọn giọng văn cho tin nhắn.'],
-  ['Sửa vài câu, chèn link báo cáo có đo lượt mở','n','','Chèn link có đo lượt mở.'],
-  ['Copy và mở Zalo, hoặc gọi điện','p','Ghi cuộc gọi bằng nút "Log a call".','Nút "Copy & Mở Zalo".']]},
+  ['Bấm "Soạn tin Zalo" ở gợi ý, hoặc phím Z ngay ở danh sách','p','Từ một vấn đề có nút "Gửi email" và "Chat"; AI viết sẵn email.','Nút soạn tin Zalo; phím tắt Z.','c','Zalo là kênh chính với khách; hiện mới có email và Chat.'],
+  ['Chọn giọng văn: khẩn, lịch sự, ngắn gọn','n','','Chọn giọng văn cho tin nhắn.','b','AI đã viết sẵn tin; broker sửa tay nhanh hơn chọn giọng.'],
+  ['Sửa vài câu, chèn link báo cáo có đo lượt mở','n','','Chèn link có đo lượt mở.','b','Ngược với yêu cầu "không lộ việc theo dõi" ở bước 2; cần hỏi lại người viết kịch bản.'],
+  ['Copy và mở Zalo, hoặc gọi điện','p','Ghi cuộc gọi bằng nút "Log a call".','Nút "Copy & Mở Zalo".','c','Đi cùng bước 1; công nhỏ.']]},
  {id:'US-08',stage:'s5',fast:true,title:'Ghi nhận nhanh và chuyển khách kế tiếp',pain:'Quên ghi lại, cảnh báo cũ báo lặp, không đo được hiệu quả khuyến nghị',steps:[
-  ['Mở hộp ghi nhận ngay sau khi gửi tin hoặc gọi xong','y','Hộp ghi lại đã làm gì (gọi, nhắn, xem danh mục, tạo việc) và kết quả (khách trả lời, cần theo dõi, chưa trả lời).',''],
-  ['Chọn trạng thái: đã xong, hẹn nhắc lại, lưu mã vừa khuyến nghị kèm vùng giá','p','"Đã xử lý xong"; hoãn 1, 3, 7 ngày; nhắc kiểm tra lời hứa của khách.','Mốc 2 giờ / sáng mai; lưu mã vừa khuyến nghị kèm vùng giá.'],
-  ['Bấm Lưu, có Hoàn tác trong 5 giây','p','Lưu được.','Nút Hoàn tác 5 giây.'],
-  ['Hệ thống hạ mức khẩn cấp và đưa khách kế tiếp lên','p','Xử lý xong thì mức của khách được tính lại, danh sách tự xếp lại.','Tự mở khách kế tiếp.']]}
+  ['Mở hộp ghi nhận ngay sau khi gửi tin hoặc gọi xong','y','Hộp ghi lại đã làm gì (gọi, nhắn, xem danh mục, tạo việc) và kết quả (khách trả lời, cần theo dõi, chưa trả lời).','','',''],
+  ['Chọn trạng thái: đã xong, hẹn nhắc lại, lưu mã vừa khuyến nghị kèm vùng giá','p','"Đã xử lý xong"; hoãn 1, 3, 7 ngày; nhắc kiểm tra lời hứa của khách.','Mốc 2 giờ / sáng mai; lưu mã vừa khuyến nghị kèm vùng giá.','c','Trong phiên cần hẹn trong ngày; hiện chỉ có 1, 3, 7 ngày.'],
+  ['Bấm Lưu, có Hoàn tác trong 5 giây','p','Lưu được.','Nút Hoàn tác 5 giây.','c','Công nhỏ, tránh ghi nhầm vào hồ sơ khách dùng cho thanh tra.'],
+  ['Hệ thống hạ mức khẩn cấp và đưa khách kế tiếp lên','p','Xử lý xong thì mức của khách được tính lại, danh sách tự xếp lại.','Tự mở khách kế tiếp.','b','Danh sách đã tự xếp lại; tự nhảy khách dễ làm mất mạch. Thay bằng nút "Khách tiếp theo".']]}
 ];
 
-const KEY='rm-plan-done',LBL={y:'Đã có',d:'Đã làm',p:'Một phần',n:'Chưa có'};
+const VL={c:'Cần làm',l:'Làm sau',b:'Xem lại'},KEY='rm-plan-done',LBL={y:'Đã có',d:'Đã làm',p:'Một phần',n:'Chưa có'};
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let done=new Set(),filter='';
 const steps=STORIES.flatMap(s=>s.steps.map((x,i)=>({story:s,id:`${s.id}:${i+1}`,code:x[1]})));
@@ -189,18 +196,18 @@ document.getElementById('list').innerHTML=STAGES.map(g=>`<section class="stage $
   <header><h2>${g.name}</h2><p>${g.screen} · ${g.goal}</p><span class="cnt" data-g="${g.id}"></span></header>
   ${STORIES.filter(s=>s.stage===g.id).map(s=>`<article class="card story" data-s="${s.id}">
     <header><span class="id">${s.id}</span><div><h4>${esc(s.title)}</h4><div class="pain">Giải quyết: ${esc(s.pain)}</div></div>${s.fast?'<span class="tag">luồng nhanh</span>':''}<span class="pills"></span></header>
-    <table><thead><tr><th title="Đã làm"></th><th>#</th><th>Bước</th><th>Trạng thái</th><th>Code đang có</th><th>Còn thiếu</th></tr></thead><tbody>
-    ${s.steps.map(([t,k,has,miss],i)=>{const id=`${s.id}:${i+1}`;return `<tr data-id="${id}">
+    <table><thead><tr><th title="Đã làm"></th><th>#</th><th>Bước</th><th>Trạng thái</th><th>Code đang có</th><th>Còn thiếu</th><th>Đánh giá</th></tr></thead><tbody>
+    ${s.steps.map(([t,k,has,miss,v,why],i)=>{const id=`${s.id}:${i+1}`;return `<tr data-id="${id}" data-v="${v||''}">
       <td class="chk"><input type="checkbox" data-id="${id}" aria-label="Đã làm bước ${i+1} của ${s.id}"${k==='y'?' checked disabled title="Code đã có"':''}></td>
       <td class="num">${i+1}</td><td class="step">${esc(t)}</td><td class="st"><span class="pill"></span></td>
-      <td class="has">${has?esc(has):'<span class="dash">—</span>'}</td><td class="miss">${miss?esc(miss):'<span class="dash">—</span>'}</td></tr>`}).join('')}
+      <td class="has">${has?esc(has):'<span class="dash">—</span>'}</td><td class="miss">${miss?esc(miss):'<span class="dash">—</span>'}</td><td class="vd">${v?`<span class="pill ${v}v">${VL[v]}</span><div class="why">${esc(why)}</div>`:'<span class="dash">—</span>'}</td></tr>`}).join('')}
     </tbody></table></article>`).join('')}
 </section>`).join('');
 document.getElementById('stages').innerHTML=STAGES.map(g=>`<a class="card ${g.id}" href="#${g.id}"><h3>${g.name}</h3><p>${g.screen}</p><div class="bar sm" data-bar="${g.id}"></div><div class="cnt" data-sc="${g.id}"></div></a>`).join('');
 
 function update(){
   document.querySelectorAll('tr[data-id]').forEach(tr=>{const st=steps.find(x=>x.id===tr.dataset.id),k=kOf(st);
-    tr.className=(k==='d'?'d ':'')+(filter&&(k==='d'?'y':k)===filter?'hit':'');tr.dataset.k=k==='d'?'y':k;
+    const hit=filter.startsWith('v:')?tr.dataset.v===filter.slice(2):(k==='d'?'y':k)===filter;tr.className=(k==='d'?'d ':'')+(filter&&hit?'hit':'');tr.dataset.k=k==='d'?'y':k;
     const p=tr.querySelector('.st .pill');p.className='pill '+k;p.textContent=LBL[k];
     const box=tr.querySelector('input');if(!box.disabled)box.checked=done.has(st.id)});
   document.querySelectorAll('.story').forEach(a=>{const t=tally(steps.filter(x=>x.story.id===a.dataset.s));
@@ -211,6 +218,7 @@ function update(){
     document.querySelector(`[data-bar="${g.id}"]`).innerHTML=bar(t);
     document.getElementById(g.id).classList.toggle('none',!!filter&&!document.querySelector(`#${g.id} tr.hit`))});
   const t=tally(steps);
+  ['c','l','b'].forEach(v=>document.getElementById('v'+v).textContent=document.querySelectorAll(`tr[data-v="${v}"]`).length);
   document.getElementById('bar').innerHTML=bar(t);
   [['ny',t.y],['np',t.p],['nn',t.n],['nt',steps.length]].forEach(([i,v])=>document.getElementById(i).textContent=v)}
 
