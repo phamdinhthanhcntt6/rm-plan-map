@@ -8,7 +8,7 @@
   --y:#2f7d4f;--yb:#e6f3eb;--d:#1f6fb2;--db:#e5eff9;--p:#a3670a;--pb:#fcf1dc;--n:#b8403f;--nb:#fbe8e7}
 *{box-sizing:border-box}
 body{margin:0;background:#fafbfc;color:var(--ink);font:15px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-main{width:1400px;margin:0 auto;padding:28px 0 48px}
+main{width:1392px;margin:0 auto;padding:28px 0 48px}
 h1{margin:0;font-size:24px;line-height:1.25}
 .sub{margin:6px 0 0;color:var(--mute)}
 code{font:13px ui-monospace,Menlo,monospace;background:var(--soft);padding:1px 4px;border-radius:4px}
@@ -66,10 +66,18 @@ td.chk{width:40px;text-align:center}
 td.chk input{width:16px;height:16px;margin:2px 0 0;accent-color:var(--y);cursor:pointer}
 td.chk input:disabled{cursor:default}
 td.num{width:28px;color:var(--mute)}
-td.step{width:230px;font-weight:500}
+td.step{width:330px;font-weight:500}
+.help{margin-top:6px;padding:7px 9px;border-radius:6px;background:#f3f5fb;color:#3d4452;font-weight:400;font-size:13.5px;line-height:1.5}
+.help b{color:#2c3e8f;font-weight:600}
+body.nohelp .help{display:none}
+.tg{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mute);cursor:pointer}
+.gloss{margin-top:14px;padding:0 16px}
+.gloss summary{cursor:pointer;padding:11px 0;font-weight:600}
+.gloss dl{display:grid;grid-template-columns:220px 1fr;gap:6px 16px;margin:0 0 14px;font-size:14px}
+.gloss dt{font-weight:600}.gloss dd{margin:0;color:var(--mute)}
 td.st{width:104px}
-td.has{width:270px;color:#3d4148}
-td.vd{width:250px}
+td.has{width:240px;color:#3d4148}
+td.vd{width:230px}
 .why{margin-top:5px;font-size:13px;color:var(--mute);line-height:1.4}
 .pill.cv{color:#fff;background:#2f7d4f}.pill.lv{color:#5a4a00;background:#f2e3a6}.pill.bv{color:#555;background:#e6e7ea}
 td.miss{color:#3d4148}
@@ -111,6 +119,8 @@ footer{margin-top:28px;color:var(--mute);font-size:13px}
 
 <nav class="stages" id="stages"></nav>
 
+<details class="card gloss"><summary>Thuật ngữ hay gặp trong trang</summary><dl id="gloss"></dl></details>
+
 <div class="tools">
   <span class="lbl">Hiện:</span>
   <button type="button" data-f="" aria-pressed="true">Tất cả</button>
@@ -121,6 +131,7 @@ footer{margin-top:28px;color:var(--mute);font-size:13px}
   <button type="button" data-f="v:c">Cần làm <b id="vc"></b></button>
   <button type="button" data-f="v:l">Làm sau <b id="vl"></b></button>
   <button type="button" data-f="v:b">Xem lại <b id="vb"></b></button>
+  <label class="tg"><input type="checkbox" id="showHelp" checked> Hiện giải thích công dụng</label>
 </div>
 
 <div id="list"></div>
@@ -183,6 +194,64 @@ const STORIES=[
   ['Hệ thống hạ mức khẩn cấp và đưa khách kế tiếp lên','p','Xử lý xong thì mức của khách được tính lại, danh sách tự xếp lại.','Tự mở khách kế tiếp.','b','Danh sách đã tự xếp lại; tự nhảy khách dễ làm mất mạch. Thay bằng nút "Khách tiếp theo".']]}
 ];
 
+
+// Công dụng của từng bước: giải thích bằng lời thường, kèm ví dụ.
+const HELP={
+'US-01':[
+ 'Bốn ô số lớn ở đầu màn danh sách, cộng cho cả tệp khách của broker. Ví dụ: "Tổng tài sản 120 tỷ · 6 khách sát call · 4,5 tỷ tiền nhàn rỗi · 3 khách đang quan tâm mã". Mở máy đầu phiên là biết hôm nay nhiều việc hay ít, việc gì gấp.',
+ 'Các nút lọc có sẵn, bấm một lần là ra đúng nhóm khách. Ví dụ bấm "Cảnh báo margin" chỉ còn khách đang hoặc sắp bị gọi ký quỹ. Không phải tự dựng điều kiện lọc mỗi sáng.',
+ 'Danh sách tự đưa khách gấp nhất lên đầu, mỗi dòng có một câu lý do ngắn, ví dụ "Tài khoản VPS sát call, tỷ lệ 0,36". Broker cứ gọi từ trên xuống.',
+ 'Dùng phím ↑ ↓ để đi qua từng khách, Enter để mở, thay vì phải rê chuột. Giúp người làm nhiều khách mỗi ngày thao tác nhanh hơn.',
+ 'Từ dòng khách có hai đường: mở trang chi tiết nếu ca phức tạp, hoặc gửi tin Zalo ngay nếu đã rõ cần nói gì (ví dụ nhắc nộp tiền ký quỹ). Ca đơn giản không cần mở trang chi tiết.'],
+'US-02':[
+ 'Gõ hoặc bấm một mã cổ phiếu, danh sách chỉ còn khách đang cầm mã đó, ai cầm nhiều (tỷ trọng cao) đứng trước. Ví dụ HPG ra tin xấu lúc 10 giờ: biết ngay 12 khách bị ảnh hưởng và gọi ai trước.',
+ 'Lọc khách theo công ty chứng khoán đang mở tài khoản (VPS, SSI, TCBS...). "Gom hộ gia đình" cộng tài sản của vợ, chồng, con... thành một nhóm để thấy quy mô thật của cả nhà.',
+ 'Chế độ xem bảng thường, sắp xếp theo cột như Excel: ai nhiều tài sản nhất, ai nhiều tiền mặt nhất, ai lâu chưa được gọi. Dùng khi rà soát tệp ngoài giờ giao dịch.',
+ 'Trong phiên, số liệu trên dòng tự cập nhật theo giá (nhấp nháy khi đổi), nhưng thứ tự dòng không tự nhảy. Tránh việc đang bấm khách A thì dòng đổi chỗ, bấm nhầm sang khách B.',
+ 'Khi độ gấp của khách đã đổi, đầu bảng hiện thanh "Thứ tự đã thay đổi, bấm để sắp xếp lại". Broker chủ động bấm khi sẵn sàng, danh sách không tự xáo trộn.'],
+'US-03':[
+ 'Chọn một tình huống giả định ở đầu bảng, ví dụ "VN-Index giảm 5%" hoặc "mã chủ lực giảm sàn 7%". Hệ thống tính thử như thể điều đó đã xảy ra, chưa có gì thật.',
+ 'Với mỗi khách, hiện tỷ lệ ký quỹ dự kiến của tài khoản yếu nhất nếu tình huống xảy ra. Ví dụ hôm nay 45%, nếu thị trường giảm 5% còn 31%, dưới ngưỡng call 35%.',
+ 'Khách nào sẽ bị gọi ký quỹ hoặc bị bán giải chấp theo tình huống đó thì được gắn nhãn, kèm một ô tổng: "thêm 8 khách bị call, cần nộp thêm 3,2 tỷ".',
+ 'Lọc riêng nhóm sắp gặp rủi ro để gọi trước 1–2 phiên, khuyên nộp thêm tiền hoặc giảm vay, thay vì đợi CTCK báo call rồi mới chạy.'],
+'US-04':[
+ 'Bấm vào khách là mở trang tổng hợp mọi thứ về người đó (Customer 360). Mẫu thiết kế chia trang 65% bên trái cho nhận định AI và sự kiện, 35% bên phải cho số liệu tài sản.',
+ 'Ba câu tóm tắt do AI viết, đọc trong 10 giây trước khi nhấc máy. Ví dụ: "NAV giảm 8% tuần này do HPG. Lần trước hẹn xem lại tỷ lệ vay. Nên gọi nhắc nộp 120 triệu trước 14h."',
+ 'Các khối số liệu bên phải: tài sản (NAV) và lãi/lỗ so với VN-Index, thanh tỷ lệ ký quỹ từng tài khoản, các mã nắm nhiều nhất và Beta (mức dao động so với thị trường; Beta 1,5 nghĩa là thị trường giảm 1% thì danh mục giảm khoảng 1,5%), phí/hoa hồng khách mang lại, và tính cách khách (thích nói ngắn hay kỹ).',
+ 'Công tắc ở đầu trang: "Cá nhân" xem riêng khách này; "Hộ gia đình" cộng gộp cả tài khoản người thân mà khách quản lý chung. Dùng khi khách nói "tính cả tài khoản của vợ tôi".'],
+'US-05':[
+ 'Mỗi CTCK có một chấm màu cho biết dữ liệu còn kết nối không. Chấm đỏ nghĩa là đã mất kết nối (ví dụ khách đổi mật khẩu), số liệu có thể cũ, cần nhắn khách cấp lại quyền trước khi tư vấn bằng số đó.',
+ 'Dòng thời gian các việc đã xảy ra với khách. Lệnh mua bán ngắn hạn (lướt T+) được gom lại cho đỡ rối; có lịch sự kiện doanh nghiệp sắp tới (báo cáo tài chính, chốt quyền cổ tức, ETF cơ cấu); và "ý định" là dấu hiệu khách đang xem mã nào nhiều trên app.',
+ 'Bấm một mã (ví dụ HPG) hoặc một CTCK thì cả khối nhận định AI lẫn dòng thời gian cùng lọc theo đó, chỉ còn chuyện liên quan HPG. Dùng khi đang trao đổi với khách về đúng một mã.',
+ 'Thẻ đề xuất việc nên làm ngay, ví dụ "Chuyển 200 triệu từ SSI sang VPS để cứu call", "Đổi khoản vay sang nơi lãi thấp hơn", "Khách có 450 triệu nhàn rỗi, tư vấn giải ngân".',
+ 'Ô gõ câu hỏi bằng lời thường, ví dụ "Khách này lãi bao nhiêu với HPG từ đầu năm?". AI trả lời từ dữ liệu thật của khách, broker không phải tự cộng trừ.'],
+'US-06':[
+ 'Bấm "Xem đầy đủ" ở một khối thì một ngăn trượt ra từ cạnh phải, chiếm khoảng 65% màn hình, hiện số liệu chi tiết. Trang khách vẫn nằm ở nền nên không mất chỗ đang xem hay bộ lọc đang chọn.',
+ 'Mở từng tài khoản con để xem giá vốn bình quân từng mã (giá mua trung bình), hàng hoặc tiền đang chờ về (mua hôm nay, 2,5 ngày sau mới bán hoặc rút được, gọi là T+2,5), và khách đang dồn bao nhiêu % vào một ngành.',
+ 'Phân tích thói quen giao dịch: tỷ lệ lệnh có lãi theo từng ngành, có hay "chốt non" (bán sớm khi mới lãi chút) hay "gồng lỗ" (giữ lâu khi đang lỗ), kèm 5–7 lệnh thật làm bằng chứng. Giúp góp ý cho khách bằng số liệu, không bằng cảm tính.',
+ 'Tính thử cho từng tài khoản: nếu giá giảm X% thì thiếu bao nhiêu tiền ký quỹ. So lãi vay margin giữa các CTCK, ví dụ VPS 13%/năm, SSI 11,5%/năm, chuyển khoản vay sang SSI thì tiết kiệm khoảng 30 triệu/năm.',
+ 'Nhấn ESC hoặc bấm ra ngoài để đóng ngăn chi tiết, quay về trang khách, sẵn sàng liên hệ.'],
+'US-07':[
+ 'Nút mở khung soạn tin Zalo với nội dung đã điền sẵn số liệu của khách. Ở luồng nhanh, broker nhấn phím Z ngay trên danh sách mà không cần mở trang khách.',
+ 'Chọn kiểu viết tin: Khẩn cấp, Lịch sự hoặc Ngắn gọn. Mẫu tin dùng lý do thị trường tự nhiên ("thị trường chiều nay biến động...") chứ không nói "em thấy anh vừa xem mã X", để khách không thấy bị theo dõi.',
+ 'Sửa vài câu theo giọng riêng, chèn link báo cáo hoặc nhận định. Link có đếm lượt bấm, nên biết khách có mở đọc không.',
+ 'Nút "Copy & Mở Zalo": chép nội dung tin rồi mở Zalo để dán và gửi (vì hệ thống không gửi thay qua Zalo cá nhân). Hoặc bấm "Gọi điện" để nói chuyện trực tiếp.'],
+'US-08':[
+ 'Gửi tin hoặc gọi xong là hiện hộp ghi chú nhanh, mất khoảng 5 giây, ghi ngay khi còn nhớ thay vì để cuối ngày.',
+ 'Chọn kết quả: "Đã xử lý xong"; "Hẹn nhắc lại" sau 2 giờ, sáng mai hoặc tuần sau; hoặc "Lưu mã vừa khuyến nghị" kèm vùng giá (ví dụ "khuyên mua FPT 95–97") để sau này đo khuyến nghị có đúng không.',
+ 'Bấm "Lưu & Hoàn tất". Trong 5 giây có nút "Hoàn tác" nếu bấm nhầm.',
+ 'Lưu xong, hệ thống tự hạ độ gấp của khách vừa xử lý, bỏ khỏi nhóm "Cần xử lý" và đưa khách kế tiếp lên, để broker làm liên tục. Hôm sau cũng không báo lại cảnh báo đã xử lý.']
+};
+const GLOSS=[
+ ['Call margin (gọi ký quỹ)','Khi tỷ lệ ký quỹ tụt dưới ngưỡng, CTCK yêu cầu khách nộp thêm tiền hoặc bán bớt cổ phiếu.'],
+ ['Tỷ lệ ký quỹ (Rtt)','Phần tài sản thật của khách so với tổng tài sản khi có vay. Càng thấp càng nguy hiểm.'],
+ ['Force sell (bán giải chấp)','Khách không nộp kịp thì CTCK tự bán cổ phiếu của khách để thu nợ.'],
+ ['NAV','Tổng giá trị tài sản ròng của khách: tiền + cổ phiếu − nợ vay.'],
+ ['T+ / lướt T+','Cổ phiếu mua hôm nay khoảng 2,5 ngày sau mới về tài khoản. Lướt T+ là mua rồi bán ngay khi hàng về.'],
+ ['Tiểu khoản','Một khách có thể có nhiều tài khoản con, ở một hoặc nhiều CTCK.'],
+ ['CTCK','Công ty chứng khoán (VPS, SSI, TCBS...).'],
+ ['Phím hàng','Broker khuyến nghị khách mua hoặc bán một mã.']
+];
 const VL={c:'Cần làm',l:'Làm sau',b:'Xem lại'},KEY='rm-plan-done',LBL={y:'Đã có',d:'Đã làm',p:'Một phần',n:'Chưa có'};
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let done=new Set(),filter='';
@@ -199,7 +268,7 @@ document.getElementById('list').innerHTML=STAGES.map(g=>`<section class="stage $
     <table><thead><tr><th title="Đã làm"></th><th>#</th><th>Bước</th><th>Trạng thái</th><th>Code đang có</th><th>Còn thiếu</th><th>Đánh giá</th></tr></thead><tbody>
     ${s.steps.map(([t,k,has,miss,v,why],i)=>{const id=`${s.id}:${i+1}`;return `<tr data-id="${id}" data-v="${v||''}">
       <td class="chk"><input type="checkbox" data-id="${id}" aria-label="Đã làm bước ${i+1} của ${s.id}"${k==='y'?' checked disabled title="Code đã có"':''}></td>
-      <td class="num">${i+1}</td><td class="step">${esc(t)}</td><td class="st"><span class="pill"></span></td>
+      <td class="num">${i+1}</td><td class="step">${esc(t)}<div class="help"><b>Công dụng:</b> ${esc(HELP[s.id][i])}</div></td><td class="st"><span class="pill"></span></td>
       <td class="has">${has?esc(has):'<span class="dash">—</span>'}</td><td class="miss">${miss?esc(miss):'<span class="dash">—</span>'}</td><td class="vd">${v?`<span class="pill ${v}v">${VL[v]}</span><div class="why">${esc(why)}</div>`:'<span class="dash">—</span>'}</td></tr>`}).join('')}
     </tbody></table></article>`).join('')}
 </section>`).join('');
@@ -235,6 +304,8 @@ async function load(){
   const local=localStorage.getItem(KEY);let list=[];
   if(local)list=JSON.parse(local);else try{const r=await fetch('done.json',{cache:'no-store'});if(r.ok)list=await r.json()}catch{}
   done=new Set(list);update()}
+document.getElementById('gloss').innerHTML=GLOSS.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('');
+document.getElementById('showHelp').onchange=e=>document.body.classList.toggle('nohelp',!e.target.checked);
 load();
 </script>
 </body>
