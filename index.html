@@ -2,46 +2,42 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<title>Tiến độ: Danh sách khách → Customer 360</title>
+<title>Kế hoạch: Danh sách khách hàng và Khách hàng 360 (theo PRD v5)</title>
 <style>
 :root{--ink:#26292e;--mute:#62666d;--line:#e2e4e8;--soft:#f6f7f9;
-  --y:#2f7d4f;--yb:#e6f3eb;--d:#1f6fb2;--db:#e5eff9;--p:#a3670a;--pb:#fcf1dc;--n:#b8403f;--nb:#fbe8e7}
+  --y:#2f7d4f;--yb:#e6f3eb;--p:#a3670a;--pb:#fcf1dc;--n:#b8403f;--nb:#fbe8e7;--k:#5b3fa8;--kb:#eee8fa}
 *{box-sizing:border-box}
 body{margin:0;background:#fafbfc;color:var(--ink);font:15px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 main{width:1392px;margin:0 auto;padding:28px 0 48px}
 h1{margin:0;font-size:24px;line-height:1.25}
 .sub{margin:6px 0 0;color:var(--mute)}
 code{font:13px ui-monospace,Menlo,monospace;background:var(--soft);padding:1px 4px;border-radius:4px}
-
-.top{margin-top:20px}
 .card{background:#fff;border:1px solid var(--line);border-radius:10px}
+.top{margin-top:20px;display:grid;grid-template-columns:1.1fr 1fr;gap:12px}
 .overall{padding:18px 20px}
-.nums{display:flex;gap:28px;margin-top:12px}
+.overall h3{margin:0 0 2px;font-size:15px}
+.nums{display:flex;gap:28px;margin-top:10px}
 .nums div{display:flex;flex-direction:column}
 .nums b{font-size:28px;line-height:1.1}
 .nums span{color:var(--mute);font-size:14px}
-.nums .y b{color:var(--y)}.nums .p b{color:var(--p)}.nums .n b{color:var(--n)}
-.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--nb)}
+.nums .y b{color:var(--y)}.nums .p b{color:var(--p)}.nums .n b{color:var(--n)}.nums .k b{color:var(--k)}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--nb);margin-top:12px}
 .bar i{display:block}.bar .y{background:var(--y)}.bar .p{background:#e0a43a}
-.bar.sm{height:6px;border-radius:3px}
+.bar.sm{height:6px;border-radius:3px;margin-top:0}
 .how{padding:16px 18px;font-size:14px;color:var(--mute)}
 .how b{color:var(--ink)}
-.how p{margin:0}
-.how{display:flex;align-items:center;gap:24px}
-.how .btns{display:flex;gap:8px;margin-left:auto}
-
+.how p{margin:0 0 6px}
+.how .btns{display:flex;gap:8px;margin-top:10px}
 button{font:inherit;font-size:14px;background:#fff;border:1px solid #cfd3d9;border-radius:6px;padding:5px 11px;cursor:pointer;color:var(--ink)}
 button:hover{border-color:#9aa0a8}
 button:focus-visible,input:focus-visible{outline:2px solid #3b57c9;outline-offset:2px}
 
-.stages{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:20px}
+.stages{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:16px}
 .stages a{display:block;text-decoration:none;color:inherit;padding:12px 14px;border-top:4px solid var(--c)}
-.stages a:hover{border-color:var(--c)}
 .stages h3{margin:0;font-size:15px}
 .stages p{margin:2px 0 8px;font-size:13px;color:var(--mute)}
 .stages .cnt{margin-top:6px;font-size:13px;color:var(--mute)}
 
-.pill.ownt{background:#e0ecff;color:#1d4ed8}.pill.ownh{background:#fde7f3;color:#be185d}
 .tools{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;margin-top:22px;padding:10px 0;background:#fafbfcee;backdrop-filter:blur(4px)}
 .tools .lbl{color:var(--mute);margin-right:4px}
 .tools button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -51,261 +47,1034 @@ section.stage>header{display:flex;align-items:baseline;gap:12px;padding-bottom:8
 section.stage>header h2{margin:0;font-size:19px;color:var(--c)}
 section.stage>header p{margin:0;color:var(--mute)}
 section.stage>header .cnt{margin-left:auto;font-size:14px;color:var(--mute)}
+.gate{margin:10px 0 0;padding:9px 14px;border-left:4px solid var(--c);background:#fff;border-radius:0 8px 8px 0;font-size:14px;color:#3d4148}
+.gate b{color:var(--c)}
 
 .story{margin-top:14px;overflow:hidden}
 .story>header{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--soft);border-bottom:1px solid var(--line)}
 .story .id{font-weight:700;color:var(--c)}
 .story h4{margin:0;font-size:16px}
 .story .pain{color:var(--mute);font-size:14px}
-.tag{font-size:12px;font-weight:600;padding:2px 7px;border-radius:10px;background:#fff;border:1px solid #d4d7dc;color:var(--mute);white-space:nowrap}
 .pills{margin-left:auto;display:flex;gap:5px}
-
 table{width:100%;border-collapse:collapse}
 th{font-size:12px;font-weight:600;color:var(--mute);text-align:left;padding:7px 12px;border-bottom:1px solid var(--line)}
-td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14.5px}
+td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14.5px}
 tr:last-child td{border-bottom:0}
 td.chk{width:40px;text-align:center}
 td.chk input{width:16px;height:16px;margin:2px 0 0;accent-color:var(--y);cursor:pointer}
 td.chk input:disabled{cursor:default}
 td.num{width:28px;color:var(--mute)}
-td.step{width:330px;font-weight:500}
-.help{margin-top:6px;padding:7px 9px;border-radius:6px;background:#f3f5fb;color:#3d4452;font-weight:400;font-size:13.5px;line-height:1.5}
-.help b{color:#2c3e8f;font-weight:600}
-body.nohelp .help{display:none}
-.tg{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mute);cursor:pointer}
-.gloss{margin-top:14px;padding:0 16px}
-.gloss summary{cursor:pointer;padding:11px 0;font-weight:600}
-.gloss dl{display:grid;grid-template-columns:220px 1fr;gap:6px 16px;margin:0 0 14px;font-size:14px}
-.gloss dt{font-weight:600}.gloss dd{margin:0;color:var(--mute)}
-td.st{width:104px}
-td.has{width:240px;color:#3d4148}
-td.vd{width:230px}
-.why{margin-top:5px;font-size:13px;color:var(--mute);line-height:1.4}
-.pill.cv{color:#fff;background:#2f7d4f}.pill.lv{color:#5a4a00;background:#f2e3a6}.pill.bv{color:#555;background:#e6e7ea}
-td.miss{color:#3d4148}
-td .dash{color:#b3b7bd}
+td.st{width:112px}
+td.own{width:112px;font-size:13.5px}
+td.code{width:430px;font-size:13px;line-height:1.45}
+td.code .ev{color:#3d4148;word-break:break-word}
+td.code .ms{margin-top:4px;color:var(--n)}
+td.code .pr{margin-top:4px;color:var(--mute);font-size:12px}
+td.dep{width:210px;color:#3d4148;font-size:14px}
+.at{display:block;margin-top:3px;color:var(--mute);font-size:12.5px}
+.rv{display:block;margin-top:6px;padding:6px 9px;background:var(--kb);border-radius:6px;font-size:13px;color:#3d2c73}
+.dash{color:#b3b7bd}
 tr.d td.step{color:var(--mute)}
-tr.d td.miss{text-decoration:line-through;color:#9aa0a8}
-
 .pill{display:inline-block;font-size:12px;font-weight:600;line-height:1;padding:4px 8px;border-radius:5px;white-space:nowrap}
-.pill.y{color:var(--y);background:var(--yb)}.pill.d{color:var(--d);background:var(--db)}
-.pill.p{color:var(--p);background:var(--pb)}.pill.n{color:var(--n);background:var(--nb)}
-
+.pill.y{color:var(--y);background:var(--yb)}.pill.p{color:var(--p);background:var(--pb)}
+.pill.n{color:var(--n);background:var(--nb)}.pill.d{color:var(--y);background:var(--yb)}
+.pill.k{color:var(--k);background:var(--kb)}
+.pill.s{color:#5c626b;background:#e4e6ea}
+.skb{display:block;margin-top:7px;padding:3px 9px;font-size:12.5px;color:#4a4f57}
+tr.s td.step,tr.s td.code,tr.s td.dep{color:#6b7078}
+tr.s .tt{text-decoration:line-through}
+tr.s td.chk input{visibility:hidden}
+.why{margin-top:7px;padding:6px 9px;background:#eceef1;border-radius:6px;font-size:13.5px;color:var(--ink);overflow-wrap:anywhere}
+.skf{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.skf input{flex:1 1 100%;font:inherit;font-size:14px;padding:6px 9px;border:1px solid #9aa0a8;border-radius:6px}
+.skf .ok{background:var(--ink);border-color:var(--ink);color:#fff}
+.pill.o{color:#1f4f8f;background:#e3edfa}.pill.o2{color:#0f6b5c;background:#dff3ee}.pill.o0{color:#6b7078;background:#eceef1}
+.scr{display:block;margin-top:4px;color:var(--mute);font-size:12.5px}
+.tools2{display:flex;align-items:center;gap:8px;margin:0 0 4px;padding:0 0 10px}
+.tools2 .lbl{color:var(--mute);margin-right:4px}
+.tools2 button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.gap{margin-top:16px;padding:0 18px}
+.gap summary{cursor:pointer;padding:12px 0;font-weight:600}
+.gap ul{margin:0 0 14px;padding-left:20px;font-size:14px;color:#3d4148}
+.gap li{margin:4px 0}
+.own-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.own-cards .card{padding:12px 16px}
+.own-cards h3{margin:0;font-size:15px}
+.own-cards p{margin:2px 0 6px;font-size:13px;color:var(--mute)}
+.blk{margin-right:6px}
 body[data-show] tbody tr:not(.hit){display:none}
 body[data-show] .story.none,body[data-show] section.stage.none{display:none}
-.s1{--c:#3b57c9}.s2{--c:#2f7d4f}.s3{--c:#7a4bb0}.s4{--c:#a8501e}.s5{--c:#4a5a6a}
+.s0{--c:#b8403f}.s1{--c:#3b57c9}.s2{--c:#2f7d4f}.s3{--c:#7a4bb0}.s4{--c:#4a5a6a}.s5{--c:#7b818a}
 footer{margin-top:28px;color:var(--mute);font-size:13px}
 </style>
 </head>
 <body>
 <main>
-<h1>Tiến độ luồng Danh sách khách → Customer 360</h1>
-<p class="sub">So từng bước của kịch bản với code trên <code>dev_backoffice</code> ngày 08/12/2026 (BE <code>938e8c4</code>, FE <code>1972fa4</code>).</p>
+<h1>Kế hoạch: Danh sách khách hàng và Khách hàng 360</h1>
+<p class="sub">Theo PRD v5 sửa lần cuối 17/12/2026 (<a href="https://github.com/simplize-vn/simplize_rm_platform/issues/3838#issuecomment-7798079452">phần 1</a>, <a href="https://github.com/simplize-vn/simplize_rm_platform/issues/3838#issuecomment-7798080185">phần 2</a>, trùng nội dung <code>prd-v5.html</code>) và <a href="https://github.com/simplize-vn/simplize_rm_platform/issues/3838#issuecomment-7799034827">review của anh Khánh</a> cùng ngày: 23 story chia 3 đợt, 4 việc chặn thiết kế, mốc 1–8. Dòng "PRD:" dưới mỗi việc là mục trong PRD mà việc đó lấy ra; ô tím "Review 17/12" là góp ý chưa vào PRD. Hậu làm màn Danh sách và Hôm nay, Thành làm Chi tiết 360 và cảnh báo ký quỹ; phần đợt 2, đợt 3 và việc dùng chung đã chia theo cột Người làm, chỉ mốc, nghiệm thu và phát hành để cả nhóm. <b>Plan hiện chỉ làm cho vai broker;</b> việc của vai khác nằm ở <a href="#s5">cuối trang</a>, giữ nguyên số thứ tự nên số việc trong một story có thể nhảy cách.</p>
 
 <div class="top">
+  <div class="card overall">
+    <h3>Tiến độ phần broker</h3>
+    <div class="nums" id="nums"></div>
+    <div class="bar" id="allbar"></div>
+  </div>
   <div class="card how">
-    <p><b>Đánh dấu đã làm:</b> tick ô đầu dòng. Tick lưu trên trình duyệt này.</p>
-    <p>Muốn mọi người cùng thấy: copy trạng thái rồi dán vào <code>done.json</code> trên repo.</p>
+    <p><b>Đánh dấu đã làm:</b> tick ô đầu dòng. Tick và lý do bỏ qua lưu trên trình duyệt này.</p>
+    <p><b>Việc sai hoặc không cần:</b> bấm "Bỏ qua" và ghi lý do. Việc đó không tính vào tiến độ, khôi phục lúc nào cũng được.</p>
+    <p>Muốn mọi người cùng thấy: copy trạng thái rồi dán vào <code>done.json</code> cạnh file này.</p>
+    <p><b>Hiện trạng</b> đối chiếu <code>origin/dev</code> ngày 17/12/2026 (BE <code>8005144065</code>, FE <code>91a7ab153d</code>) bằng đọc code, chưa chạy thử trên giao diện. Phần ghi "MR" nằm ở BE #4098 và FE #2602, chưa merge; các việc này đã xem trên app local.</p>
     <div class="btns"><button type="button" id="copy">Copy trạng thái</button><button type="button" id="reset">Dùng bản trên repo</button></div>
   </div>
 </div>
 
-<nav class="stages" id="stages"></nav>
+<details class="card gap" open><summary>Cập nhật từ review PRD v5 (17/12, 14:46)</summary><ul>
+<li><b>Hết chờ:</b> Pháp chế và CTO đã cho clone UI/FE từ Frappe CRM, theo review. PRD còn ghi "chờ xác nhận", cần sửa.</li>
+<li><b>Cần chốt vì review khác PRD:</b> "Hẹn nạp tiền" chuyển sang chờ khách nạp thay vì đóng cảnh báo (D1-08); xác nhận giai đoạn bằng tay có hạn thay vì khoá mãi (D2-06).</li>
+<li><b>Việc mới từ review:</b> cảnh báo riêng cho phái sinh (D1-08), hội thoại khi chuyển giao (D2-05), đường ra khỏi "Đã rời" (D2-06), sửa PRD (T-02).</li>
+<li><b>Ý có trong PRD mà plan trước bỏ sót:</b> bảng quyền theo vai trò (D1-09), agent gợi ý gọi ai trước (D2-08), hai tiêu chí phát hành đầy đủ (G-02).</li></ul></details>
 
-<details class="card gloss"><summary>Thuật ngữ hay gặp trong trang</summary><dl id="gloss"></dl></details>
+<details class="card gap"><summary>Khác gì so với plan cũ</summary><ul>
+<li><b>PRD đổi ngày 17/12:</b> cảnh báo ký quỹ đóng hoặc vẫn mở tuỳ 7 kết quả cuộc gọi; kéo thẻ kanban đổi giai đoạn, trạng thái chăm sóc là trường riêng; 12 chỉ số, còn 8 chỉ số thiếu số.</li>
+<li><b>Thêm phần plan cũ bỏ sót:</b> trường hợp biên, đo lường, xử lý khi hỏng, bố cục điện thoại (V-01); tiêu chí mở đợt 1 (G-01) tách khỏi phát hành đầy đủ (G-02); các ngưỡng tốc độ của từng màn.</li>
+<li><b>Hiện trạng đổi vì dev có code mới:</b> cột ngày giao dịch gần nhất, log tìm khách theo SĐT, trạng thái ký quỹ ở BE.</li></ul></details>
+
+<details class="card gap"><summary>Chỗ PRD ghi chưa đúng với code</summary><ul>
+<li><b>PRD ghi "mới" nhưng đã có:</b> lưu view kèm mặc định và chia sẻ; BE của màn Hôm nay; ba mức ký quỹ với ngưỡng theo ba nguồn; ghi cuộc gọi; không nghe máy thì tạo việc gọi lại; luồng yêu cầu xoá dữ liệu có duyệt và log.</li>
+<li><b>PRD ghi "đã có" nhưng code khác:</b> ⌘K chỉ tìm trang menu, chưa tìm khách.</li>
+<li><b>Thiếu thật:</b> đồng bộ ký quỹ trong phiên (tín hiệu chỉ chạy 18:30, 20:30, 06:30), thông báo đẩy, leo thang trưởng nhóm, kênh ngoài app, giao diện màn Hôm nay, chuyển giao hàng loạt, cảnh báo trùng, giới hạn lượt tìm SĐT, nút Khách kế tiếp, log xem trang khách.</li>
+<li><b>Rủi ro cần quyết:</b> người phụ trách, giai đoạn, lần liên hệ cuối nằm trên contact dùng chung giữa các CTCK; <code>meta_rule.csv:7</code> cho trưởng nhóm đọc mọi khách ở bảng customer.</li>
+<li><b>Ngưỡng số liệu cũ:</b> code đang dùng 15 phút cho tiền, 1 ngày cho danh mục, 60 phút cho cảnh báo ký quỹ trong phiên; PRD đề xuất 60 phút.</li></ul></details>
+
+<div class="own-cards" id="ownCards"></div>
+
+<nav class="stages" id="stages"></nav>
 
 <div class="tools">
   <span class="lbl">Hiện:</span>
   <button type="button" data-f="" aria-pressed="true">Tất cả</button>
   <button type="button" data-f="y">Đã có / đã làm</button>
   <button type="button" data-f="p">Một phần</button>
-  <button type="button" data-f="n">Chưa có</button>
-  <span class="lbl" style="margin-left:16px">Đánh giá:</span>
-  <button type="button" data-f="v:c">Cần làm <b id="vc"></b></button>
-  <button type="button" data-f="v:l">Làm sau <b id="vl"></b></button>
-  <button type="button" data-f="v:b">Xem lại <b id="vb"></b></button>
+  <button type="button" data-f="n">Mới</button>
+  <button type="button" data-f="k" title="Việc đang chờ quyết định hoặc dữ liệu từ CTCK">Đang bị chặn <b id="kc"></b></button>
+  <button type="button" data-f="s" title="Việc không làm, có ghi lý do">Bỏ qua <b id="sc"></b></button>
   <span class="lbl" style="margin-left:16px">Người làm:</span>
-  <button type="button" data-f="o:Thành">Thành <b id="ot"></b></button>
-  <button type="button" data-f="o:Hậu">Hậu <b id="oh"></b></button>
-  <label class="tg"><input type="checkbox" id="showHelp" checked> Hiện giải thích công dụng</label>
+  <button type="button" data-o="" aria-pressed="true">Tất cả</button>
+  <button type="button" data-o="Hậu">Hậu · Danh sách, Hôm nay</button>
+  <button type="button" data-o="Thành">Thành · Chi tiết 360, ký quỹ</button>
+  <button type="button" data-o="-">Chưa phân công</button>
 </div>
 
 <div id="list"></div>
 
-<footer><b>Đánh giá</b> là nhận định dựa trên code, chưa có số liệu broker dùng thật: <b>Cần làm</b> là phần lõi của luồng, chi phí vừa phải; <b>Làm sau</b> là có ích nhưng cần dữ liệu hoặc công lớn; <b>Xem lại</b> là trùng cái đã có, tốn tài nguyên hoặc mâu thuẫn với yêu cầu khác. "Đã có" nghĩa là code trên <code>dev_backoffice</code> đã làm đúng ý của bước. "Một phần" là có phần dữ liệu hoặc giao diện liên quan nhưng chưa đủ. Bảng chấm theo code và nhãn giao diện, chưa bấm thử từng màn.</footer>
+<footer>
+<b>Đã có</b>: code trên origin/dev hoặc trong MR ghi rõ đã làm đúng ý việc. <b>Một phần</b>: còn thiếu phần ghi ở "Còn thiếu". <b>Mới</b>: chưa tìm thấy code. <b>Chặn</b>: chờ quyết định hoặc dữ liệu từ CTCK. Việc không có đối chiếu code (mốc, quyết định, nghiệm thu) giữ trạng thái theo PRD. Bộ lọc chỉ áp cho phần broker, trừ "Bỏ qua". Danh sách 12 story của đợt 1 vẫn là đề xuất, PM chốt sau phỏng vấn.
+</footer>
 </main>
 <script>
 const STAGES=[
- {id:'s1',name:'1. Hàng đợi ưu tiên',screen:'Màn Danh sách',goal:'Lọc đúng 5–10 khách cần xử lý trước'},
- {id:'s2',name:'2. Customer 360',screen:'Trang khách',goal:'Nắm bối cảnh khách trong 10 giây'},
- {id:'s3',name:'3. Soi sâu',screen:'Ngăn kéo chi tiết',goal:'Kiểm chứng số liệu, lấy bằng chứng'},
- {id:'s4',name:'4. Liên hệ 1 chạm',screen:'Zalo / Gọi điện',goal:'Biến nhận định thành tin nhắn tư vấn'},
- {id:'s5',name:'5. Khép vòng',screen:'Ghi nhận & chuyển khách',goal:'Ghi kết quả, tự xếp lại hàng đợi'}
+ {id:'s0',name:'Tiền đề và thiết kế',screen:'Mốc 1–4',goal:'Chốt 4 việc chặn rồi mới thiết kế',gate:'<b>Cổng:</b> chưa xác nhận API với CTCK đầu tiên thì chưa phỏng vấn; chưa có số đo thì chưa thiết kế.'},
+ {id:'s1',name:'Đợt 1 (11/12 story)',screen:'Một nhóm broker dùng thử',goal:'Danh sách, tóm tắt tài sản, cảnh báo ký quỹ, giữ dữ liệu an toàn',gate:'<b>Chỉ qua đợt 2 khi:</b> đạt tiêu chí mở đợt 1; không còn lỗi nghiêm trọng về quyền và che dữ liệu; cảnh báo ký quỹ không sót, không trùng; ≥ 80% broker nhóm thử dùng 3 ngày/tuần trong 2 tuần; rủi ro dữ liệu dùng chung giữa CTCK đã có quyết định.'},
+ {id:'s2',name:'Đợt 2 (7/8 story)',screen:'Vài CTCK chọn lọc',goal:'Danh mục, lệnh, kanban, cảnh báo trùng, hồ sơ khách',gate:'<b>Chỉ qua đợt 3 khi:</b> cảnh báo trùng không lộ khách.'},
+ {id:'s3',name:'Đợt 3 (1/3 story)',screen:'Mọi CTCK',goal:'Cảnh báo biến động mã',gate:'<b>Hoàn tất khi:</b> đạt tiêu chí phát hành đầy đủ; đo chỉ số sau 3 tháng.'},
+ {id:'s4',name:'Nghiệm thu và phát hành',screen:'Mốc 7–8',goal:'QA, phát hành, đo chỉ số',gate:'<b>Chỉ phát hành khi:</b> cả 23 story đạt kịch bản nghiệm thu, không còn lỗi nghiêm trọng về quyền, che và tách dữ liệu, đạt bảng phi chức năng.'},
+ {id:'s5',name:'Vai khác (tạm để sau)',screen:'Ngoài phần broker',goal:'Trưởng nhóm, vận hành, quản lý sổ, quản trị và tuân thủ CTCK',gate:'<b>Lưu ý:</b> phần này không tính vào tiến độ ở trên. Log xem và xuất (D1-11) và quy trình xoá dữ liệu (D1-12, G-01) vẫn là điều kiện mở đợt 1 theo PRD, nên phải làm hoặc được PM bỏ trước khi cho broker dùng thử với dữ liệu thật.'}
 ];
-// steps: [bước, trạng thái code, code đang có, còn thiếu, đánh giá (c cần làm, l làm sau, b xem lại), lý do]
-const STORIES=[
- {id:'US-01',stage:'s1',fast:true,title:'Mở đầu phiên, quét hàng đợi',pain:'Quá tải, không biết gọi ai trước',steps:[
-  ['Xem 4 thẻ tổng trên đầu danh sách: tổng tài sản, khách sát call, tiền nhàn rỗi, ý định nóng','n','NAV, tỷ lệ ký quỹ, tiền cần nộp có trên từng dòng và trong ô xem nhanh.','Thẻ tổng trên đầu danh sách.','c','Dữ liệu đã có trên từng dòng, chỉ cần cộng lại; nhìn một lần biết hôm nay nặng hay nhẹ.'],
-  ['Chọn bộ lọc dựng sẵn theo mục tiêu','p','Lọc "Khách của đội", "Cần chú ý"; lọc theo loại vấn đề: gọi ký quỹ, sát call, tin đáng chú ý về mã đang nắm...','Lọc "Ý định nóng" và "Sự kiện doanh nghiệp".','b','Phần thiếu là "Ý định nóng": chưa có nguồn dữ liệu, có rủi ro quyền riêng tư.'],
-  ['Danh sách tự xếp theo độ khẩn cấp, kèm một lý do nổi bật','y','Mặc định xếp theo điểm ưu tiên. Cột Vấn đề có chấm đỏ/xanh, cột Còn bao lâu.','','',''],
-  ['Chọn khách bằng chuột hoặc phím mũi tên','n','','Di chuyển giữa các dòng bằng bàn phím.','l','Công nhỏ nếu khung danh sách chung hỗ trợ; chỉ broker dùng nhiều mới cần.'],
-  ['Mở Customer 360, hoặc gửi Zalo ngay tại dòng','p','Bấm dòng mở trang khách. Ô xem nhanh có NAV, ký quỹ, ngưỡng bán giải chấp, nút "Xem giải pháp".','Gửi Zalo ngay từ dòng.','c','Đi cùng nút soạn Zalo (US-07); không có thì luồng nhanh bị đứt.']]},
- {id:'US-02',stage:'s1',title:'Tìm khách bị ảnh hưởng, lọc nhiều chiều',pain:'Khó khoanh vùng khách khi một mã ra tin xấu',steps:[
-  ['Bấm một mã (VD: HPG) để lọc khách đang cầm, xếp theo tỷ trọng','n','Có cảnh báo "Tin đáng chú ý về mã đang nắm" theo từng khách.','Lọc khách theo mã đang cầm.','c','Câu hỏi đầu tiên khi một mã ra tin xấu; hiện chưa lọc ngược từ mã ra khách được.'],
-  ['Lọc theo CTCK, hoặc gom theo hộ gia đình','n','Lọc theo CTCK mới có trong tab Danh mục của trang khách.','Lọc theo CTCK trên danh sách; gom theo hộ gia đình.','c','Lọc CTCK: công nhỏ, đã có ở tab Danh mục. Gom hộ gia đình làm sau khi chốt quyền xem.'],
-  ['Sắp xếp theo tổng tài sản, tiền mặt, số ngày chưa gọi','p','Sắp được theo NAV, tỷ lệ ký quỹ, số tiền có thể mất, lần liên hệ gần nhất.','Sắp theo tiền mặt.','l','Thêm cột tiền mặt vào sắp xếp, công nhỏ.'],
-  ['Giá chạy trực tiếp nhưng dòng giữ nguyên vị trí','n','','Cập nhật giá trực tiếp và khoá vị trí dòng.','b','Tốn tài nguyên (kết nối luôn mở). Danh sách để chọn người gọi, giá xem ở bảng giá.'],
-  ['Thanh báo khi thứ tự ưu tiên đổi, bấm để xếp lại','n','','Thanh báo "thứ tự đã đổi".','b','Chỉ cần khi có giá chạy trực tiếp; bỏ cùng bước 4.']]},
- {id:'US-03',stage:'s1',title:'Giả lập thị trường giảm cho cả tệp khách',pain:'Bị động chờ CTCK báo call mới xử lý',steps:[
-  ['Chọn kịch bản: VN-Index −3%, −5%, mã chủ lực giảm sàn','n','','Chọn kịch bản giả lập.','l','Giá trị cao với khách margin nhưng phải tính lại toàn tệp; cần đo hiệu năng trước.'],
-  ['Xem tỷ lệ ký quỹ dự báo của tiểu khoản yếu nhất','n','Trang khách có câu "giá giảm X% thì chạm ngưỡng call" theo từng tài khoản.','Cột tỷ lệ ký quỹ dự báo trên danh sách.','l','Làm trước cho trang một khách, nơi đã có "giá giảm X% thì chạm call".'],
-  ['Thấy khách mới bị gắn "Dự báo call / bán giải chấp" và tổng rủi ro tăng thêm','p','Nhãn hiện tại "Gọi ký quỹ", "Sát call"; cột "AI dự báo giảm"; ngưỡng bán giải chấp trong ô xem nhanh.','Nhãn theo kịch bản giả lập; tổng rủi ro tăng thêm.','l','Đi cùng giả lập ở bước 1.'],
-  ['Lọc riêng nhóm sắp nguy hiểm để chuẩn bị trước','p','Lọc được nhóm đang sát call hoặc đang bị gọi ký quỹ.','Lọc theo kết quả giả lập.','l','Đi cùng giả lập ở bước 1.']]},
- {id:'US-04',stage:'s2',title:'Đọc bức tranh tài sản trong 10 giây',pain:'Lúng túng khi khách gọi bất ngờ',steps:[
-  ['Mở trang khách: bên trái nhận định và sự kiện, bên phải tài sản','y','Trang khách có khối "Khách nhìn nhanh" và các tab Tổng quan, Danh mục, Hoạt động, Phân tích.','Bố cục chưa chia trái/phải 65/35 như mẫu.','',''],
-  ['Đọc 3 dòng tóm tắt AI: biến động NAV, lần hẹn trước, việc nên làm','p','Khối "Đáng chú ý" và "Đọc nhanh" do hệ thống tính theo quy tắc: tiền nhàn rỗi, dấu hiệu rời bỏ, nộp tiền chưa giao dịch, lời hứa cần kiểm tra.','Tóm tắt do AI viết; khối "Hôm nay nên làm gì" (đang ở nhánh customer360-ui, chưa vào dev_backoffice).','c','Đã làm xong ở nhánh customer360-ui, chỉ cần merge; tác động lớn nhất, rẻ nhất.'],
-  ['Quét các khối tài sản: NAV so VN-Index, ký quỹ từng tiểu khoản, top mã, Beta, hoa hồng, tính cách','p','Hiệu suất so VN-Index, tỷ lệ ký quỹ từng tài khoản, mã nắm lớn nhất, ngành lớn nhất, phí giao dịch.','Beta; hoa hồng của broker; tính cách khách.','b','Beta ít dùng khi gọi khách; "tính cách" do máy suy ra dễ sai và nhạy cảm.'],
-  ['Gạt Cá nhân ↔ Hộ gia đình để gộp hoặc tách số liệu','n','Hiện quan hệ "Cùng hộ gia đình với", "Đồng sở hữu với".','Gộp số liệu theo hộ gia đình.','l','Đã có quan hệ hộ gia đình; gộp số liệu cần xử lý quyền xem và che dữ liệu người thân.']]},
- {id:'US-05',stage:'s2',title:'Đọc dòng sự kiện, tín hiệu và lọc chéo',pain:'Nhiều lệnh T+ gây nhiễu, không thấy ý định của khách, không biết dữ liệu có mới không',steps:[
-  ['Kiểm tra trạng thái đồng bộ từng CTCK; mất kết nối thì nhắc khách cấp lại quyền','p','Ghi "Dữ liệu tới ..." cho tiền, lệnh, danh mục; hạn 15 phút cho tiền và lệnh, 1 ngày cho danh mục.','Trạng thái theo từng CTCK; nhắc khách cấp lại quyền.','l','Giúp tránh tư vấn sai số; nối thêm theo CTCK vào phần độ mới dữ liệu đã có.'],
-  ['Xem dòng sự kiện đã gom lệnh T+, lịch sự kiện doanh nghiệp, ý định trên app','p','Lịch sử tương tác, dòng tiền 90 ngày, lệnh mua/bán, cổ tức tiền mặt.','Gom lệnh lướt T+; lịch sự kiện doanh nghiệp sắp tới; ý định trên app.','l','Lịch sự kiện doanh nghiệp cần nguồn dữ liệu thị trường; ý định trên app chưa có nguồn.'],
-  ['Bấm một mã hoặc CTCK để lọc chéo khối nhận định và dòng sự kiện','n','','Lọc chéo theo mã hoặc CTCK.','b','Phức tạp, ít lần dùng; lọc CTCK ở tab Danh mục đã đủ phần lớn trường hợp.'],
-  ['Đọc gợi ý hành động tiếp theo','y','Mỗi điểm đáng chú ý kèm câu gợi ý việc nên làm; bảng Giải pháp ký quỹ ghi phương án được phép / bị chặn.','','',''],
-  ['Gửi vấn đề cho khách qua email ngay tại trang khách','p','Tab Vấn đề có nút "Gửi mail": mở trang soạn email cho khách, AI viết sẵn theo tiêu đề, lý do và cách xử lý của vấn đề.','Nút "Gửi mail" ngay trên khối "Đáng chú ý" / "Hôm nay nên làm gì" ở tab Tổng quan; hiện phải chuyển sang tab Vấn đề mới gửi được.','c','Email là kênh đã chạy được; dùng lại nút của tab Vấn đề nên công nhỏ, giúp đi thẳng từ nhận định sang liên hệ.'],
-  ['Hỏi AI trên dữ liệu của khách','y','Ô Hỏi trợ lý ngay trên trang khách.','','','']]},
- {id:'US-06',stage:'s3',title:'Soi từng tiểu khoản, hành vi và lãi vay',pain:'Tư vấn theo cảm tính, thiếu bằng chứng',steps:[
-  ['Bấm "Xem đầy đủ" để mở ngăn kéo chi tiết, giữ nguyên trang khách','p','"Xem tất cả ›" chuyển sang tab chi tiết.','Ngăn kéo trượt giữ nguyên trang nền.','b','Trùng với tab chi tiết đã có, làm lại tốn công mà không thêm thông tin.'],
-  ['Danh mục từng tiểu khoản: giá vốn, hàng/tiền chờ về, mức tập trung ngành','p','Giá vốn, lãi/lỗ từng mã, lọc theo CTCK, ngành lớn nhất, mức tập trung.','Hàng và tiền đang chờ về (T+).','l','Hàng/tiền chờ về có ích khi tư vấn mua thêm; phần còn lại đã có.'],
-  ['Hành vi: tỷ lệ thắng theo ngành, chốt non hay gồng lỗ, lệnh đã đóng làm dẫn chứng','p','Số lệnh thắng/thua, chốt non hay gồng lỗ, thời gian giữ trung vị, hành vi so với khẩu vị đã khai.','Tỷ lệ thắng theo ngành; danh sách lệnh đã đóng làm dẫn chứng.','l','Đã có thắng/thua, chốt non hay gồng lỗ; phần thêm là "có thì tốt".'],
-  ['Giả lập từng tiểu khoản, so lãi vay giữa các CTCK','p','Mức giảm giá chạm ngưỡng call; lãi vay 30 ngày; phí và thuế bán.','Giả lập số tiền thiếu theo kịch bản; so lãi suất giữa các CTCK.','l','Cần biểu phí từng CTCK, hiện dữ liệu chưa có.'],
-  ['Nhấn ESC để đóng ngăn kéo, quay lại trang khách','n','','Phụ thuộc ngăn kéo ở bước 1.','b','Không làm ngăn kéo thì không cần.']]},
- {id:'US-07',stage:'s4',fast:true,title:'Soạn tin Zalo và gửi tư vấn',pain:'Soạn tin mất thời gian, dễ lộ việc đang theo dõi khách',steps:[
-  ['Bấm "Soạn tin Zalo" ở gợi ý, hoặc phím Z ngay ở danh sách','p','Từ một vấn đề có nút "Gửi email" và "Chat"; AI viết sẵn email.','Nút soạn tin Zalo; phím tắt Z.','c','Zalo là kênh chính với khách; hiện mới có email và Chat.'],
-  ['Chọn giọng văn: khẩn, lịch sự, ngắn gọn','n','','Chọn giọng văn cho tin nhắn.','b','AI đã viết sẵn tin; broker sửa tay nhanh hơn chọn giọng.'],
-  ['Sửa vài câu, chèn link báo cáo có đo lượt mở','n','','Chèn link có đo lượt mở.','b','Ngược với yêu cầu "không lộ việc theo dõi" ở bước 2; cần hỏi lại người viết kịch bản.'],
-  ['Copy và mở Zalo, hoặc gọi điện','p','Ghi cuộc gọi bằng nút "Log a call".','Nút "Copy & Mở Zalo".','c','Đi cùng bước 1; công nhỏ.']]},
- {id:'US-08',stage:'s5',fast:true,title:'Ghi nhận nhanh và chuyển khách kế tiếp',pain:'Quên ghi lại, cảnh báo cũ báo lặp, không đo được hiệu quả khuyến nghị',steps:[
-  ['Mở hộp ghi nhận ngay sau khi gửi tin hoặc gọi xong','y','Hộp ghi lại đã làm gì (gọi, nhắn, xem danh mục, tạo việc) và kết quả (khách trả lời, cần theo dõi, chưa trả lời).','','',''],
-  ['Chọn trạng thái: đã xong, hẹn nhắc lại, lưu mã vừa khuyến nghị kèm vùng giá','p','"Đã xử lý xong"; hoãn 1, 3, 7 ngày; nhắc kiểm tra lời hứa của khách.','Mốc 2 giờ / sáng mai; lưu mã vừa khuyến nghị kèm vùng giá.','c','Trong phiên cần hẹn trong ngày; hiện chỉ có 1, 3, 7 ngày.'],
-  ['Bấm Lưu, có Hoàn tác trong 5 giây','p','Lưu được.','Nút Hoàn tác 5 giây.','c','Công nhỏ, tránh ghi nhầm vào hồ sơ khách dùng cho thanh tra.'],
-  ['Hệ thống hạ mức khẩn cấp và đưa khách kế tiếp lên','p','Xử lý xong thì mức của khách được tính lại, danh sách tự xếp lại.','Tự mở khách kế tiếp.','b','Danh sách đã tự xếp lại; tự nhảy khách dễ làm mất mạch. Thay bằng nút "Khách tiếp theo".']]}
-];
+// steps: [việc cần làm, trạng thái (y đã có, p một phần, n mới), phụ thuộc / điều kiện, chặn (1), mục PRD, ghi chú review]
+// Việc mới nối vào cuối story: id lấy theo thứ tự, chèn giữa sẽ lệch tick đã lưu
+const STORIES=[{"id": "T-01", "stage": "s0", "title": "Bốn việc chặn thiết kế", "pain": "Chưa chốt thì Designer và Tech Lead chưa làm tiếp được", "steps": [
+  ["Chốt tần suất đồng bộ ký quỹ trong phiên và hai ô độ trễ ở Yêu cầu phi chức năng", "n", "Phụ thuộc API của CTCK đầu tiên (mốc 1). Không đồng bộ trong phiên thì cảnh báo ký quỹ không vào đợt 1 được.", 1, "Bốn việc chặn thiết kế"], 
+  ["Quyết định dữ liệu dùng chung giữa CTCK (người phụ trách, giai đoạn, lần liên hệ cuối đang lưu trên contact)", "n", "Chọn: (a) tách theo không gian trước đợt 1; (b) đợt 1 chỉ một CTCK; (c) hướng khác do Tech Lead đưa ra. Cần số contact dùng chung từ mốc 2.", 1, "Bốn việc chặn thiết kế"], 
+  ["PM chốt danh sách 12 story của đợt 1", "p", "PRD đã đề xuất 12 (từ 15); chốt sau phỏng vấn theo bảng Vấn đề.", 1, "Bốn việc chặn thiết kế"], 
+  ["Chốt vòng cảnh báo: số phút leo thang, kênh ngoài app, khung giờ, xử lý ngoài giờ giao dịch, danh sách kết quả cuộc gọi, cảnh báo theo người hay theo tiểu khoản", "n", "Chặn story Cảnh báo ký quỹ; phải xong trước mốc 4.", 1, "Bốn việc chặn thiết kế"], 
+  ["Chốt quy tắc gọi lại: khách không nghe máy thì gọi lại sau bao lâu, mấy lần thì leo thang; danh sách 7 kết quả cuộc gọi đã đủ chưa", "n", "Chặn hộp thoại \"Đã gọi\" của Cảnh báo ký quỹ.", 1, "Câu hỏi mở"], 
+  ["Chốt \"giai đoạn\" và \"trạng thái chăm sóc\" là một hay hai trường (đề xuất tách hai)", "n", "PRD xếp vào nhóm chặn thiết kế kanban. Đề xuất tách hai trường; PM chốt danh sách giá trị của trạng thái chăm sóc.", 1, "Câu hỏi mở"]]}, 
+ {"id": "T-02", "stage": "s0", "title": "Xác nhận API, phỏng vấn, chốt PRD (mốc 1–3)", "pain": "Chín vấn đề của broker mới là giả định, chưa có bằng chứng", "steps": [
+  ["Mốc 1: xác nhận trường API với CTCK đầu tiên (cột, cảnh báo, tiểu khoản, tần suất đồng bộ ký quỹ trong phiên)", "n", "API có thể loại bỏ cả tính năng nên làm trước.", 1, "Lộ trình"], 
+  ["Mốc 2: phỏng vấn 3–5 broker và đo số mốc 1–2 ngày (số vụ call margin trễ, số khách mỗi broker, số contact dùng chung giữa không gian...)", "n", "Chỉ làm sau mốc 1. Đội dữ liệu hỗ trợ đo.", 0, "Lộ trình"], 
+  ["Mốc 3: điền 8/12 chỉ số còn thiếu cả mức hiện tại lẫn mục tiêu, kèm người đo và thời hạn", "p", "", 0, "Mục tiêu và chỉ số"], 
+  ["Mốc 3: chốt yêu cầu phi chức năng (tốc độ, độ trễ) và câu hỏi mở", "p", "Đã có số: danh sách, tìm kiếm, kanban, báo trùng, endpoint 360 dưới 100 ms; Hôm nay và bắt đầu chuyển giao dưới 200 ms. Còn trống: hai ô độ trễ, số broker dùng cùng lúc, thiết bị hỗ trợ, thời gian hoạt động cam kết.", 0, "Yêu cầu phi chức năng"], 
+  ["Chốt các câu hỏi còn lại: ngưỡng call lấy từ đâu, CTCK có gửi SMS call margin không, cây broker và trưởng nhóm lấy từ đâu, trường nào phải che và ghi log; khách là doanh nghiệp hoặc hộ gia đình hiện thế nào trên danh sách", "n", "Trả lời cùng mốc 1 và mốc 2.", 0, "Câu hỏi mở"], 
+  ["Pháp chế và CTO xác nhận được clone UI/FE từ Frappe CRM", "y", "Theo review của anh Khánh 17/12. PRD v5 còn ghi \"chờ xác nhận\"; ngày xác nhận PM điền.", 0, "Bốn việc chặn thiết kế"], 
+  ["Chốt cột \"Đã chốt\" cho các mục ngoài phạm vi (2/10 lý do còn ghi \"Đề xuất\")", "p", "PM điền trước tiêu chí phát hành.", 0, "Ngoài phạm vi"], 
+  ["Điền người phụ trách PRD: PM, Designer, Tech Lead, Bảo mật", "n", "Đang để trống.", 0, "Thông tin tài liệu", "điền thêm người nhận và hạn cho từng việc chặn thiết kế, ngày các mốc, người duyệt; xong trước mốc 3. Đây là chỗ chặn tiến độ lớn nhất."], 
+  ["Pháp chế viết tài liệu riêng: căn cứ pháp lý dữ liệu cá nhân, thời hạn xử lý yêu cầu xoá, thời gian lưu log", "n", "Không chặn lịch.", 0, "Phụ thuộc, dự phòng"], 
+  ["Sửa PRD theo review: câu về Frappe; chữ \"Đang giao dịch\" không có trong 9 giai đoạn (đổi thành \"Đã kích hoạt\" hoặc \"Nhà đầu tư năng động\"); câu về chuyển giao kèm hội thoại; thêm kịch bản nghiệm thu cho phái sinh và cho hội thoại #3864", "n", "Nên xong trước khi chốt PRD ở mốc 3.", 0, "Review 17/12, PRD chưa có"]]}, 
+ {"id": "T-03", "stage": "s0", "title": "Wireframe và Figma (mốc 4)", "pain": "Chưa có wireframe và Figma cho ba màn", "steps": [
+  ["Wireframe ba màn Hôm nay, Danh sách, Khách hàng 360 và ba luồng: bắt đầu ngày, nhận cảnh báo margin, khách gọi tới", "n", "Phụ thuộc T-01 và T-02.", 0, "Luồng màn hình"], 
+  ["Thiết kế Figma dùng bộ UI kit đã chốt; màn đã clone thì không vẽ lại, phần xây mới chỉ dùng thành phần trong bộ đó", "n", "Designer không chờ thêm về bộ thành phần. Được clone UI/FE từ Frappe CRM (T-02, việc 6).", 0, "Kế thừa từ Frappe CRM"], 
+  ["Thiết kế 12 trường hợp biên: API lỗi, dữ liệu cũ, thiếu trường, không có quyền, danh sách trống, khách vừa chuyển broker, tỷ lệ dao động quanh ngưỡng, đổi nhóm, SĐT khác cách viết, chuyển giao lỗi giữa chừng, hết danh sách, tìm quá số lần", "p", "PRD đã đề xuất cách phản hồi; Designer và Tech Lead chốt.", 0, "Trường hợp biên"], 
+  ["Thiết kế bố cục điện thoại (hẹp hơn 640px): bố cục riêng và thanh dưới", "n", "Broker dùng máy tính là chính, điện thoại để xem hồ sơ khi ra ngoài.", 0, "Kế thừa từ Frappe CRM"], 
+  ["Tech Lead sửa ADR-001 cho khớp hướng hiện tại (chuyển frappe-ui sang React trong simplize-base-ui và simplize-framework-ui, chạy trên Vite)", "n", "Không chặn thiết kế.", 0, "Kế thừa từ Frappe CRM"]]}, 
+ {"id": "D1-01", "stage": "s1", "title": "Xem danh sách khách", "pain": "Broker giữ nhiều khách hơn số người gọi được trong ngày", "steps": [
+  ["Vào từ mục Khách hàng trên menu, thay menu riêng hiện tại mà không mất tính năng", "p", "Mục Khách hàng, lọc \"Khách của tôi\", \"Chưa có người phụ trách\" đã có.", 0, "Tiêu chí chấp nhận"], 
+  ["Cột: tên, mã TK, NAV, tỷ lệ ký quỹ, sức mua, ngày giao dịch gần nhất, trạng thái chăm sóc", "p", "Cột NAV, tỷ lệ ký quỹ, sức mua xây mới; phụ thuộc trường API CTCK.", 0, "Tiêu chí chấp nhận"], 
+  ["Sắp xếp mọi cột số, ẩn/hiện và đổi thứ tự cột, phân trang", "p", "Khung bảng đã có.", 0, "Tiêu chí chấp nhận"], 
+  ["Mỗi người một dòng dù nhiều tiểu khoản: tỷ lệ ký quỹ lấy tiểu khoản yếu nhất kèm tên tiểu khoản; NAV là tổng các tiểu khoản cùng thời điểm; thiếu số liệu thì ghi \"chưa đủ\" kèm tên tiểu khoản", "p", "Tỷ lệ yếu nhất đã có. NAV cộng gộp là đề xuất, cần chốt.", 0, "Tiêu chí, Sơ đồ 9"], 
+  ["Tỷ lệ ký quỹ phái sinh không được lấy làm tỷ lệ yếu nhất", "n", "Cách tính khác ký quỹ cơ sở; cần CTCK xác nhận.", 0, "Sơ đồ 9"], 
+  ["Chỉ hiện người là khách (không lẫn nhà cung cấp, đối tác) và chỉ khách broker được phép xem", "p", "Gắn với story Xem khách theo quyền.", 0, "Tiêu chí chấp nhận"], 
+  ["Danh sách trống phân biệt \"chưa được giao khách nào\" với \"không có khách khớp bộ lọc\"", "p", "", 0, "Trường hợp biên"], 
+  ["CTCK lỗi hoặc số liệu cũ: hiện giờ cập nhật, cảnh báo chưa mới, nút thử lại; thiếu trường thì ghi \"chưa có dữ liệu\", không hiện 0", "p", "", 0, "Trường hợp biên"], 
+  ["Quay lại từ trang 360 thì giữ bộ lọc và vị trí; khách vừa xử lý được đánh dấu đã liên hệ hôm nay", "p", "Đợt 1 chưa có nút Khách kế tiếp nên broker quay lại danh sách.", 0, "Sơ đồ 2"], 
+  ["Đọc từ bản chụp lưu trong Simplize, không gọi CTCK khi mở danh sách; một trang 50 dòng kể cả đếm tổng dưới 100 ms với 50.000 khách", "n", "Đã có nơi lưu theo ngày. Nếu đếm tổng làm vượt ngưỡng: trả trang trước, đếm sau, hoặc hiện \"hơn 10.000\".", 0, "Yêu cầu phi chức năng"]]}, 
+ {"id": "D1-02", "stage": "s1", "title": "Lọc và lưu view", "pain": "Không biết gọi khách nào trước", "steps": [
+  ["Lưu view gồm bộ lọc, cột, thứ tự sắp xếp; view riêng hoặc chia sẻ; đặt view mặc định", "n", "", 0, "Tiêu chí chấp nhận"], 
+  ["View có sẵn \"Khách của tôi\", \"Chưa có người phụ trách\"", "y", "Đã có.", 0, "Tiêu chí chấp nhận"], 
+  ["View \"Quá hạn liên hệ\" theo nhịp liên hệ và cột lần liên hệ cuối", "p", "Nhắc quá hạn đã tính được; mới là đưa vào danh sách.", 0, "Tiêu chí chấp nhận"], 
+  ["View \"Sắp call margin\" và \"Lâu không giao dịch\"", "n", "Phụ thuộc số liệu ký quỹ và ngày giao dịch gần nhất.", 0, "Tiêu chí chấp nhận"]]}, 
+ {"id": "D1-03", "stage": "s1", "title": "Tìm khách nhanh", "pain": "Khách gọi tới, broker cần mở hồ sơ ngay", "steps": [
+  ["Một ô tìm khớp cả tên, mã TK và SĐT (ô lệnh ⌘K)", "p", "Đã có ở danh sách chứng khoán; mở rộng khớp mã TK, SĐT theo quyền.", 0, "Tiêu chí chấp nhận"], 
+  ["Kết quả chỉ gồm khách broker được phép xem", "p", "", 0, "Tiêu chí chấp nhận"], 
+  ["Vai trò bị che SĐT chỉ tìm được khi gõ đủ cả số; kết quả vẫn hiện số đã che", "y", "Đã có ở danh sách chứng khoán.", 0, "Tiêu chí chấp nhận"], 
+  ["Giới hạn số lần tìm theo SĐT đầy đủ mỗi người dùng; quá ngưỡng thì tạm chặn, báo lý do chung, không cho biết số đó có phải khách không", "n", "Ngưỡng số lần và khoảng thời gian cần chốt.", 1, "Tiêu chí chấp nhận"], 
+  ["Ghi log mỗi lần tìm theo SĐT: ai, lúc nào", "y", "", 0, "Tiêu chí chấp nhận"], 
+  ["Tìm kiếm p95 dưới 100 ms", "n", "", 0, "Yêu cầu phi chức năng"]]}, 
+ {"id": "D1-04", "stage": "s1", "title": "Tóm tắt tài sản", "pain": "Trước cuộc gọi phải mở nhiều nơi để xem đủ một khách", "steps": [
+  ["Đầu trang hiện NAV, lãi/lỗ, tỷ lệ ký quỹ, sức mua, tiền mặt kèm thời điểm cập nhật", "n", "Phụ thuộc API CTCK.", 0, "Tiêu chí chấp nhận"], 
+  ["Nhãn rủi ro khi tỷ lệ ký quỹ dưới ngưỡng", "p", "Ba mức gần ngưỡng, call, bán giải chấp đã có.", 0, "Tiêu chí chấp nhận"], 
+  ["Bảng từng tiểu khoản (thường, ký quỹ, phái sinh): NAV, tỷ lệ ký quỹ, sức mua", "n", "", 0, "Tiêu chí, Sơ đồ 9"], 
+  ["Một tiểu khoản chưa có số liệu đồng bộ: NAV ghi \"chưa đủ\" kèm tên tiểu khoản thiếu, không cộng thiếu mà không báo", "n", "Cách cộng gộp NAV là đề xuất, cần chốt.", 0, "Kịch bản nghiệm thu"], 
+  ["CTCK không trả dữ liệu: hiện lỗi rõ ràng, giữ số gần nhất, timeline và ghi chú vẫn hiện; thiếu một trường thì ghi \"chưa có dữ liệu\", không hiện số 0", "n", "", 0, "Tiêu chí, trường hợp biên"], 
+  ["Hiện số đã lưu trước, rồi làm mới tỷ lệ ký quỹ, sức mua, tiền mặt từ CTCK; hết giờ chờ thì giữ số cũ, ghi \"Số liệu cũ từ HH:mm\" và có nút Thử lại", "n", "Phần nào tải sau chốt sau mốc 1.", 1, "Sơ đồ 10"], 
+  ["Số liệu cũ hơn độ trễ cho phép thì gắn nhãn số liệu cũ, không kết luận khách an toàn", "n", "Đề xuất mốc 60 phút, chốt cùng hai ô độ trễ.", 1, "Nghiệp vụ, kịch bản nghiệm thu"], 
+  ["Hiện rõ nguồn ngưỡng: số CTCK trả cho tài khoản, chính sách CTCK hay mặc định", "p", "", 0, "Nghiệp vụ chứng khoán"], 
+  ["Phần Simplize lưu trên trang 360: p95 mỗi endpoint dưới 100 ms", "n", "Phần phải hỏi CTCK tải sau.", 0, "Yêu cầu phi chức năng"]]}, 
+ {"id": "D1-05", "stage": "s1", "title": "Timeline chăm sóc", "pain": "Chăm sóc dựa vào trí nhớ", "steps": [
+  ["Timeline gồm cuộc gọi, ghi chú, task, các lần đổi trạng thái; mục mới nhất ở trên, mỗi mục có người làm và thời điểm", "p", "Khung dòng thời gian đã có.", 0, "Tiêu chí chấp nhận"], 
+  ["Sự kiện chứng khoán trong timeline: đổi giai đoạn, chuyển giao, cảnh báo ký quỹ", "n", "", 0, "Kế thừa từ Frappe CRM"], 
+  ["Timeline hiện mốc mở và đóng hội thoại của 4 kênh", "n", "Đề xuất, chốt cùng #3864.", 0, "Tiêu chí, Nghiệp vụ"], 
+  ["Tab Hội thoại trên trang 360, đọc cùng nguồn với hộp thư chung", "n", "Đề xuất, đợt theo lộ trình của #3864.", 0, "Nghiệp vụ chứng khoán", "chưa có kịch bản nghiệm thu; Sơ đồ 0 chưa ghi tab này thuộc đợt nào."], 
+  ["Nút \"Mở hội thoại\" trên đầu trang 360, mở đúng hội thoại trong hộp thư", "n", "Đề xuất, chốt cùng #3864.", 0, "Nghiệp vụ chứng khoán"]]}, 
+ {"id": "D1-06", "stage": "s1", "title": "Ghi chú và follow-up", "pain": "Quên hẹn với khách", "steps": [
+  ["Tạo ghi chú nhanh và task follow-up ngay trên trang 360", "p", "Có khung việc, ghi chú, lịch hẹn.", 0, "Tiêu chí chấp nhận"], 
+  ["Task có ngày hết hạn, hiện trên timeline", "p", "", 0, "Kịch bản nghiệm thu"], 
+  ["Nút Ghi cuộc gọi: nội dung, kết quả, đặt follow-up", "y", "", 0, "Sơ đồ 3"], 
+  ["Task đến hạn hiện ở màn Hôm nay vào ngày đến hạn", "n", "Phụ thuộc màn Hôm nay.", 0, "Tiêu chí chấp nhận"]]}, 
+ {"id": "D1-07", "stage": "s1", "title": "Màn Hôm nay", "pain": "Không biết bắt đầu ngày từ đâu; là đường dự phòng khi cảnh báo không đến", "steps": [
+  ["Giao diện màn Hôm nay trên backoffice mới, vào từ menu Khách hàng", "n", "", 0, "Sơ đồ 0"], 
+  ["Các nhóm: cần call margin, follow-up đến hạn hoặc quá hạn, quá hạn liên hệ, lâu không giao dịch, chưa có bước tiếp theo", "n", "Nhóm quá hạn liên hệ đã có cách tính.", 0, "Tiêu chí chấp nhận"], 
+  ["Mỗi nhóm hiện số lượng; bấm mở đúng danh sách khách đã lọc", "n", "", 0, "Tiêu chí chấp nhận"], 
+  ["Chỉ gồm khách broker được phép xem", "n", "", 0, "Tiêu chí chấp nhận"], 
+  ["Nhóm \"Cần call margin\" vẫn liệt kê đủ khách dưới ngưỡng khi cảnh báo không đến", "p", "", 0, "Đo lường và vận hành"], 
+  ["Nhóm \"Tin nhắn chưa trả lời\" khi #3864 đã có hộp thư chung", "n", "Đề xuất, chốt cùng #3864.", 0, "Tiêu chí chấp nhận", "chưa có kịch bản nghiệm thu."], 
+  ["Nhóm trống báo \"Không có khách khớp bộ lọc\"; CTCK lỗi thì hiện băng báo", "n", "Phụ thuộc giao diện màn Hôm nay.", 0, "Sơ đồ 2, trường hợp biên"], 
+  ["Màn Hôm nay dưới 200 ms", "n", "", 0, "Yêu cầu phi chức năng"]]}, 
+ {"id": "D1-08", "stage": "s1", "title": "Cảnh báo ký quỹ", "pain": "Call margin bị động, lỡ một lần khách có thể bị bán giải chấp", "steps": [
+  ["Dựa trên số liệu ký quỹ đồng bộ trong phiên, không dùng bản chụp theo ngày; chạy trong phiên và một lần cuối ngày", "n", "Không có đồng bộ trong phiên thì story này không vào đợt 1.", 1, "Tiêu chí, phụ thuộc"], 
+  ["Thông báo trong app kèm tên khách và tỷ lệ hiện tại; bấm mở thẳng trang 360", "n", "", 0, "Tiêu chí chấp nhận"], 
+  ["Ba mức: gần ngưỡng, call ký quỹ, bán giải chấp; ngưỡng lấy theo số CTCK trả, rồi chính sách CTCK, sau cùng mặc định", "p", "Ngưỡng riêng theo mã cần CTCK xác nhận. Hiện nguồn ngưỡng trên màn: xem D1-04.", 0, "Tiêu chí, Nghiệp vụ"], 
+  ["Quản trị CTCK cấu hình ngưỡng khi API không trả về", "p", "", 0, "Phụ thuộc, dự phòng"], 
+  ["Không báo trùng cùng một lần chạm ngưỡng, kể cả khi tỷ lệ dao động quanh ngưỡng", "n", "", 0, "Tiêu chí chấp nhận"], 
+  ["Khách có hai tiểu khoản cùng chạm call: mỗi tiểu khoản một cảnh báo, broker nhận một thông báo gom theo khách", "n", "Đề xuất, cần chốt (cảnh báo theo người hay theo tiểu khoản).", 1, "Sơ đồ 9, kịch bản nghiệm thu"], 
+  ["Nút \"Đã gọi\" với 7 kết quả. Đóng cảnh báo: đã nạp thêm, hẹn nạp, tự bán bớt, đồng ý để CTCK bán, khác (bắt buộc ghi chú). Vẫn mở: không nghe máy, sai số. Ghi người xử lý, thời điểm, kết quả", "n", "Quy tắc đóng theo kết quả mới thêm ngày 17/12. Danh sách kết quả cần chốt.", 1, "Sơ đồ 1", "\"Hẹn nạp\" không nên đóng hẳn mà chuyển sang \"chờ khách nạp\" (xem việc 10)."], 
+  ["Không nghe máy: cảnh báo vẫn mở, tạo việc gọi lại", "p", "Số lần và khoảng cách gọi lại cần chốt.", 1, "Sơ đồ 1"], 
+  ["Sai số, không liên lạc được: cảnh báo vẫn mở", "n", "", 1, "Sơ đồ 1"], 
+  ["Hẹn nạp tiền: đóng, tạo follow-up đúng giờ hẹn; quá hẹn mà tỷ lệ chưa lên thì mở lại", "p", "", 1, "Sơ đồ 1", "chuyển sang \"chờ khách nạp\" thay vì đóng, đến khi lần đồng bộ sau xác nhận tỷ lệ đã lên. Giờ hẹn phải trước hạn bổ sung của CTCK; hẹn sau hạn thì leo thang trưởng nhóm. PRD vẫn ghi \"Đóng\", cần chốt."], 
+  ["Tỷ lệ xuống mức sâu hơn thì mở cảnh báo mới cho mức đó; về trên ngưỡng trước khi xử lý thì tự đóng và ghi lý do", "n", "", 0, "Nghiệp vụ, Sơ đồ 1"], 
+  ["Quá X phút chưa ghi xử lý thì báo trưởng nhóm", "n", "Số phút và khung giờ cần chốt trước mốc 4.", 1, "Tiêu chí chấp nhận"], 
+  ["Broker nghỉ thì báo người trực thay, mặc định là trưởng nhóm", "p", "", 1, "Sơ đồ 1"], 
+  ["Kênh ngoài app cho cảnh báo ký quỹ", "n", "Kênh cần chốt.", 1, "Tiêu chí chấp nhận"], 
+  ["Xử lý ngoài giờ giao dịch: mặc định đề xuất cảnh báo vào Hôm nay ngày giao dịch kế tiếp và gửi kênh ngoài app trước giờ mở phiên", "n", "Cần chốt.", 1, "Kịch bản nghiệm thu"], 
+  ["Từ lúc tỷ lệ xuống dưới ngưỡng đến lúc broker nhận báo nằm trong độ trễ đã chốt", "n", "Ô độ trễ đang trống, chặn thiết kế.", 1, "Yêu cầu phi chức năng"], 
+  ["Tiểu khoản phái sinh có ngưỡng, chiều so sánh và tên mức riêng: tỷ lệ sử dụng tài sản ký quỹ càng cao càng rủi ro, ngược với cơ sở; kèm một kịch bản nghiệm thu", "n", "Ngưỡng và tên mức cần CTCK xác nhận.", 1, "Review 17/12, PRD chưa có"], 
+  ["Trưởng nhóm nhận leo thang: gọi lại quá số lần; sai số thì báo ngay; khách hẹn nạp sau hạn bổ sung (ý này theo review 17/12)", "n", "Số lần gọi lại cần chốt.", 1, "Sơ đồ 1"]]}, 
+ {"id": "D1-09", "stage": "s1", "title": "Xem khách theo quyền", "pain": "Giữ dữ liệu khách an toàn", "steps": [
+  ["Broker chỉ thấy khách mình quản lý", "p", "Quyền xem hiện dựa trên một người phụ trách.", 0, "Tiêu chí, trường hợp biên"], 
+  ["Kiểm quyền phía server cho danh sách, tìm kiếm, trang 360, cảnh báo, xuất dữ liệu; không tính năng nào cho thấy thêm khách so với hôm nay", "p", "", 0, "Yêu cầu phi chức năng"], 
+  ["Mở link trang 360 của khách ngoài quyền thì bị chặn, không lộ tên khách", "p", "", 0, "Tiêu chí, trường hợp biên"], 
+  ["Chuyển khách xong: broker cũ mất quyền xem ngay; việc và cảnh báo đang mở sang broker mới", "p", "Cần chốt.", 0, "Trường hợp biên"], 
+  ["Quản trị CTCK nhập hoặc chỉnh cây quản lý trong Simplize khi CTCK không trả về", "n", "Phương án dự phòng của PRD.", 0, "Phụ thuộc, dự phòng"], 
+  ["Chốt bảng quyền theo 6 vai trò: broker, trưởng nhóm, OPS, quản lý sổ, quản trị, tuân thủ (xem khách, nhận cảnh báo, xuất, chuyển giao, trường nhạy cảm)", "n", "PRD ghi đề xuất, cần chốt; quyền xem khách của Tuân thủ còn trống.", 0, "Sơ đồ 7"], 
+  ["Trưởng nhóm thấy khách cả nhóm theo cây quản lý; đổi cây có hiệu lực ngay", "p", "", 0, "Tiêu chí, trường hợp biên"]]}, 
+ {"id": "D1-10", "stage": "s1", "title": "Che trường nhạy cảm", "pain": "Tuân thủ dữ liệu cá nhân", "steps": [
+  ["Che CCCD, SĐT, số dư với vai trò không có quyền xem", "p", "Trang khách đã có che dữ liệu.", 0, "Tiêu chí chấp nhận"], 
+  ["Trường bị che hiển thị ẩn ký tự ở danh sách, trang 360 và file xuất (xuất danh sách và xuất hồ sơ một khách)", "p", "", 0, "Tiêu chí chấp nhận"], 
+  ["Màn quản trị cấu hình che trường", "n", "", 0, "Kế thừa từ Frappe CRM"]]}, 
+ {"id": "D1-11", "stage": "s1", "title": "Log xem và xuất", "pain": "Tuân thủ dữ liệu cá nhân", "steps": [
+  ["Ghi log mỗi lần xem hoặc xuất: người, thời điểm, khách hoặc bộ lọc", "n", "", 0, "Tiêu chí chấp nhận"], 
+  ["Chỉ vai trò được cấp mới thấy nút xuất; mỗi lần xuất tối đa 20.000 dòng, log ghi người xuất, bộ lọc và số dòng", "n", "", 0, "Tiêu chí chấp nhận"], 
+  ["Màn quản trị xem log xem và xuất", "p", "", 0, "Kế thừa từ Frappe CRM"], 
+  ["Đổi giai đoạn, đổi người phụ trách ghi vào lịch sử khách: ai, lúc nào, từ gì sang gì", "y", "", 0, "Yêu cầu phi chức năng"], 
+  ["Thời gian lưu log", "n", "Theo tài liệu của Pháp chế.", 0, "Tiêu chí chấp nhận"]]}, 
+ {"id": "D1-12", "stage": "s1", "title": "Tách dữ liệu theo CTCK", "pain": "Hai CTCK không được thấy dữ liệu của nhau", "steps": [
+  ["Người dùng CTCK này không tìm thấy và không mở được link khách của CTCK khác", "p", "Không gian dữ liệu đã tách.", 0, "Tiêu chí chấp nhận"], 
+  ["Thực hiện quyết định dữ liệu dùng chung: (a) tách người phụ trách, giai đoạn, lần liên hệ cuối theo không gian; hoặc (b) đợt 1 chỉ một CTCK, chỉ bật màn Khách hàng cho không gian đó", "n", "Phụ thuộc quyết định ở T-01. Chạy với từ hai CTCK mà chưa quyết định thì chuyển giao ở CTCK B đổi cả CTCK A.", 1, "Câu hỏi mở và rủi ro"], 
+  ["Nếu chọn (b): truy vấn đếm ở mốc 2 cho thấy không contact nào của CTCK A có dòng khách ở không gian khác", "n", "", 0, "Kịch bản nghiệm thu"], 
+  ["Quy trình thủ công xử lý yêu cầu xoá dữ liệu: khách gửi CTCK, quản trị CTCK chuyển Simplize, Simplize xử lý tay và ghi log, xác nhận cho CTCK", "n", "Đợt 1 dùng dữ liệu thật nên phải có từ đợt 1. Thời hạn theo Pháp chế.", 0, "Tiêu chí chấp nhận"]]}, 
+ {"id": "V-01", "stage": "s1", "title": "Đo lường, vận hành và nền chung", "pain": "Không đo thì không biết đợt 1 đạt hay không; hỏng thì phải biết báo ai", "steps": [
+  ["Ghi lại: mở Danh sách, mở Hôm nay và nhóm được bấm", "n", "Phục vụ điều kiện ≥ 80% broker dùng 3 ngày/tuần.", 0, "Đo lường và vận hành"], 
+  ["Đo số khách được liên hệ mỗi ngày từ cuộc gọi và ghi chú, mỗi khách tính một lần mỗi ngày", "p", "", 0, "Đo lường và vận hành"], 
+  ["Đo thời gian từ lúc bấm cảnh báo ký quỹ đến lúc ghi cuộc gọi, và số lần call margin trễ", "n", "Phụ thuộc Cảnh báo ký quỹ.", 0, "Đo lường và vận hành"], 
+  ["Băng báo sự cố CTCK trên Danh sách, 360 và Hôm nay; quy trình báo hỗ trợ Simplize, hỗ trợ báo CTCK", "p", "Đề xuất, cần chốt thời hạn.", 0, "Đo lường và vận hành"], 
+  ["Bố cục điện thoại (hẹp hơn 640px) cho các màn đợt 1", "n", "Phụ thuộc thiết kế ở T-03.", 0, "Kế thừa từ Frappe CRM"], 
+  ["Kiểm tải đồng thời, trình duyệt hỗ trợ và thời gian hoạt động trong giờ giao dịch", "n", "Các ô giá trị đang trống, chờ Tech Lead.", 0, "Yêu cầu phi chức năng"], 
+  ["Kênh góp ý trong app và nhóm chat với broker dùng thử; PM phân loại mỗi tuần, họp hai tuần một lần", "n", "Đề xuất, cần chốt.", 0, "Đo lường và vận hành"]]}, 
+ {"id": "G-01", "stage": "s1", "title": "Mở đợt 1 cho CTCK dùng thử (mốc 5)", "pain": "Đủ các điều kiện này mới cho broker dùng thử", "steps": [
+  ["12 story đợt 1 đạt kịch bản nghiệm thu Given/When/Then", "n", "", 0, "Tiêu chí mở đợt 1"], 
+  ["Không còn lỗi nghiêm trọng về phân quyền, che dữ liệu, tách dữ liệu CTCK", "n", "", 0, "Tiêu chí mở đợt 1"], 
+  ["Danh sách 50.000 khách, tìm kiếm, trang 360, Hôm nay đạt ngưỡng tốc độ, hoặc dùng phương án dự phòng đếm tổng", "n", "", 0, "Tiêu chí mở đợt 1"], 
+  ["Chạy với API thật của CTCK dùng thử, có đồng bộ ký quỹ trong phiên", "n", "Phụ thuộc mốc 1.", 1, "Tiêu chí mở đợt 1"], 
+  ["Rủi ro dữ liệu dùng chung giữa CTCK đã có quyết định", "n", "Xem T-01.", 1, "Tiêu chí mở đợt 1"], 
+  ["Có quy trình thủ công xử lý yêu cầu xoá dữ liệu", "n", "Xem D1-12.", 0, "Tiêu chí mở đợt 1"], 
+  ["Có hướng dẫn ngắn cho broker nhóm thử", "n", "", 0, "Tiêu chí mở đợt 1"], 
+  ["Điều kiện qua đợt 2: ≥ 80% broker nhóm thử dùng 3 ngày/tuần trong 2 tuần; cảnh báo ký quỹ không sót, không trùng", "n", "Cần đo lường ở V-01.", 0, "Phạm vi và đợt"]]}, 
+ {"id": "D2-01", "stage": "s2", "title": "Danh mục nắm giữ", "pain": "Tư vấn đúng mã", "steps": [
+  ["Mỗi mã có khối lượng, giá vốn, giá hiện tại, lãi/lỗ; sắp xếp được; ghi rõ thời điểm lấy giá", "n", "Dùng lại bảng danh sách.", 0, "Tiêu chí chấp nhận"], 
+  ["Dùng giá CTCK trả trong cùng lần đồng bộ để lãi/lỗ khớp CTCK; nếu dùng giá Simplize thì ghi nguồn và thời điểm", "n", "Đề xuất, cần chốt.", 0, "Nghiệp vụ chứng khoán"], 
+  ["Tải khi mở tab; API chưa có trường thì ẩn tab kèm thông báo", "n", "", 0, "Sơ đồ 10, dự phòng"]]}, 
+ {"id": "D2-02", "stage": "s2", "title": "Lịch sử lệnh và tiền", "pain": "Biết khách đang làm gì", "steps": [
+  ["Lọc theo khoảng thời gian và loại; phân trang", "n", "Dùng lại bảng danh sách.", 0, "Tiêu chí chấp nhận"], 
+  ["Tải khi mở tab; API chưa có trường thì ẩn tab kèm thông báo", "n", "", 0, "Sơ đồ 10, dự phòng"]]}, 
+ {"id": "D2-03", "stage": "s2", "title": "Khách kế tiếp", "pain": "Gọi liền mạch qua danh sách đã lọc", "steps": [
+  ["Nút \"Khách kế tiếp\" trên đầu trang hồ sơ, đi đúng thứ tự danh sách đang lọc", "n", "Đã dời từ đợt 1 sang đợt 2 theo đề xuất.", 0, "Tiêu chí chấp nhận"], 
+  ["Hết danh sách thì báo và cho quay về", "n", "", 0, "Tiêu chí chấp nhận"], 
+  ["Ghi lại lượt bấm \"Khách kế tiếp\"", "n", "", 0, "Đo lường và vận hành"]]}, 
+ {"id": "D2-04", "stage": "s2", "title": "Cảnh báo trùng khách", "pain": "Tạo trùng, hai broker cùng chăm một khách", "steps": [
+  ["So email, SĐT, số giấy tờ trong công ty hiện tại và báo \"Đã có khách với thông tin này\"", "n", "Khách của công ty khác thì không báo.", 0, "Tiêu chí chấp nhận"], 
+  ["Chuẩn hoá trước khi so: bỏ dấu cách, +84 và 0 như nhau, email không phân biệt hoa thường", "n", "", 0, "Trường hợp biên"], 
+  ["Được xem thì có nút mở hồ sơ; không được xem thì chỉ có nút \"Báo trưởng nhóm\", không lộ tên hay người phụ trách", "n", "", 0, "Tiêu chí chấp nhận"], 
+  ["Trưởng nhóm nhận báo trùng và quyết: giữ nguyên hay chuyển giao", "n", "", 0, "Sơ đồ 6"], 
+  ["Giới hạn số lần nhận cảnh báo trùng mỗi người dùng và ghi log mỗi lần báo", "n", "Ngưỡng cần chốt.", 0, "Tiêu chí, Sơ đồ 6"], 
+  ["Kiểm trùng p95 dưới 100 ms", "n", "", 0, "Yêu cầu phi chức năng"]]}, 
+ {"id": "D2-05", "stage": "s2", "title": "Thao tác hàng loạt", "pain": "Chuyển giao từng khách rất lâu, dễ sót khi broker nghỉ", "steps": [
+  ["Chọn nhiều dòng; gắn tag, tạo task, chuyển khách; mỗi thao tác cần quyền tương ứng; ghi vào timeline từng khách", "p", "Khung thanh chọn nhiều dòng; chuyển giao từng khách đã có.", 0, "Tiêu chí chấp nhận"], 
+  ["Chuyển cho một người hoặc chia đều nhiều người; ghi \"Người phụ trách: A → B\"; việc, cảnh báo và hội thoại đang mở chuyển theo", "p", "", 0, "Tiêu chí, Sơ đồ 5", "hội thoại không có bước chuyển riêng trong code, PRD ghi \"mã đã làm việc này\" là chưa đúng (xem việc 7)."], 
+  ["Chạy nền có báo tiến độ, giữ tên người bấm; kiểm: 120 khách chia đều cho hai broker", "n", "Phụ thuộc hàng đợi việc nền; nếu không giữ được người bấm thì phải giải quyết trước đợt 2.", 0, "Tiêu chí, kịch bản nghiệm thu"], 
+  ["Lỗi giữa chừng: báo số đã chuyển và số lỗi, nút \"Chạy lại\" không chuyển trùng", "n", "", 0, "Sơ đồ 5, trường hợp biên"], 
+  ["Chỉ trưởng nhóm, vận hành, quản lý sổ được dùng", "n", "", 0, "Tiêu chí chấp nhận"], 
+  ["Bắt đầu chuyển giao dưới 200 ms, phần còn lại chạy nền", "n", "", 0, "Yêu cầu phi chức năng"], 
+  ["Chốt và làm: hội thoại đang có người cầm cụ thể thì xử lý ra sao khi chuyển giao khách", "n", "Chốt cùng #3864.", 0, "Review 17/12, PRD chưa có"]]}, 
+ {"id": "D2-06", "stage": "s2", "title": "Xem theo nhóm và kanban", "pain": "Broker không thấy khách mình giữ đang phân bổ ở giai đoạn nào", "steps": [
+  ["Chọn trường để nhóm; mỗi nhóm hiện số lượng", "n", "", 0, "Tiêu chí chấp nhận"], 
+  ["Kanban theo giai đoạn: mỗi cột hiện số khách và 20 thẻ đầu", "n", "", 0, "Tiêu chí chấp nhận"], 
+  ["Kéo thẻ đổi giai đoạn, ghi là người dùng xác nhận, luật tự động không đổi lại; lịch sử hiện trên hồ sơ", "n", "PRD 17/12 ghi rõ kéo thẻ đổi giai đoạn, không phải trạng thái chăm sóc.", 1, "Tiêu chí, Sơ đồ 4", "không nên khoá mãi: cho xác nhận hết hạn sau N ngày, hoặc cho luật đổi lại khi dữ liệu mới vượt điều kiện (ví dụ không giao dịch quá 180 ngày). Trái với PRD hiện tại, cần chốt."], 
+  ["Trạng thái chăm sóc là trường riêng do broker đặt; nhóm hoặc kanban theo trường này khi chọn", "n", "Danh sách giá trị chờ PM chốt.", 1, "Nghiệp vụ, Sơ đồ 4"], 
+  ["Thêm luật: đã mở tài khoản hoặc đã nạp mà không nạp, không giao dịch quá N ngày thì sang Ngủ đông", "n", "N cần chốt.", 1, "Sơ đồ 4"], 
+  ["Kanban theo giai đoạn p95 dưới 100 ms", "n", "", 0, "Yêu cầu phi chức năng"], 
+  ["Khách \"Đã rời\" giao dịch lại thì tự về \"Đã kích hoạt\" hoặc \"Nhà đầu tư năng động\"", "p", "Sơ đồ 4 chưa vẽ đường này.", 0, "Review 17/12, PRD chưa có"]]}, 
+ {"id": "D2-07", "stage": "s2", "title": "Hồ sơ khách", "pain": "Upsell đúng người, tránh tư vấn không phù hợp", "steps": [
+  ["Hiện khẩu vị rủi ro và sản phẩm đang dùng; trường nhạy cảm che theo quyền", "n", "", 0, "Tiêu chí chấp nhận"], 
+  ["Gợi ý hoặc bộ lọc upsell (còn tiền mặt, còn sức mua) hiện kèm khẩu vị rủi ro", "n", "", 0, "Tiêu chí chấp nhận"], 
+  ["Khách chưa có khẩu vị rủi ro vẫn hiện trong view upsell nhưng không có gợi ý, kèm nhắc cập nhật", "n", "Đề xuất.", 0, "Tiêu chí, kịch bản nghiệm thu"]]}, 
+ {"id": "D2-08", "stage": "s2", "title": "Tóm tắt buổi sáng", "pain": "Nắm việc trong ngày khi chưa mở app", "steps": [
+  ["Email hoặc thông báo mỗi sáng, bật/tắt được", "n", "", 0, "Tiêu chí chấp nhận"], 
+  ["Nội dung khớp màn Hôm nay", "n", "Dùng việc chạy theo lịch của agent ở #3864 (BT-15), không làm trợ lý riêng.", 0, "Tiêu chí chấp nhận"], 
+  ["Agent của #3864 gợi ý nên gọi ai trước, chỉ trên dữ liệu broker được xem; không thay cảnh báo ký quỹ theo quy tắc", "n", "Phụ thuộc #3864 (BT-7, BT-13). PRD chưa ghi đợt; tạm xếp cạnh Tóm tắt buổi sáng.", 0, "Trợ lý AI"]]}, 
+ {"id": "D3-01", "stage": "s3", "title": "Tự chia khách mới", "pain": "Khách mới chờ phân bổ", "steps": [
+  ["Chia lần lượt cho các broker được chọn; bật/tắt theo công ty", "n", "Đề xuất, cần chốt.", 0, "Tiêu chí chấp nhận"], 
+  ["Mỗi lần chia ghi vào lịch sử khách; broker đang nghỉ không nhận (kiểm: 6 khách, 3 broker, 1 người nghỉ thì mỗi người nhận 3)", "n", "", 0, "Tiêu chí chấp nhận"]]}, 
+ {"id": "D3-02", "stage": "s3", "title": "Cảnh báo biến động mã", "pain": "Chủ động gọi tư vấn khi mã biến động mạnh", "steps": [
+  ["Ngưỡng biến động cấu hình được", "n", "", 0, "Tiêu chí chấp nhận"], 
+  ["Gom theo khách để không gửi quá nhiều thông báo", "n", "", 0, "Tiêu chí chấp nhận"]]}, 
+ {"id": "D3-03", "stage": "s3", "title": "Tra cứu và xoá dữ liệu khách (tự phục vụ)", "pain": "Tuân thủ yêu cầu xoá dữ liệu", "steps": [
+  ["Quản trị CTCK tra cứu, ẩn danh hoặc xoá dữ liệu một khách", "n", "Quy trình thủ công đã có từ đợt 1.", 0, "Tiêu chí chấp nhận"], 
+  ["Log ghi ai thực hiện, lúc nào, trên bản ghi nào; sau ẩn danh không còn tra được thông tin định danh", "n", "", 0, "Tiêu chí chấp nhận"]]}, 
+ {"id": "G-02", "stage": "s4", "title": "Phát hành đầy đủ (mốc 7–8)", "pain": "Chỉ phát hành khi đạt đủ tiêu chí", "steps": [
+  ["PM chốt hai bộ tiêu chí: mở đợt 1 và phát hành đầy đủ", "n", "PRD đã đề xuất cả hai bộ.", 0, "Kịch bản nghiệm thu"], 
+  ["Mốc 7: QA nghiệm thu cả 23 story theo kịch bản Given/When/Then", "n", "", 0, "Tiêu chí phát hành đầy đủ"], 
+  ["Đạt các giá trị trong bảng Yêu cầu phi chức năng sau khi chốt số", "n", "", 0, "Tiêu chí phát hành đầy đủ"], 
+  ["Trước khi mở cho CTCK thứ hai: dữ liệu dùng chung đã tách và đã kiểm bằng kịch bản", "n", "", 1, "Tiêu chí phát hành đầy đủ"], 
+  ["Có hướng dẫn sử dụng cho broker", "n", "", 0, "Tiêu chí phát hành đầy đủ"], 
+  ["Mốc 8: phát hành", "n", "", 0, "Lộ trình"], 
+  ["Đo chỉ số thành công sau 3 tháng (call margin trễ, tỷ lệ broker mở danh sách ≥ 3 ngày/tuần đạt ≥ 80%, khách có người phụ trách ≥ 95%...)", "n", "Cần có mức hiện tại ở mốc 2 để so.", 0, "Mục tiêu và chỉ số"], 
+  ["Không còn lỗi nghiêm trọng về quyền, che và tách dữ liệu; ≥ 80% broker nhóm thử dùng danh sách 3 ngày/tuần trong 2 tuần, không còn lỗi chặn việc", "n", "Cần đo lường ở V-01.", 0, "Tiêu chí phát hành đầy đủ"], 
+  ["Có hướng dẫn sử dụng cho trưởng nhóm", "n", "", 0, "Tiêu chí phát hành đầy đủ"]]}];
 
-
-// Công dụng của từng bước: giải thích bằng lời thường, kèm ví dụ.
-const HELP={
-'US-01':[
- 'Bốn ô số lớn ở đầu màn danh sách, cộng cho cả tệp khách của broker. Ví dụ: "Tổng tài sản 120 tỷ · 6 khách sát call · 4,5 tỷ tiền nhàn rỗi · 3 khách đang quan tâm mã". Mở máy đầu phiên là biết hôm nay nhiều việc hay ít, việc gì gấp.',
- 'Các nút lọc có sẵn, bấm một lần là ra đúng nhóm khách. Ví dụ bấm "Cảnh báo margin" chỉ còn khách đang hoặc sắp bị gọi ký quỹ. Không phải tự dựng điều kiện lọc mỗi sáng.',
- 'Danh sách tự đưa khách gấp nhất lên đầu, mỗi dòng có một câu lý do ngắn, ví dụ "Tài khoản VPS sát call, tỷ lệ 0,36". Broker cứ gọi từ trên xuống.',
- 'Dùng phím ↑ ↓ để đi qua từng khách, Enter để mở, thay vì phải rê chuột. Giúp người làm nhiều khách mỗi ngày thao tác nhanh hơn.',
- 'Từ dòng khách có hai đường: mở trang chi tiết nếu ca phức tạp, hoặc gửi tin Zalo ngay nếu đã rõ cần nói gì (ví dụ nhắc nộp tiền ký quỹ). Ca đơn giản không cần mở trang chi tiết.'],
-'US-02':[
- 'Gõ hoặc bấm một mã cổ phiếu, danh sách chỉ còn khách đang cầm mã đó, ai cầm nhiều (tỷ trọng cao) đứng trước. Ví dụ HPG ra tin xấu lúc 10 giờ: biết ngay 12 khách bị ảnh hưởng và gọi ai trước.',
- 'Lọc khách theo công ty chứng khoán đang mở tài khoản (VPS, SSI, TCBS...). "Gom hộ gia đình" cộng tài sản của vợ, chồng, con... thành một nhóm để thấy quy mô thật của cả nhà.',
- 'Chế độ xem bảng thường, sắp xếp theo cột như Excel: ai nhiều tài sản nhất, ai nhiều tiền mặt nhất, ai lâu chưa được gọi. Dùng khi rà soát tệp ngoài giờ giao dịch.',
- 'Trong phiên, số liệu trên dòng tự cập nhật theo giá (nhấp nháy khi đổi), nhưng thứ tự dòng không tự nhảy. Tránh việc đang bấm khách A thì dòng đổi chỗ, bấm nhầm sang khách B.',
- 'Khi độ gấp của khách đã đổi, đầu bảng hiện thanh "Thứ tự đã thay đổi, bấm để sắp xếp lại". Broker chủ động bấm khi sẵn sàng, danh sách không tự xáo trộn.'],
-'US-03':[
- 'Chọn một tình huống giả định ở đầu bảng, ví dụ "VN-Index giảm 5%" hoặc "mã chủ lực giảm sàn 7%". Hệ thống tính thử như thể điều đó đã xảy ra, chưa có gì thật.',
- 'Với mỗi khách, hiện tỷ lệ ký quỹ dự kiến của tài khoản yếu nhất nếu tình huống xảy ra. Ví dụ hôm nay 45%, nếu thị trường giảm 5% còn 31%, dưới ngưỡng call 35%.',
- 'Khách nào sẽ bị gọi ký quỹ hoặc bị bán giải chấp theo tình huống đó thì được gắn nhãn, kèm một ô tổng: "thêm 8 khách bị call, cần nộp thêm 3,2 tỷ".',
- 'Lọc riêng nhóm sắp gặp rủi ro để gọi trước 1–2 phiên, khuyên nộp thêm tiền hoặc giảm vay, thay vì đợi CTCK báo call rồi mới chạy.'],
-'US-04':[
- 'Bấm vào khách là mở trang tổng hợp mọi thứ về người đó (Customer 360). Mẫu thiết kế chia trang 65% bên trái cho nhận định AI và sự kiện, 35% bên phải cho số liệu tài sản.',
- 'Ba câu tóm tắt do AI viết, đọc trong 10 giây trước khi nhấc máy. Ví dụ: "NAV giảm 8% tuần này do HPG. Lần trước hẹn xem lại tỷ lệ vay. Nên gọi nhắc nộp 120 triệu trước 14h."',
- 'Các khối số liệu bên phải: tài sản (NAV) và lãi/lỗ so với VN-Index, thanh tỷ lệ ký quỹ từng tài khoản, các mã nắm nhiều nhất và Beta (mức dao động so với thị trường; Beta 1,5 nghĩa là thị trường giảm 1% thì danh mục giảm khoảng 1,5%), phí/hoa hồng khách mang lại, và tính cách khách (thích nói ngắn hay kỹ).',
- 'Công tắc ở đầu trang: "Cá nhân" xem riêng khách này; "Hộ gia đình" cộng gộp cả tài khoản người thân mà khách quản lý chung. Dùng khi khách nói "tính cả tài khoản của vợ tôi".'],
-'US-05':[
- 'Mỗi CTCK có một chấm màu cho biết dữ liệu còn kết nối không. Chấm đỏ nghĩa là đã mất kết nối (ví dụ khách đổi mật khẩu), số liệu có thể cũ, cần nhắn khách cấp lại quyền trước khi tư vấn bằng số đó.',
- 'Dòng thời gian các việc đã xảy ra với khách. Lệnh mua bán ngắn hạn (lướt T+) được gom lại cho đỡ rối; có lịch sự kiện doanh nghiệp sắp tới (báo cáo tài chính, chốt quyền cổ tức, ETF cơ cấu); và "ý định" là dấu hiệu khách đang xem mã nào nhiều trên app.',
- 'Bấm một mã (ví dụ HPG) hoặc một CTCK thì cả khối nhận định AI lẫn dòng thời gian cùng lọc theo đó, chỉ còn chuyện liên quan HPG. Dùng khi đang trao đổi với khách về đúng một mã.',
- 'Thẻ đề xuất việc nên làm ngay, ví dụ "Chuyển 200 triệu từ SSI sang VPS để cứu call", "Đổi khoản vay sang nơi lãi thấp hơn", "Khách có 450 triệu nhàn rỗi, tư vấn giải ngân".',
- 'Thấy một vấn đề ở trang tổng quan (ví dụ "Tài khoản VPS sát call") thì bấm "Gửi mail" ngay tại đó. Trang soạn email mở ra với nội dung AI viết sẵn: vấn đề là gì, vì sao, cách xử lý. Broker sửa vài câu rồi gửi, không phải chuyển tab.',
- 'Ô gõ câu hỏi bằng lời thường, ví dụ "Khách này lãi bao nhiêu với HPG từ đầu năm?". AI trả lời từ dữ liệu thật của khách, broker không phải tự cộng trừ.'],
-'US-06':[
- 'Bấm "Xem đầy đủ" ở một khối thì một ngăn trượt ra từ cạnh phải, chiếm khoảng 65% màn hình, hiện số liệu chi tiết. Trang khách vẫn nằm ở nền nên không mất chỗ đang xem hay bộ lọc đang chọn.',
- 'Mở từng tài khoản con để xem giá vốn bình quân từng mã (giá mua trung bình), hàng hoặc tiền đang chờ về (mua hôm nay, 2,5 ngày sau mới bán hoặc rút được, gọi là T+2,5), và khách đang dồn bao nhiêu % vào một ngành.',
- 'Phân tích thói quen giao dịch: tỷ lệ lệnh có lãi theo từng ngành, có hay "chốt non" (bán sớm khi mới lãi chút) hay "gồng lỗ" (giữ lâu khi đang lỗ), kèm 5–7 lệnh thật làm bằng chứng. Giúp góp ý cho khách bằng số liệu, không bằng cảm tính.',
- 'Tính thử cho từng tài khoản: nếu giá giảm X% thì thiếu bao nhiêu tiền ký quỹ. So lãi vay margin giữa các CTCK, ví dụ VPS 13%/năm, SSI 11,5%/năm, chuyển khoản vay sang SSI thì tiết kiệm khoảng 30 triệu/năm.',
- 'Nhấn ESC hoặc bấm ra ngoài để đóng ngăn chi tiết, quay về trang khách, sẵn sàng liên hệ.'],
-'US-07':[
- 'Nút mở khung soạn tin Zalo với nội dung đã điền sẵn số liệu của khách. Ở luồng nhanh, broker nhấn phím Z ngay trên danh sách mà không cần mở trang khách.',
- 'Chọn kiểu viết tin: Khẩn cấp, Lịch sự hoặc Ngắn gọn. Mẫu tin dùng lý do thị trường tự nhiên ("thị trường chiều nay biến động...") chứ không nói "em thấy anh vừa xem mã X", để khách không thấy bị theo dõi.',
- 'Sửa vài câu theo giọng riêng, chèn link báo cáo hoặc nhận định. Link có đếm lượt bấm, nên biết khách có mở đọc không.',
- 'Nút "Copy & Mở Zalo": chép nội dung tin rồi mở Zalo để dán và gửi (vì hệ thống không gửi thay qua Zalo cá nhân). Hoặc bấm "Gọi điện" để nói chuyện trực tiếp.'],
-'US-08':[
- 'Gửi tin hoặc gọi xong là hiện hộp ghi chú nhanh, mất khoảng 5 giây, ghi ngay khi còn nhớ thay vì để cuối ngày.',
- 'Chọn kết quả: "Đã xử lý xong"; "Hẹn nhắc lại" sau 2 giờ, sáng mai hoặc tuần sau; hoặc "Lưu mã vừa khuyến nghị" kèm vùng giá (ví dụ "khuyên mua FPT 95–97") để sau này đo khuyến nghị có đúng không.',
- 'Bấm "Lưu & Hoàn tất". Trong 5 giây có nút "Hoàn tác" nếu bấm nhầm.',
- 'Lưu xong, hệ thống tự hạ độ gấp của khách vừa xử lý, bỏ khỏi nhóm "Cần xử lý" và đưa khách kế tiếp lên, để broker làm liên tục. Hôm sau cũng không báo lại cảnh báo đã xử lý.']
+const RV="Review 17/12, PRD chưa có";
+const SCREEN={l:'Danh sách',d:'Chi tiết 360',h:'Hôm nay',c:'Dùng chung'};
+const OWNER={l:'Hậu',d:'Thành'};
+const STORY_SCR={'D1-01':'l','D1-02':'l','D1-03':'l','D1-04':'d','D1-05':'d','D1-06':'d','D1-07':'h','D1-08':'c','D1-09':'c','D1-10':'c','D1-11':'c','D1-12':'c','V-01':'c','G-02':'c',
+ 'D2-01':'d','D2-02':'d','D2-03':'d','D2-04':'l','D2-05':'l','D2-06':'l','D2-07':'d','D2-08':'h','D3-01':'c','D3-02':'c','D3-03':'c','T-01':'c','T-02':'c','T-03':'c','G-01':'c'};
+const STEP_SCR={'D1-06:4':'h'};
+const scrOf=id=>STEP_SCR[id]||STORY_SCR[id.split(':')[0]]||'c';
+const STORY_OWN={'D1-07':'Hậu','D2-08':'Hậu','D1-09':'Hậu','D1-12':'Hậu','D3-01':'Hậu','D1-08':'Thành','D1-10':'Thành','D1-11':'Thành','V-01':'Thành','D3-02':'Thành','D3-03':'Thành'};
+const STEP_OWN={'D1-06:4':'Hậu'};
+const ownOf=id=>STEP_OWN[id]||STORY_OWN[id.split(':')[0]]||OWNER[scrOf(id)]||'-';
+const ownCell=id=>{const s=scrOf(id),o=ownOf(id);return o!=='-'?`<span class="pill ${o==='Hậu'?'o':'o2'}">${o}</span><span class="scr">${SCREEN[s]}</span>`:`<span class="pill o0">Chưa phân công</span><span class="scr">${SCREEN[s]}</span>`};
+const CODE={
+"D1-08:17": ["n", "{B}/customer_book/margin_book.py:125 — đọc mọi dòng ký quỹ, không tách loại thị trường; không có chữ \"derivative\" trong {B}/customer_book", "Ngưỡng, chiều so sánh và mức riêng cho phái sinh; loại phái sinh khỏi luồng cảnh báo của cơ sở"],
+"D2-05:7": ["n", "{B}/handover.py:125 — _move chỉ chuyển case, việc và gợi ý đang mở. Người phụ trách hội thoại đọc theo owner_id của khách (addons/brokerage_live_chat/inbox_rows.py:102) nên tự đổi; người đang cầm hội thoại (operator_user_id, conversation_rights.py:51) thì không", "Quy tắc cho hội thoại người cũ đang cầm"],
+"D2-06:7": ["p", "{B}/pipeline_hooks.py:197 — case giữ chân thất bại thì ghi \"lost\"; {B}/lifecycle_rules.py — luật Đã kích hoạt và Đang đầu tư không loại khách \"lost\", nên về lý thuyết tự đổi lại khi có giao dịch mới", "Mới đọc code, chưa chạy thử đường này; khách đã được broker xác nhận thì không đổi lại"],
+"D1-01:1": [
+"p",
+"{B}/view_extensions.py:619-651 — mục Khách hàng; lọc Khách của tôi, Chưa có người phụ trách, Quá hạn liên hệ",
+"Chưa xác nhận đã gỡ menu riêng cũ; chưa có test 'không mất tính năng'"
+],
+"D1-01:2": [
+"p",
+"{B}/view_extensions.py:396 — ký quỹ thấp nhất; :413 — ngày giao dịch gần nhất (mới trên dev); :450 — sức mua; :497 — giai đoạn",
+"Ngày giao dịch gần nhất và sức mua đang ẩn mặc định; chưa có trường trạng thái chăm sóc riêng (mới có giai đoạn)"
+],
+"D1-01:3": [
+"p",
+"{W}/pages/list/ListView.tsx:169-237; {B}/view_extensions.py:386-401 — sắp xếp NAV, P&L, ký quỹ, tiền mặt; ẩn/hiện cột",
+"Chưa thấy đổi thứ tự cột; top_holdings, sub_accounts không sắp xếp được"
+],
+"D1-01:4": [
+"p",
+"{B}/customer_list_accounts.py:214-263 — chọn tiểu khoản yếu nhất kèm tên tiểu khoản",
+"Chưa thấy ghi 'chưa đủ' khi thiếu số liệu; chưa kiểm NAV cộng cùng thời điểm"
+],
+"D1-01:5": [
+"n",
+"{B}/customer_book/margin_book.py:125 — đọc mọi dòng ký quỹ mới nhất của khách, không tách theo loại thị trường",
+"Loại dòng phái sinh khi chọn tiểu khoản yếu nhất"
+],
+"D1-01:6": [
+"y",
+"{B}/customer_list.py:69; {B}/assistant_scope.py:39-45 — chỉ người là khách, loại nhân viên, theo quyền đọc",
+""
+],
+"D1-01:7": [
+"p",
+"{W}/pages/list/ListView.tsx:189-203 — đã tách trạng thái trống do lọc và trống hẳn",
+"Câu chữ chung \"Create the first one\", chưa nói \"chưa được giao khách nào\""
+],
+"D1-01:8": [
+"p",
+"{P}/CustomerListCells.tsx:8 — đánh dấu CTCK đồng bộ trễ hoặc chưa đồng bộ; {W}/pages/list/ListView.tsx:209 — lỗi tải danh sách có nút thử lại",
+"Chưa có cảnh báo chung cho danh sách khi một CTCK lỗi"
+],
+"D1-01:9": [
+"p",
+"{B}/contact_events/rules.py:293-315 — đánh dấu đã liên hệ tới hết ngày sau khi ghi kết quả",
+"Chưa thấy giữ vị trí cuộn khi quay lại; chưa kiểm trên giao diện"
+],
+"D1-01:10": [
+"p",
+"{W}/pages/list/ListView.tsx:122-126 — đếm tổng bị chặn, hiện 'hơn N'; có test số câu SQL không đổi giữa 1 và 50 dòng",
+"Chưa có số đo dưới 100 ms ở 50.000 khách"
+],
+"D1-02:1": [
+"y",
+"{W}/list/savedView.ts:13-36; {W}/pages/list/ViewSwitcher.tsx:123,:128 — lưu bộ lọc, cột, sắp xếp; đặt mặc định; chia sẻ hoặc để riêng",
+""
+],
+"D1-02:2": [
+"y",
+"{B}/view_extensions.py:646 — khách của tôi; chip Chưa có người phụ trách trên dev chỉ hiện với trưởng nhóm và vận hành",
+""
+],
+"D1-02:3": [
+"p",
+"{B}/view_extensions.py:618 — lọc Quá hạn liên hệ; {B}/resources.py:456 — cột Last contacted",
+"Chưa tô màu quá hạn trên cột; quá hạn đang dựa trên tín hiệu cadence"
+],
+"D1-02:4": [
+"p",
+"{B}/view_extensions.py:619-620 — lọc Lâu không giao dịch",
+"Chưa có view 'Sắp call margin'"
+],
+"D1-03:1": [
+"p",
+"{B}/view_extensions.py:533-537 — tìm khớp email, SĐT, số tài khoản; {W}/shell/AppShell.tsx:63 — ⌘K",
+"⌘K chỉ tìm trang menu, không tìm khách; ô tìm trong danh sách chưa gộp một ô cho tên, mã TK, SĐT"
+],
+"D1-03:2": [
+"p",
+"{B}/assistant_scope.py:39-45 — tìm kiếm dùng quy tắc bản ghi",
+"Chưa có test chứng minh tìm theo SĐT/mã TK không lộ khách ngoài quyền"
+],
+"D1-03:3": [
+"y",
+"{B}/customer_list.py:215-221 — chưa có quyền đọc SĐT thì chỉ khớp khi gõ đủ số; hiện số đã che",
+""
+],
+"D1-03:4": [
+"n",
+"Đã tìm rate_limit, throttle trong brokerage: không có",
+"Bộ đếm theo người dùng và tạm chặn"
+],
+"D1-03:5": [
+"y",
+"{B}/phone_search_audit.py; {B}/audit.py:61 — log PHONE_SEARCHED, số tìm đã che (mới trên dev)",
+""
+],
+"D1-03:6": [
+"n",
+"Không thấy ngưỡng p95 hay test đo riêng cho tìm kiếm danh sách khách",
+"Ngưỡng p95 và test đo"
+],
+"D1-04:1": [
+"y",
+"MR FE #2602: {P}/AccountStrip.tsx:854 — NAV, lãi/lỗ, tỷ lệ ký quỹ, tiền mặt; :1008 — sức mua cho mọi khách; {P}/DataTime.tsx:28 — giờ cập nhật chung. Sức mua thay bộ 6 ô PM duyệt 03/12",
+""
+],
+"D1-04:2": [
+"y",
+"{B}/customer_book/panel.py:257 — BE trên dev chia 5 mức; MR FE #2602: {P}/AccountStrip.tsx:948 — nhãn và màu dưới tỷ lệ ký quỹ",
+""
+],
+"D1-04:3": [
+"y",
+"MR FE #2602: cột Tài sản ròng, Sức mua và nhãn Thường / Ký quỹ / Phái sinh / CCQ theo từng tiểu khoản; tiền phái sinh là dòng phụ dưới Tiền mặt để cột Nợ vay luôn trong khung ở màn 1440px ({P}/AccountsTable.tsx:44,:98,:122,:151,:154). Bảng chỉ hiện khi khách có từ 2 tài khoản",
+""
+],
+"D1-04:4": [
+"n",
+"Đầu trang 360 và danh sách cộng các số đang có, không báo tiểu khoản nào thiếu",
+"Nhãn \"chưa đủ\" và tên tiểu khoản thiếu"
+],
+"D1-04:5": [
+"y",
+"MR BE #4098: {B}/customer360/portfolio.py:174; MR FE #2602: {P}/AccountStrip.tsx:1082 — \"Mất kết nối với …\"; {T}/../../pages/ContactDetailPage.tsx:338 — lỗi tải có nút thử lại",
+""
+],
+"D1-04:6": [
+"n",
+"Trang 360 chỉ đọc số đã lưu, không gọi CTCK khi mở",
+"Endpoint làm mới theo khách và nút Thử lại"
+],
+"D1-04:7": [
+"p",
+"{B}/customer360/freshness.py:30-45,:105 — FRESH/STALE/MISSING; {P}/DataTime.tsx:34 — 'Old data'. MR FE #2602: số liệu cũ thì không ghi 'Trên mức gọi', vẫn giữ nhãn cảnh báo ({P}/AccountStrip.tsx:887)",
+"Ngưỡng hiện 15 phút (tiền), 1 ngày (danh mục), không phải 60 phút như PRD; nhãn số liệu cũ chưa nằm cạnh từng số"
+],
+"D1-04:8": [
+"p",
+"{B}/customer_list_accounts.py:261 — BE biết nguồn ngưỡng",
+"Trang 360 chưa hiện nguồn ngưỡng"
+],
+"D1-04:9": [
+"p",
+"Nhánh feat/thanh-customer (MR BE #4098, FE #2602): phần rest bớt 10 câu SQL, chỉ đọc dòng tiền và ký quỹ mới nhất thay vì cả lịch sử ({B}/customer360/returns.py, addons/investment/services/balance_service.py); test ngân sách câu SQL cho cả 3 phần left 31, rest 56, late 13. Đo local 17/12: left và late đạt; rest p95 86, 99, 114 ms với 3 khách demo. Khách 1.000 lệnh và 1.000 ngày lịch sử: rest p50 210 xuống 131 ms",
+"Phần rest còn vượt 100 ms với khách nhiều dữ liệu (131 ms ở 1.000 lệnh, 235 ms ở 5.000 lệnh); PRD yêu cầu dưới 100 ms cho mỗi endpoint nên việc này chưa đạt"
+],
+"D1-05:1": [
+"y",
+"{B}/customer360/activity.py:105; {T}/TimelineTab.tsx:92-125 — 90 ngày, mới nhất trên cùng, có người làm và thời điểm",
+""
+],
+"D1-05:2": [
+"y",
+"{B}/customer360/activity.py:196-219,:295-310; {T}/activityLabels.ts:60-100 — đổi giai đoạn, chuyển giao, cảnh báo, nạp rút, khớp lệnh",
+""
+],
+"D1-05:3": [
+"p",
+"{B}/customer360/activity.py:129-176; {T}/TimelineTab.tsx:71-100 — gộp tin nhắn một hội thoại theo kênh",
+"Chưa đủ 4 kênh; chưa có mốc đóng hội thoại"
+],
+"D1-05:4": [
+"n",
+"Trang 360 không có tab Hội thoại; hộp thư chung có ở packages/simplize-backoffice/surfaces/workspace/20-conversations.ts",
+"Tab Hội thoại"
+],
+"D1-05:5": [
+"n",
+"Đã tìm trong trang khách: không có nút này",
+"Nút Mở hội thoại"
+],
+"D1-06:1": [
+"y",
+"{T}/ActivityComposer.tsx:56-96 — ghi chú; {T}/../TaskEventPanel.tsx:99 — 'Create a to-do'",
+""
+],
+"D1-06:2": [
+"y",
+"{B}/customer360/activity.py:260; {T}/TimelineTab.tsx:109-118; {T}/TimelineTasks.tsx:50 — hạn, quá hạn tô đỏ",
+""
+],
+"D1-06:3": [
+"y",
+"{T}/CustomerSidePanel.tsx:136 — nút Log a call; packages/simplize-apps/customers/lib/taskEvent.ts — kênh và kết quả cuộc gọi",
+""
+],
+"D1-06:4": [
+"p",
+"{B}/my_day.py:110-143 — BE gom việc đến hạn hoặc quá hạn",
+"Chưa thấy màn Hôm nay trên FE mới (client action chỉ có ở simplize-front)"
+],
+"D1-07:1": [
+"n",
+"BE có {B}/my_day.py:213; packages/simplize-backoffice/surfaces không có màn này",
+"Màn Hôm nay trên FE mới"
+],
+"D1-07:2": [
+"p",
+"{B}/my_day.py:53,:110 — mục Cần chú ý và việc đến hạn của khách mình phụ trách",
+"Mới là danh sách xếp theo điểm ưu tiên, chưa chia nhóm riêng như PRD"
+],
+"D1-07:3": [
+"p",
+"{P}/BookAlertBanners.tsx:14; {B}/customer_book/alerts.py:32; {B}/my_day.py:213",
+"Hôm nay chỉ trả count và 8 dòng đầu; chưa có số lượng theo nhóm PRD và nút mở danh sách đã lọc"
+],
+"D1-07:4": [
+"y",
+"{B}/my_day.py:49-50; security/meta_rule.csv:2 — chỉ khách mình phụ trách",
+"Lưu ý: trưởng nhóm chỉ thấy khách của chính mình trên Hôm nay"
+],
+"D1-07:5": [
+"p",
+"{B}/my_day.py:53 — mục Cần chú ý lấy từ tín hiệu đang mở",
+"Chỉ 8 dòng đầu; tín hiệu không chạy thì khách cũng không hiện"
+],
+"D1-07:6": [
+"y",
+"{B}/my_day.py:199; {B}/outreach/channels.py:98 — tin chưa trả lời theo kênh",
+"Chưa kiểm dùng chung hộp thư của #3864"
+],
+"D1-07:8": [
+"n",
+"Chưa có số đo hay test ngân sách cho my_day",
+"Đo với dữ liệu lớn"
+],
+"D1-08:1": [
+"p",
+"{B}/customer_book/margin_rules.py:144 — nhãn STALE_FIGURES khi số liệu cũ hơn 60 phút trong phiên; addons/signal/tasks/evaluation.py:1,:43",
+"Signal chỉ chạy 18:30, 20:30, 06:30; chưa có đồng bộ ký quỹ trong phiên cho broker. PRD ghi 'chỉ có bản chụp theo ngày' chưa đúng hẳn"
+],
+"D1-08:2": [
+"p",
+"{B}/customer_book/margin_rules.py:227; {P}/BookAlertBanners.tsx:14; {B}/my_day.py:53 — cảnh báo kèm tài khoản, tỷ lệ, hạn",
+"Chưa có thông báo đẩy trong app (hook signal_on_raised ở hooks.py:58 chỉ xếp hạng, nối việc)"
+],
+"D1-08:3": [
+"y",
+"{B}/customer_book/margin_rules.py:97,:295-355 — ngưỡng theo CTCK trả, rồi chính sách, rồi mặc định; ba mức; evidence ghi nguồn",
+""
+],
+"D1-08:4": [
+"p",
+"{B}/customer_book/margin_book.py:194 — đọc chính sách ký quỹ theo CTCK và ngưỡng mặc định",
+"Chưa kiểm có màn cho quản trị CTCK tự sửa"
+],
+"D1-08:5": [
+"p",
+"addons/signal/services/signal_engine.py:69,:173 — giữ cảnh báo đã xử lý, khoá chống trùng theo ngày",
+"Chưa có vùng đệm quanh ngưỡng: khách dao động quanh ngưỡng sau khi cảnh báo được xoá vẫn bị báo lại"
+],
+"D1-08:6": [
+"p",
+"{B}/customer_book/margin_rules.py:365 — chọn quyết định xấu nhất cho mỗi khách",
+"Chưa có cảnh báo riêng từng tiểu khoản; chưa có thông báo gom vì chưa có thông báo đẩy"
+],
+"D1-08:7": [
+"p",
+"{B}/decisions.py:131 — tạo việc gọi lại 3 ngày làm việc; {B}/enums.py:43 — replied/follow/silent/done; {B}/book_event.py:37",
+"Kết quả hiện là đồng ý, đang cân nhắc, từ chối, không liên lạc được; chưa có 7 kết quả và quy tắc đóng hoặc mở của PRD"
+],
+"D1-08:8": [
+"p",
+"{P}/PriorityAlert.tsx:630 — chọn \"Did not pick up\" thì giữ việc mở và tạo việc gọi lại",
+"Chưa đếm số lần gọi"
+],
+"D1-08:9": [
+"n",
+"{B}/contact_events/constants.py:32 — có mã wrong_number",
+"Chưa có kết quả này trong hộp thoại \"Đã gọi\" của cảnh báo ký quỹ"
+],
+"D1-08:10": [
+"p",
+"{B}/contact_events/rules.py:305-315 — đánh dấu đã xử lý tới giờ hẹn rồi hiện lại",
+"Chưa có kết quả \"hẹn nạp tiền\"; chưa xét tỷ lệ khi quá hẹn"
+],
+"D1-08:11": [
+"p",
+"addons/signal/services/signal_engine.py:327 — ra khỏi ngưỡng thì tự resolved; mức cảnh báo đang mở cập nhật tại chỗ",
+"Xuống mức sâu hơn thì cập nhật chứ không mở cảnh báo mới; không ghi lý do khi tự đóng"
+],
+"D1-08:12": [
+"p",
+"{B}/customer_book/levels.py:56 — quá escalate_at thì nâng mức HIGH",
+"Chưa báo tới trưởng nhóm sau X phút; chưa có khung giờ"
+],
+"D1-08:13": [
+"p",
+"{B}/team_admin.py:35 — nhóm đã có người thay mặc định",
+"Chưa nối với cảnh báo ký quỹ; chưa biết broker đang nghỉ"
+],
+"D1-08:14": [
+"n",
+"Không có kênh gửi ra ngoài cho cảnh báo này",
+"Kênh ngoài app"
+],
+"D1-08:15": [
+"p",
+"{B}/customer_book/margin_book.py:49; constants.py — giờ chốt 14:30, hạn tính theo ngày giao dịch kế tiếp",
+"Chưa có kênh ngoài app; chưa có luồng riêng đưa vào Hôm nay ngày giao dịch kế tiếp"
+],
+"D1-08:16": [
+"n",
+"Chưa có số đo",
+"Đo sau khi có đồng bộ trong phiên"
+],
+"D1-09:1": [
+"y",
+"{B}/security/meta_rule.csv:2 — broker chỉ thấy khách mình; tính ngay khi truy vấn",
+""
+],
+"D1-09:7": [
+"p",
+"{B}/security/meta_rule.csv:3 — trưởng nhóm thấy khách nhóm; tính ngay khi truy vấn",
+"Chỉ một cấp nhóm (crm_team không có cấp cha), chưa có cây nhiều cấp"
+],
+"D1-08:18": [
+"n",
+"Chưa có chỗ nào báo tới trưởng nhóm; {B}/customer_book/levels.py:56 chỉ nâng mức HIGH",
+"Đếm số lần gọi lại và báo trưởng nhóm"
+],
+"D1-09:2": [
+"p",
+"{B}/security/meta_rule.csv:2-3,:20; rm_core addons/resource/api/v1/resources.py:1307 — quy tắc bản ghi ở tầng ORM, xuất đi qua _scoped_domain",
+"meta_rule.csv:7 cho trưởng nhóm đọc mọi khách ở bảng customer, rộng hơn contact; chưa có kiểm tra riêng cho tìm kiếm"
+],
+"D1-09:3": [
+"y",
+"{B}/reach.py:25 — refuse_by_role cộng quy tắc bản ghi trên contact",
+"Chưa kiểm mã lỗi chính xác khi mở link ngoài quyền"
+],
+"D1-09:4": [
+"p",
+"{B}/handover.py:264-300 — chuyển người phụ trách kèm hồ sơ, việc và hội thoại đang mở",
+"Chưa kiểm cảnh báo ký quỹ đang mở có đi theo"
+],
+"D1-09:5": [
+"p",
+"{B}/methods/team.py:43-100 — quản trị tạo nhóm, thêm thành viên trong Simplize",
+"Chỉ nhóm phẳng; chưa rõ có đồng bộ với CTCK"
+],
+"D1-10:1": [
+"p",
+"{B}/sensitive.py:137; {B}/reveal.py:100 — che CCCD, SĐT, email, ngày sinh, địa chỉ, số tài khoản; ghi log khi mở",
+"Chưa che số dư (không có trong SENSITIVE)"
+],
+"D1-10:2": [
+"p",
+"{B}/customer_list.py:117; {B}/customer360/profile.py:97; {B}/customer360/export.py:15",
+"Xuất danh sách đi qua export-data chung của lõi, chưa xác nhận có che theo sensitive"
+],
+"D1-10:3": [
+"p",
+"{B}/data_workspace/meta_model_field_access-brokerage.csv — quyền đọc theo trường",
+"Chưa có màn quản trị riêng của brokerage để bật/tắt che từng trường"
+],
+"D1-11:1": [
+"p",
+"{B}/audit.py:58-60; {B}/reveal.py:100 — log khi mở trường đã che và khi xuất cho thanh tra",
+"Chưa log mỗi lần xem trang khách hay xuất danh sách"
+],
+"D1-11:2": [
+"p",
+"{B}/inspection_rights.py:15; {B}/inspection_export.py:343 — chỉ Compliance hoặc nhóm xuất thanh tra được xuất, có log EXPORTED",
+"Server chung đã chặn tối đa 20.000 dòng (rm_core addons/resource/api/v1/resources.py:220) nhưng chưa log người xuất, bộ lọc, số dòng; chưa gắn nút Xuất với vai trò"
+],
+"D1-11:3": [
+"p",
+"{B}/view_extensions.py:1206 — màn nhật ký của brokerage",
+"Chưa có dòng xem trang khách và xuất danh sách để hiện"
+],
+"D1-11:4": [
+"y",
+"{B}/handover.py:289-299 — ghi người phụ trách trước và sau; timeline hiện đổi giai đoạn và chuyển giao",
+""
+],
+"D1-11:5": [
+"p",
+"{B}/audit_retention.py:58 — thời gian lưu cấu hình theo CTCK; log chung của lõi giữ 90 ngày",
+"Chưa có số theo Pháp chế; log xem/xuất chưa có nên chưa áp"
+],
+"D1-12:1": [
+"p",
+"rm_core addons/contacts/models/customer.py:21 — customer bắt buộc theo không gian; contact.py:45 — tuỳ chọn",
+"contact không gắn không gian thì mọi CTCK đều thấy; chưa có test chéo hai CTCK"
+],
+"D1-12:2": [
+"n",
+"rm_core addons/contacts/models/contact.py:196 (owner_id); addons/pipeline/models/contact_ext.py:16 (lifecycle_state); {B}/models/book_ext.py:62 (last_interaction_at)",
+"Ba trường nằm trên contact dùng chung: chuyển giao ở CTCK B đổi cả CTCK A; chưa quyết (a) hay (b)"
+],
+"D1-12:3": [
+"n",
+"Đã tìm truy vấn đếm contact đa không gian trong brokerage, contacts, customers: không thấy",
+"Truy vấn đếm contact có dòng khách ở nhiều không gian"
+],
+"D1-12:4": [
+"y",
+"{B}/privacy/data_subject_request.py:215; {B}/privacy/erasure.py:253 — yêu cầu xoá/sửa, duyệt, ẩn danh, log",
+"Thời hạn xử lý theo Pháp chế chưa thấy trong code"
+],
+"V-01:1": [
+"n",
+"Đã tìm trong FE và brokerage: không có ghi nhận lượt mở màn",
+"Sự kiện mở màn"
+],
+"V-01:2": [
+"p",
+"addons/contact_ledger — đã lưu từng lần liên hệ",
+"Chưa có số tổng hợp theo broker và ngày"
+],
+"V-01:4": [
+"p",
+"MR FE #2602 — trang 360 đã báo mất kết nối",
+"Danh sách và Hôm nay chưa có; chưa có quy trình"
+],
+"V-01:5": [
+"n",
+"Xem trên app local ở 390px: thanh bên chiếm phần lớn màn hình",
+"Bố cục điện thoại và thanh dưới"
+],
+"D2-01:1": [
+"p",
+"{P}/PortfolioTab.tsx:267-289,:549; {B}/customer360/sources.py:257-299 — số lượng, giá vốn, giá, lãi/lỗ, ngày định giá",
+"Chưa thấy bấm tiêu đề cột để sắp xếp; ngày giá ở mức tổng, chưa theo từng mã"
+],
+"D2-01:2": [
+"p",
+"{B}/customer360/sources.py:266-272 — lãi/lỗ lấy từ lần đồng bộ CTCK",
+"Chưa ghi nguồn giá và giờ cạnh lãi/lỗ"
+],
+"D2-01:3": [
+"n",
+"{T}/../../pages/ContactDetailPage.tsx:408,:556 — tab luôn hiện, chỉ báo lỗi khi đọc thất bại",
+"Ẩn tab kèm thông báo khi API thiếu trường"
+],
+"D2-02:1": [
+"p",
+"{P}/TradesTab.tsx:50-80,:137-149 — phân trang, lọc theo tài khoản; {P}/AnalysisTab.tsx:633 — dòng tiền",
+"Chưa lọc theo khoảng thời gian và loại; chỉ có lệnh đã khớp; tiền nằm riêng bảng lệnh"
+],
+"D2-02:2": [
+"n",
+"{P}/TradesTab.tsx:194 — chỉ có trạng thái rỗng",
+"Ẩn tab kèm thông báo khi API thiếu trường"
+],
+"D2-03:1": [
+"n",
+"locales/vi-VN.json:177 chỉ còn chuỗi dịch; contactDetailPage.dom.test.tsx:744 khẳng định không có nút 'Khách kế tiếp'",
+"Nút và logic đi theo thứ tự danh sách đang lọc"
+],
+"D2-03:2": [
+"n",
+"Như trên, không có code",
+"Thông báo hết danh sách và nút quay về"
+],
+"D2-04:1": [
+"n",
+"Đã tìm duplicate, dedup, 'Đã có khách' trong brokerage và contacts: không có kiểm tra trùng khi tạo khách",
+"So email, SĐT, số giấy tờ và báo trùng"
+],
+"D2-04:2": [
+"n",
+"Chưa có kiểm trùng khi tạo khách nên chưa có bước này",
+"Chuẩn hoá SĐT, email, số giấy tờ"
+],
+"D2-04:3": [
+"n",
+"Không thấy nút 'Báo trưởng nhóm' hay logic ẩn tên ở BE lẫn FE",
+"Nút mở hồ sơ / Báo trưởng nhóm theo quyền xem"
+],
+"D2-04:5": [
+"n",
+"Không có giới hạn số lần hay log báo trùng",
+"Giới hạn và log"
+],
+"D2-05:1": [
+"p",
+"{W}/pages/list/ListView.tsx:169-185; {W}/list/bulkEdit.ts — thanh chọn nhiều dòng: sửa hàng loạt, xuất, xoá",
+"Chưa có gắn tag, tạo task, chuyển khách hàng loạt riêng cho khách; chưa ghi timeline từng khách"
+],
+"D2-05:2": [
+"p",
+"{B}/methods/contact.py:514-523 (action_hand_over); {B}/handover.py:125-148 — chuyển một khách kèm việc dở",
+"Chỉ nhận một khách mỗi lần (ids[:1]); chưa chia đều; FE chưa thấy chỗ gọi action_hand_over"
+],
+"D2-05:3": [
+"n",
+"Chuyển giao chạy trong một yêu cầu, không enqueue việc nền",
+"Job nền, báo tiến độ, chạy lại không trùng"
+],
+"D2-05:5": [
+"p",
+"{B}/customer360/rights.py:70-72 — may_hand_over: trưởng nhóm, vận hành, quản lý sổ",
+"Mới có ở mức một khách, chưa có cổng quyền cho thao tác hàng loạt"
+],
+"D2-06:1": [
+"y",
+"{W}/pages/list/GroupedView.tsx; {B}/view_extensions.py:497-501 — nhóm theo lifecycle_state, owner_id",
+""
+],
+"D2-06:2": [
+"p",
+"{W}/view_type/kanban/KanbanView.tsx; framework-ui api/resources.ts:411; {B}/resources.py:1744 — kanban mới khai cho pipeline_case",
+"Chưa khai kanban cho khách theo giai đoạn; chưa xác nhận 20 thẻ đầu mỗi cột"
+],
+"D2-06:3": [
+"p",
+"{W}/view_type/kanban/core/drag.ts — kéo thẻ; {B}/resources.py:336-337 — lifecycle_confirmed_at",
+"Cả 8 luật bỏ qua khách đã xác nhận ({B}/lifecycle_rules.py:59), chưa có hạn; chưa nối kéo thẻ với lifecycle_confirmed_at; chưa hiện lịch sử trên hồ sơ; chờ quyết định giai đoạn/trạng thái chăm sóc"
+],
+"D2-06:4": [
+"n",
+"Chưa có trường này trong brokerage",
+"Trường trạng thái chăm sóc"
+],
+"D2-06:5": [
+"n",
+"{B}/lifecycle_rules.py:83,:142 — Ngủ đông mới xét khách đã từng giao dịch, quá 180 ngày và NAV dưới 20 triệu",
+"Luật cho khách chưa từng giao dịch"
+],
+"D2-07:1": [
+"y",
+"{T}/PersonSections.tsx:379; {T}/QuickFacts.tsx:214; {P}/AnalysisTab.tsx:1535-1556; {B}/sensitive.py:99 — khẩu vị, dịch vụ đang dùng, che theo quyền",
+""
+],
+"D2-07:2": [
+"p",
+"{P}/insightRules.ts:936-946; {B}/customer_book/header_summary.py:57 — gợi ý theo tiền nhàn rỗi",
+"Chưa có bộ lọc/gợi ý upsell theo 'còn sức mua' gắn khẩu vị rủi ro"
+],
+"D2-07:3": [
+"p",
+"{P}/insightRules.ts:707,:943; {P}/Highlights.tsx:298 — nhắc thiếu khẩu vị rủi ro",
+"Vẫn đưa gợi ý khi chưa có khẩu vị, chỉ ghi chú; chưa chặn hẳn"
+],
+"D2-08:1": [
+"n",
+"Đã tìm morning, digest trong brokerage, broker (nebula_alerts/engine/digest.py chỉ cho nhà đầu tư)",
+"Tóm tắt buổi sáng cho broker và công tắc bật/tắt"
+],
+"D2-08:2": [
+"n",
+"Chưa có nội dung nào; nguồn có thể lấy ở {B}/my_day.py:213",
+"Phụ thuộc việc chạy theo lịch của agent #3864"
+],
+"D3-01:1": [
+"p",
+"addons/broker/services/broker_assignment.py:25 (pick_broker theo tải, bỏ người tắt nhận); persona_resolver.py:30",
+"pick_broker mới dùng chọn người cho chat; chưa nối với khách mới; chưa có công tắc theo công ty; theo tải chứ không chia vòng"
+],
+"D3-01:2": [
+"p",
+"{B}/handover.py:11; {B}/audit.py:28 — bàn giao thủ công, ghi CUSTOMER_HANDED_OVER",
+"Chưa có chia tự động nên chưa ghi lịch sử chia"
+],
+"D3-02:1": [
+"p",
+"{B}/evaluators.py:765-769; {B}/customer_book/alerts.py:51 — ngưỡng cấu hình cho tín hiệu sụt NAV",
+"Chưa có tín hiệu biến động mạnh theo từng mã cho broker"
+],
+"D3-02:2": [
+"p",
+"addons/signal/services/signal_engine.py:262 — mỗi tín hiệu một dòng mỗi khách",
+"Chưa có tín hiệu theo mã để gom"
+],
+"D3-03:1": [
+"y",
+"{B}/privacy/data_subject_request.py:215; {B}/privacy/erasure.py:253; privacy/pack_export.py",
+"Chưa kiểm giao diện nút tra cứu"
+],
+"D3-03:2": [
+"y",
+"{B}/privacy/erasure.py:284 — DATA_SUBJECT_ERASED kèm request_id; forgetting.py",
+""
+]
 };
-const GLOSS=[
- ['Call margin (gọi ký quỹ)','Khi tỷ lệ ký quỹ tụt dưới ngưỡng, CTCK yêu cầu khách nộp thêm tiền hoặc bán bớt cổ phiếu.'],
- ['Tỷ lệ ký quỹ (Rtt)','Phần tài sản thật của khách so với tổng tài sản khi có vay. Càng thấp càng nguy hiểm.'],
- ['Force sell (bán giải chấp)','Khách không nộp kịp thì CTCK tự bán cổ phiếu của khách để thu nợ.'],
- ['NAV','Tổng giá trị tài sản ròng của khách: tiền + cổ phiếu − nợ vay.'],
- ['T+ / lướt T+','Cổ phiếu mua hôm nay khoảng 2,5 ngày sau mới về tài khoản. Lướt T+ là mua rồi bán ngay khi hàng về.'],
- ['Tiểu khoản','Một khách có thể có nhiều tài khoản con, ở một hoặc nhiều CTCK.'],
- ['CTCK','Công ty chứng khoán (VPS, SSI, TCBS...).'],
- ['Phím hàng','Broker khuyến nghị khách mua hoặc bán một mã.']
+const FROM_OLD={"T-01:1": "T-01:1", "T-01:2": "T-01:2", "T-01:3": "T-01:3", "T-01:4": "T-01:4", "T-02:5": "T-01:6", "T-02:1": "T-02:1", "T-02:2": "T-02:2", "T-02:3": "T-02:3", "T-02:4": "T-02:4", "T-02:6": "T-02:8", "T-02:7": "T-02:9", "T-03:1": "T-03:1", "T-03:2": "T-03:2", "T-03:3": "T-03:3", "T-03:4": "T-03:5", "D1-01:1": "D1-01:1", "D1-01:2": "D1-01:2", "D1-01:3": "D1-01:3", "D1-01:4": "D1-01:4", "D1-01:5": "D1-01:6", "D1-01:6": "D1-01:10", "D1-02:1": "D1-02:1", "D1-02:2": "D1-02:2", "D1-02:3": "D1-02:3", "D1-02:4": "D1-02:4", "D1-03:1": "D1-03:1", "D1-03:2": "D1-03:2", "D1-03:3": "D1-03:3", "D1-03:4": "D1-03:4", "D1-03:5": "D1-03:6", "D1-04:1": "D1-04:1", "D1-04:2": "D1-04:2", "D1-04:3": "D1-04:3", "D1-04:4": "D1-04:5", "D1-04:5": "D1-04:7", "D1-04:6": "D1-04:9", "D1-05:1": "D1-05:1", "D1-05:2": "D1-05:2", "D1-05:3": "D1-05:3", "D1-06:1": "D1-06:1", "D1-06:2": "D1-06:2", "D1-06:3": "D1-06:4", "D1-07:1": "D1-07:2", "D1-07:2": "D1-07:3", "D1-07:3": "D1-07:4", "D1-07:4": "D1-07:6", "D1-08:9": "D1-08:1", "D1-08:1": "D1-08:2", "D1-08:2": "D1-08:3", "D1-08:3": "D1-08:5", "D1-08:4": "D1-08:6", "D1-08:5": "D1-08:7", "D1-08:6": "D1-08:11", "D1-08:7": "D1-08:12", "D1-08:8": "D1-08:15", "D1-09:1": "D1-09:1", "D1-09:2": "D1-09:2", "D1-09:3": "D1-09:3", "D1-09:4": "D1-09:5", "D1-10:1": "D1-10:1", "D1-10:2": "D1-10:2", "D1-10:3": "D1-10:3", "D1-11:1": "D1-11:1", "D1-11:2": "D1-11:2", "D1-11:3": "D1-11:5", "D1-12:1": "D1-12:1", "D1-12:2": "D1-12:2", "D1-12:3": "D1-12:3", "D1-12:4": "D1-12:4", "G-01:3": "G-01:3", "D2-01:1": "D2-01:1", "D2-01:2": "D2-01:2", "D2-01:3": "D2-01:3", "D2-02:1": "D2-02:1", "D2-02:2": "D2-02:2", "D2-03:1": "D2-03:1", "D2-03:2": "D2-03:2", "D2-04:1": "D2-04:1", "D2-04:2": "D2-04:3", "D2-04:3": "D2-04:5", "D2-05:1": "D2-05:1", "D2-05:2": "D2-05:2", "D2-05:3": "D2-05:3", "D2-05:4": "D2-05:5", "D2-06:1": "D2-06:1", "D2-06:2": "D2-06:2", "D2-06:3": "D2-06:3", "D2-07:1": "D2-07:1", "D2-07:2": "D2-07:2", "D2-07:3": "D2-07:3", "D2-08:1": "D2-08:1", "D2-08:2": "D2-08:2", "D3-01:1": "D3-01:1", "D3-01:2": "D3-01:2", "D3-02:1": "D3-02:1", "D3-02:2": "D3-02:2", "D3-03:1": "D3-03:1", "D3-03:2": "D3-03:2", "G-01:1": "G-02:1", "G-01:2": "G-02:2", "G-01:4": "G-02:6", "G-01:5": "G-02:7"};
+const PFX={'{B}':'addons/brokerage','{P}':'packages/simplize-apps/brokerage/extend/customer/components','{T}':'packages/simplize-apps/customers/resource/customer/components/detail','{W}':'packages/simplize-workspace/src'};
+const exp=s=>s.replace(/\{[BPTW]\}/g,m=>PFX[m]);
+const PRDSTATUS={};
+STORIES.forEach(s=>s.steps.forEach((x,i)=>{const id=`${s.id}:${i+1}`,c=CODE[id];PRDSTATUS[id]=x[1];if(c)x[1]=c[0]}));
+const codeCell=(id,k)=>{const c=CODE[id];if(!c)return '<span class="dash">Không có đối chiếu code</span>';
+  const was=PRDSTATUS[id];return `<div class="ev">${esc(exp(c[1]))}</div>${c[2]?`<div class="ms">Còn thiếu: ${esc(exp(c[2]))}</div>`:''}${was!==c[0]?`<div class="pr">PRD ghi: ${LBL[was].toLowerCase()}</div>`:''}`};
+const LBL={y:'Đã có',p:'Một phần',n:'Mới',d:'Đã làm',s:'Bỏ qua'};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='plan-prd-v5-1712-done',OLD_KEY='plan-prd-v5-done';
+const LATER=[
+ {id:'R-01',stage:'s5',title:'Trưởng nhóm, vận hành, quản lý sổ',pain:'Nhận leo thang, xem khách cả nhóm, chuyển giao và chia khách',ids:["D1-08:12", "D1-08:13", "D1-08:18", "D1-09:7", "D2-04:4", "D2-05:1", "D2-05:2", "D2-05:3", "D2-05:4", "D2-05:5", "D2-05:6", "D2-05:7", "D3-01:1", "D3-01:2", "G-02:9"]},
+ {id:'R-02',stage:'s5',title:'Quản trị và tuân thủ CTCK',pain:'Cấu hình ngưỡng, quyền, che trường; log; xoá dữ liệu cá nhân',ids:["D1-08:4", "D1-09:5", "D1-09:6", "D1-10:3", "D1-11:1", "D1-11:2", "D1-11:3", "D1-11:4", "D1-11:5", "D1-12:4", "G-01:6", "D3-03:1", "D3-03:2", "T-02:9"]}
 ];
-const OWN={'US-04:2':['Thành',1],'US-05:5':['Thành',1],'US-07:1':['Thành',1],'US-07:4':['Thành',1],'US-08:2':['Thành',1],'US-08:3':['Thành',1],'US-05:1':['Thành',2],'US-05:2':['Thành',2],'US-06:2':['Thành',2],
-'US-02:2':['Hậu',1],'US-02:1':['Hậu',1],'US-01:1':['Hậu',1],'US-01:5':['Hậu',1],'US-02:3':['Hậu',2],'US-01:4':['Hậu',2],'US-03:1':['Hậu',2],'US-03:2':['Hậu',2],'US-03:3':['Hậu',2],'US-03:4':['Hậu',2]};
-const VL={c:'Cần làm',l:'Làm sau',b:'Xem lại'},KEY='rm-plan-done',LBL={y:'Đã có',d:'Đã làm',p:'Một phần',n:'Chưa có'};
-const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let done=new Set(),filter='';
-const steps=STORIES.flatMap(s=>s.steps.map((x,i)=>({story:s,id:`${s.id}:${i+1}`,code:x[1]})));
-const kOf=st=>st.code==='y'?'y':done.has(st.id)?'d':st.code;
-const tally=list=>{const t={y:0,p:0,n:0};list.forEach(st=>t[kOf(st)==='d'?'y':kOf(st)]++);return t};
-const bar=t=>{const n=t.y+t.p+t.n;return `<i class="y" style="width:${t.y/n*100}%"></i><i class="p" style="width:${t.p/n*100}%"></i>`};
-const pills=t=>['y','p','n'].map(k=>t[k]?`<span class="pill ${k}">${t[k]} ${LBL[k].toLowerCase()}</span>`:'').join('');
+const ROW={};STORIES.forEach(s=>s.steps.forEach((x,i)=>{ROW[`${s.id}:${i+1}`]={id:`${s.id}:${i+1}`,n:i+1,x,from:s}}));
+const later=new Set(LATER.flatMap(g=>g.ids));
+const GROUPS=[...STORIES.map(s=>({...s,rows:s.steps.map((x,i)=>ROW[`${s.id}:${i+1}`]).filter(r=>!later.has(r.id))})).filter(s=>s.rows.length),...LATER.map(g=>({...g,rows:g.ids.map(id=>ROW[id])}))];
+const STAGE_SHORT={s0:'Tiền đề',s1:'Đợt 1',s2:'Đợt 2',s3:'Đợt 3',s4:'Phát hành'};
+const SKIP_KEY='plan-prd-v5-1712-skip';
+let done=new Set(),skip={},editing='',filter='',owner='';
+const steps=GROUPS.flatMap(s=>s.rows.map(r=>({story:s,id:r.id,code:r.x[1],block:r.x[3],later:later.has(r.id)})));
+const main=steps.filter(x=>!x.later);
+const kOf=st=>skip[st.id]?'s':st.code==='y'?'y':done.has(st.id)?'d':st.code;
+const norm=k=>k==='d'?'y':k;
+const tally=list=>{const t={y:0,p:0,n:0,s:0};list.forEach(st=>t[norm(kOf(st))]++);return t};
+const bar=t=>{const n=t.y+t.p+t.n||1;return `<i class="y" style="width:${t.y/n*100}%"></i><i class="p" style="width:${t.p/n*100}%"></i>`};
+const pills=t=>['y','p','n','s'].map(k=>t[k]?`<span class="pill ${k}">${t[k]} ${LBL[k].toLowerCase()}</span>`:'').join('');
 
 document.getElementById('list').innerHTML=STAGES.map(g=>`<section class="stage ${g.id}" id="${g.id}">
   <header><h2>${g.name}</h2><p>${g.screen} · ${g.goal}</p><span class="cnt" data-g="${g.id}"></span></header>
-  ${STORIES.filter(s=>s.stage===g.id).map(s=>`<article class="card story" data-s="${s.id}">
-    <header><span class="id">${s.id}</span><div><h4>${esc(s.title)}</h4><div class="pain">Giải quyết: ${esc(s.pain)}</div></div>${s.fast?'<span class="tag">luồng nhanh</span>':''}<span class="pills"></span></header>
-    <table><thead><tr><th title="Đã làm"></th><th>#</th><th>Bước</th><th>Trạng thái</th><th>Code đang có</th><th>Còn thiếu</th><th>Đánh giá</th><th>Người làm</th></tr></thead><tbody>
-    ${s.steps.map(([t,k,has,miss,v,why],i)=>{const id=`${s.id}:${i+1}`;return `<tr data-id="${id}" data-v="${v||''}" data-o="${OWN[id]?OWN[id][0]:''}">
-      <td class="chk"><input type="checkbox" data-id="${id}" aria-label="Đã làm bước ${i+1} của ${s.id}"${k==='y'?' checked disabled title="Code đã có"':''}></td>
-      <td class="num">${i+1}</td><td class="step">${esc(t)}<div class="help"><b>Công dụng:</b> ${esc(HELP[s.id][i])}</div></td><td class="st"><span class="pill"></span></td>
-      <td class="has">${has?esc(has):'<span class="dash">—</span>'}</td><td class="miss">${miss?esc(miss):'<span class="dash">—</span>'}</td><td class="vd">${v?`<span class="pill ${v}v">${VL[v]}</span><div class="why">${esc(why)}</div>`:'<span class="dash">—</span>'}</td><td class="own">${OWN[id]?`<span class="pill own${OWN[id][0]==='Thành'?'t':'h'}">${OWN[id][0]}</span><div class="why">Đợt ${OWN[id][1]}${OWN[id][1]===1?' (cần làm)':' (làm sau)'}</div>`:'<span class="dash">—</span>'}</td></tr>`}).join('')}
+  <div class="gate">${g.gate}</div>
+  ${GROUPS.filter(s=>s.stage===g.id).map(s=>`<article class="card story ${g.id}" data-s="${s.id}">
+    <header><span class="id">${s.id}</span><div><h4>${esc(s.title)}</h4><div class="pain">Giải quyết: ${esc(s.pain)}</div></div><span class="pills"></span></header>
+    <table><thead><tr><th title="Đã làm"></th><th>#</th><th>Việc cần làm (theo tiêu chí chấp nhận)</th><th>Màn hình / người làm</th><th>Hiện trạng (theo code)</th><th>Code trên origin/dev (hoặc nhánh ghi rõ)</th><th>Phụ thuộc / điều kiện</th></tr></thead><tbody>
+    ${s.rows.map(({id,n,x:[t,k,dep,blk,at,rev],from})=>{const lt=later.has(id);return `<tr data-id="${id}" data-blk="${blk?1:''}">
+      <td class="chk"><input type="checkbox" data-id="${id}" aria-label="Đã làm việc ${n} của ${from.id}"${k==='y'?' checked disabled title="PRD ghi là đã có"':''}></td>
+      <td class="num">${n}</td><td class="step"><span class="tt">${esc(t)}</span><span class="at">${lt?`${from.id} ${esc(from.title)} · `:''}${at===RV?esc(at):`PRD: ${esc(at)}`}</span>${rev?`<span class="rv"><b>Review 17/12:</b> ${esc(rev)}</span>`:''}<div class="sk"></div></td><td class="own">${lt?`<span class="pill o0">Tạm để sau</span><span class="scr">PRD: ${STAGE_SHORT[from.stage]}</span>`:ownCell(id)}</td><td class="st"><span class="pill"></span><button type="button" class="skb" data-skip="${id}"></button></td><td class="code">${codeCell(id,k)}</td>
+      <td class="dep">${blk?'<span class="pill k blk">Chặn</span>':''}${dep?esc(dep):(blk?'':'<span class="dash">—</span>')}</td></tr>`}).join('')}
     </tbody></table></article>`).join('')}
 </section>`).join('');
 document.getElementById('stages').innerHTML=STAGES.map(g=>`<a class="card ${g.id}" href="#${g.id}"><h3>${g.name}</h3><p>${g.screen}</p><div class="bar sm" data-bar="${g.id}"></div><div class="cnt" data-sc="${g.id}"></div></a>`).join('');
 
+function drawSkip(tr,id){
+  const btn=tr.querySelector('.skb'),box=tr.querySelector('.sk'),on=!!skip[id],ed=editing===id;
+  btn.textContent=on?'Khôi phục':'Bỏ qua';btn.hidden=ed;
+  btn.setAttribute('aria-label',`${btn.textContent} việc ${id}`);
+  if(ed){if(!box.querySelector('form'))box.innerHTML=`<form class="skf" data-skf="${id}"><input required maxlength="300" aria-label="Lý do bỏ qua việc ${id}" placeholder="Lý do bỏ qua, ví dụ: không đúng ý PRD" value="${esc(skip[id]||'')}"><button class="ok">Lưu</button><button type="button" data-cancel>Huỷ</button></form>`;return}
+  box.innerHTML=on?`<div class="why"><b>Lý do bỏ qua:</b> ${esc(skip[id])} <button type="button" data-edit="${id}" style="font-size:12.5px;padding:1px 8px;margin-left:4px">Sửa</button></div>`:'';
+}
+function save(){localStorage.setItem(KEY,JSON.stringify([...done].sort()));localStorage.setItem(SKIP_KEY,JSON.stringify(skip));update()}
+function edit(id){editing=id;update();if(id)document.querySelector(`[data-skf="${id}"] input`).focus()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.edit)edit(b.dataset.edit);
+  else if('cancel' in b.dataset)edit('');
+  else if(b.dataset.skip){const id=b.dataset.skip;if(skip[id]){delete skip[id];save()}else edit(id)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&editing)edit('')});
+document.addEventListener('submit',e=>{const id=e.target.dataset.skf;if(!id)return;e.preventDefault();
+  const i=e.target.querySelector('input'),v=i.value.trim();if(!v){i.value='';i.reportValidity();return}
+  skip[id]=v;editing='';save()});
 function update(){
   document.querySelectorAll('tr[data-id]').forEach(tr=>{const st=steps.find(x=>x.id===tr.dataset.id),k=kOf(st);
-    const hit=filter.startsWith('o:')?tr.dataset.o===filter.slice(2):filter.startsWith('v:')?tr.dataset.v===filter.slice(2):(k==='d'?'y':k)===filter;tr.className=(k==='d'?'d ':'')+(filter&&hit?'hit':'');tr.dataset.k=k==='d'?'y':k;
+    const sOk=(!st.later||filter==='s')&&(!filter||(filter==='k'?(tr.dataset.blk==='1'&&!['d','y','s'].includes(k)):norm(k)===filter));
+    const oOk=!owner||ownOf(st.id)===owner;
+    tr.className=(k==='d'||k==='s'?k+' ':'')+((filter||owner)&&sOk&&oOk?'hit':'');
     const p=tr.querySelector('.st .pill');p.className='pill '+k;p.textContent=LBL[k];
-    const box=tr.querySelector('input');if(!box.disabled)box.checked=done.has(st.id)});
+    const box=tr.querySelector('input');if(!box.disabled)box.checked=done.has(st.id);
+    drawSkip(tr,st.id)});
   document.querySelectorAll('.story').forEach(a=>{const t=tally(steps.filter(x=>x.story.id===a.dataset.s));
-    a.querySelector('.pills').innerHTML=pills(t);a.classList.toggle('none',!!filter&&!a.querySelector('tr.hit'))});
+    a.querySelector('.pills').innerHTML=pills(t);a.classList.toggle('none',!!(filter||owner)&&!a.querySelector('tr.hit'))});
   STAGES.forEach(g=>{const t=tally(steps.filter(x=>x.story.stage===g.id)),n=t.y+t.p+t.n;
-    document.querySelector(`[data-g="${g.id}"]`).textContent=`${t.y}/${n} đã có · ${t.p} một phần · ${t.n} chưa có`;
-    document.querySelector(`[data-sc="${g.id}"]`).textContent=`${t.y}/${n} có · ${t.p} một phần · ${t.n} chưa`;
+    document.querySelector(`[data-g="${g.id}"]`).textContent=`${t.y}/${n} đã có · ${t.p} một phần · ${t.n} mới${t.s?` · ${t.s} bỏ qua`:''}`;
+    document.querySelector(`[data-sc="${g.id}"]`).textContent=`${t.y}/${n} có · ${t.p} một phần · ${t.n} mới${t.s?` · ${t.s} bỏ qua`:''}`;
     document.querySelector(`[data-bar="${g.id}"]`).innerHTML=bar(t);
-    document.getElementById(g.id).classList.toggle('none',!!filter&&!document.querySelector(`#${g.id} tr.hit`))});
-  const t=tally(steps);
-  [['ot','Thành'],['oh','Hậu']].forEach(([i,n])=>document.getElementById(i).textContent=document.querySelectorAll(`tr[data-o="${n}"]`).length);
-  ['c','l','b'].forEach(v=>document.getElementById('v'+v).textContent=document.querySelectorAll(`tr[data-v="${v}"]`).length);
+    document.getElementById(g.id).classList.toggle('none',!!(filter||owner)&&!document.querySelector(`#${g.id} tr.hit`))});
+  const t=tally(main),n=t.y+t.p+t.n;
+  const open=main.filter(x=>x.block&&!['y','d','s'].includes(kOf(x))).length;
+  document.getElementById('nums').innerHTML=`<div class="y"><b>${t.y}</b><span>đã có / đã làm</span></div><div class="p"><b>${t.p}</b><span>một phần</span></div><div class="n"><b>${t.n}</b><span>mới</span></div><div class="k"><b>${open}</b><span>đang bị chặn</span></div><div><b>${n}</b><span>việc của broker</span></div>`;
+  document.getElementById('allbar').innerHTML=bar(t);
+  document.getElementById('kc').textContent=open;
+  document.getElementById('sc').textContent=steps.filter(x=>skip[x.id]).length;
+  const OC=[['Hậu','Danh sách, Hôm nay, quyền, tách dữ liệu','o'],['Thành','Chi tiết 360, cảnh báo ký quỹ, che và log, đo lường','o2'],['-','Mốc, nghiệm thu, phát hành (cả nhóm, chưa phân công)','o0']];
+  document.getElementById('ownCards').innerHTML=OC.map(([o,sc,c])=>{const l=main.filter(x=>ownOf(x.id)===o),tt=tally(l),nn=tt.y+tt.p+tt.n;
+    return `<div class="card"><h3>${o==='-'?'Chưa phân công':o}</h3><p>${sc}</p><div class="bar sm">${bar(tt)}</div><div class="cnt" style="margin-top:6px;font-size:13px;color:var(--mute)">${nn} việc · ${tt.y} có · ${tt.p} một phần · ${tt.n} mới${tt.s?` · ${tt.s} bỏ qua`:''}</div></div>`}).join('');
 }
 
 document.addEventListener('change',e=>{const id=e.target.dataset?.id;if(!id)return;
-  e.target.checked?done.add(id):done.delete(id);localStorage.setItem(KEY,JSON.stringify([...done].sort()));update()});
+  e.target.checked?done.add(id):done.delete(id);save()});
 document.querySelectorAll('.tools button[data-f]').forEach(b=>b.onclick=()=>{
   filter=b.dataset.f;document.querySelectorAll('.tools button[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  filter?document.body.dataset.show=filter:delete document.body.dataset.show;update()});
-document.getElementById('copy').onclick=async e=>{const txt=JSON.stringify([...done].sort(),null,1);
+  sync();update()});
+document.querySelectorAll('.tools button[data-o]').forEach(b=>b.onclick=()=>{
+  owner=b.dataset.o;document.querySelectorAll('.tools button[data-o]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  sync();update()});
+function sync(){(filter||owner)?document.body.dataset.show='1':delete document.body.dataset.show}
+document.getElementById('copy').onclick=async e=>{const txt=JSON.stringify({done:[...done].sort(),skip},null,1);
   try{await navigator.clipboard.writeText(txt);e.target.textContent='Đã copy, dán vào done.json'}catch{prompt('Copy nội dung này vào done.json:',txt)}
   setTimeout(()=>e.target.textContent='Copy trạng thái',2500)};
-document.getElementById('reset').onclick=()=>{if(confirm('Bỏ tick trên trình duyệt này và dùng lại bản trên repo (done.json)?')){localStorage.removeItem(KEY);load()}};
+document.getElementById('reset').onclick=()=>{if(confirm('Bỏ tick và lý do bỏ qua trên trình duyệt này và dùng lại bản trên repo (done.json)?')){localStorage.removeItem(KEY);localStorage.removeItem(SKIP_KEY);editing='';load()}};
 async function load(){
-  const local=localStorage.getItem(KEY);let list=[];
-  if(local)list=JSON.parse(local);else try{const r=await fetch('done.json',{cache:'no-store'});if(r.ok)list=await r.json()}catch{}
-  done=new Set(list);update()}
-document.getElementById('gloss').innerHTML=GLOSS.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('');
-document.getElementById('showHelp').onchange=e=>document.body.classList.toggle('nohelp',!e.target.checked);
+  if(!localStorage.getItem(KEY)&&localStorage.getItem(OLD_KEY))localStorage.setItem(KEY,JSON.stringify(JSON.parse(localStorage.getItem(OLD_KEY)).map(x=>FROM_OLD[x]).filter(Boolean)));
+  const local=localStorage.getItem(KEY);let d=[];
+  if(local)d={done:JSON.parse(local),skip:JSON.parse(localStorage.getItem(SKIP_KEY)||'{}')};else try{const r=await fetch('done.json',{cache:'no-store'});if(r.ok)d=await r.json()}catch{}
+  if(Array.isArray(d))d={done:d};
+  done=new Set(d.done||[]);skip=d.skip||{};update()}
 load();
 </script>
 </body>
