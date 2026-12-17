@@ -41,6 +41,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #3b57c9;outline-offse
 .stages p{margin:2px 0 8px;font-size:13px;color:var(--mute)}
 .stages .cnt{margin-top:6px;font-size:13px;color:var(--mute)}
 
+.pill.ownt{background:#e0ecff;color:#1d4ed8}.pill.ownh{background:#fde7f3;color:#be185d}
 .tools{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;margin-top:22px;padding:10px 0;background:#fafbfcee;backdrop-filter:blur(4px)}
 .tools .lbl{color:var(--mute);margin-right:4px}
 .tools button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -246,6 +247,8 @@ const GLOSS=[
  ['CTCK','Công ty chứng khoán (VPS, SSI, TCBS...).'],
  ['Phím hàng','Broker khuyến nghị khách mua hoặc bán một mã.']
 ];
+const OWN={'US-04:2':['Thành',1],'US-05:5':['Thành',1],'US-07:1':['Thành',1],'US-07:4':['Thành',1],'US-08:2':['Thành',1],'US-08:3':['Thành',1],'US-05:1':['Thành',2],'US-05:2':['Thành',2],'US-06:2':['Thành',2],
+'US-02:2':['Hậu',1],'US-02:1':['Hậu',1],'US-01:1':['Hậu',1],'US-01:5':['Hậu',1],'US-02:3':['Hậu',2],'US-01:4':['Hậu',2],'US-03:1':['Hậu',2],'US-03:2':['Hậu',2],'US-03:3':['Hậu',2],'US-03:4':['Hậu',2]};
 const VL={c:'Cần làm',l:'Làm sau',b:'Xem lại'},KEY='rm-plan-done',LBL={y:'Đã có',d:'Đã làm',p:'Một phần',n:'Chưa có'};
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let done=new Set(),filter='';
@@ -259,11 +262,11 @@ document.getElementById('list').innerHTML=STAGES.map(g=>`<section class="stage $
   <header><h2>${g.name}</h2><p>${g.screen} · ${g.goal}</p><span class="cnt" data-g="${g.id}"></span></header>
   ${STORIES.filter(s=>s.stage===g.id).map(s=>`<article class="card story" data-s="${s.id}">
     <header><span class="id">${s.id}</span><div><h4>${esc(s.title)}</h4><div class="pain">Giải quyết: ${esc(s.pain)}</div></div>${s.fast?'<span class="tag">luồng nhanh</span>':''}<span class="pills"></span></header>
-    <table><thead><tr><th title="Đã làm"></th><th>#</th><th>Bước</th><th>Trạng thái</th><th>Code đang có</th><th>Còn thiếu</th><th>Đánh giá</th></tr></thead><tbody>
+    <table><thead><tr><th title="Đã làm"></th><th>#</th><th>Bước</th><th>Trạng thái</th><th>Code đang có</th><th>Còn thiếu</th><th>Đánh giá</th><th>Người làm</th></tr></thead><tbody>
     ${s.steps.map(([t,k,has,miss,v,why],i)=>{const id=`${s.id}:${i+1}`;return `<tr data-id="${id}" data-v="${v||''}">
       <td class="chk"><input type="checkbox" data-id="${id}" aria-label="Đã làm bước ${i+1} của ${s.id}"${k==='y'?' checked disabled title="Code đã có"':''}></td>
       <td class="num">${i+1}</td><td class="step">${esc(t)}<div class="help"><b>Công dụng:</b> ${esc(HELP[s.id][i])}</div></td><td class="st"><span class="pill"></span></td>
-      <td class="has">${has?esc(has):'<span class="dash">—</span>'}</td><td class="miss">${miss?esc(miss):'<span class="dash">—</span>'}</td><td class="vd">${v?`<span class="pill ${v}v">${VL[v]}</span><div class="why">${esc(why)}</div>`:'<span class="dash">—</span>'}</td></tr>`}).join('')}
+      <td class="has">${has?esc(has):'<span class="dash">—</span>'}</td><td class="miss">${miss?esc(miss):'<span class="dash">—</span>'}</td><td class="vd">${v?`<span class="pill ${v}v">${VL[v]}</span><div class="why">${esc(why)}</div>`:'<span class="dash">—</span>'}</td><td class="own">${OWN[id]?`<span class="pill own${OWN[id][0]==='Thành'?'t':'h'}">${OWN[id][0]}</span><div class="why">Đợt ${OWN[id][1]}${OWN[id][1]===1?' (cần làm)':' (làm sau)'}</div>`:'<span class="dash">—</span>'}</td></tr>`}).join('')}
     </tbody></table></article>`).join('')}
 </section>`).join('');
 document.getElementById('stages').innerHTML=STAGES.map(g=>`<a class="card ${g.id}" href="#${g.id}"><h3>${g.name}</h3><p>${g.screen}</p><div class="bar sm" data-bar="${g.id}"></div><div class="cnt" data-sc="${g.id}"></div></a>`).join('');
