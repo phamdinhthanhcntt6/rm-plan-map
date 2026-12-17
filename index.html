@@ -123,7 +123,7 @@ footer{margin-top:28px;color:var(--mute);font-size:13px}
     <p><b>Đánh dấu đã làm:</b> tick ô đầu dòng. Tick và lý do bỏ qua lưu trên trình duyệt này.</p>
     <p><b>Việc sai hoặc không cần:</b> bấm "Bỏ qua" và ghi lý do. Việc đó không tính vào tiến độ, khôi phục lúc nào cũng được.</p>
     <p>Muốn mọi người cùng thấy: copy trạng thái rồi dán vào <code>done.json</code> cạnh file này.</p>
-    <p><b>Hiện trạng</b> đối chiếu <code>origin/dev</code> ngày 17/12/2026 (BE <code>8005144065</code>, FE <code>91a7ab153d</code>) bằng đọc code, chưa chạy thử trên giao diện. Phần ghi "MR" nằm ở BE #4098 và FE #2602, chưa merge; các việc này đã xem trên app local.</p>
+    <p><b>Hiện trạng</b> đối chiếu <code>origin/dev</code> ngày 17/12/2026 (BE <code>8005144065</code>, FE <code>91a7ab153d</code>) bằng đọc code, chưa chạy thử trên giao diện. Phần ghi "MR" nằm ở BE #4098 và FE #2602 (đã merge) và, riêng D1-04 bước 4 và 8, ở <a href="https://github.com/simplize-vn/simplize_rm_platform/pull/4109/changes">BE #4109</a> và <a href="https://github.com/simplize-frontend/simplize-tenant-portal/pull/2610/changes">FE #2610</a> (chưa merge); các việc này đã xem trên app local.</p>
     <div class="btns"><button type="button" id="copy">Copy trạng thái</button><button type="button" id="reset">Dùng bản trên repo</button></div>
   </div>
 </div>
@@ -511,9 +511,9 @@ const CODE={
 ""
 ],
 "D1-04:4": [
-"n",
-"Đầu trang 360 và danh sách cộng các số đang có, không báo tiểu khoản nào thiếu",
-"Nhãn \"chưa đủ\" và tên tiểu khoản thiếu"
+"y",
+"MR FE #2610: {P}/AccountStrip.tsx:891,:1138 — dòng \"Chưa đủ: thiếu …\" dưới Tài sản ròng, theo từng tiểu khoản chưa từng đồng bộ; {P}/CustomerListCells.tsx:218 và {P}/../list.ts:85 — ô NAV trên danh sách",
+"Danh sách chỉ báo khi cả CTCK chưa đồng bộ lần nào (cột CTCK gộp theo công ty); cách cộng gộp NAV vẫn là đề xuất cần chốt"
 ],
 "D1-04:5": [
 "y",
@@ -531,9 +531,9 @@ const CODE={
 "Ngưỡng hiện 15 phút (tiền), 1 ngày (danh mục), không phải 60 phút như PRD; nhãn số liệu cũ chưa nằm cạnh từng số"
 ],
 "D1-04:8": [
-"p",
-"{B}/customer_list_accounts.py:261 — BE biết nguồn ngưỡng",
-"Trang 360 chưa hiện nguồn ngưỡng"
+"y",
+"{B}/customer_list_accounts.py:261 — BE biết nguồn ngưỡng; MR BE #4109: {B}/customer_book/panel.py:233,:306 — call_source, {B}/customer_page.py:207; MR FE #2610: {P}/AccountStrip.tsx:308,:1019 — dòng nguồn mức gọi dưới nhãn",
+""
 ],
 "D1-04:9": [
 "p",
