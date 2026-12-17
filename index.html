@@ -124,6 +124,9 @@ footer{margin-top:28px;color:var(--mute);font-size:13px}
   <button type="button" data-f="v:c">Cần làm <b id="vc"></b></button>
   <button type="button" data-f="v:l">Làm sau <b id="vl"></b></button>
   <button type="button" data-f="v:b">Xem lại <b id="vb"></b></button>
+  <span class="lbl" style="margin-left:16px">Người làm:</span>
+  <button type="button" data-f="o:Thành">Thành <b id="ot"></b></button>
+  <button type="button" data-f="o:Hậu">Hậu <b id="oh"></b></button>
   <label class="tg"><input type="checkbox" id="showHelp" checked> Hiện giải thích công dụng</label>
 </div>
 
@@ -263,7 +266,7 @@ document.getElementById('list').innerHTML=STAGES.map(g=>`<section class="stage $
   ${STORIES.filter(s=>s.stage===g.id).map(s=>`<article class="card story" data-s="${s.id}">
     <header><span class="id">${s.id}</span><div><h4>${esc(s.title)}</h4><div class="pain">Giải quyết: ${esc(s.pain)}</div></div>${s.fast?'<span class="tag">luồng nhanh</span>':''}<span class="pills"></span></header>
     <table><thead><tr><th title="Đã làm"></th><th>#</th><th>Bước</th><th>Trạng thái</th><th>Code đang có</th><th>Còn thiếu</th><th>Đánh giá</th><th>Người làm</th></tr></thead><tbody>
-    ${s.steps.map(([t,k,has,miss,v,why],i)=>{const id=`${s.id}:${i+1}`;return `<tr data-id="${id}" data-v="${v||''}">
+    ${s.steps.map(([t,k,has,miss,v,why],i)=>{const id=`${s.id}:${i+1}`;return `<tr data-id="${id}" data-v="${v||''}" data-o="${OWN[id]?OWN[id][0]:''}">
       <td class="chk"><input type="checkbox" data-id="${id}" aria-label="Đã làm bước ${i+1} của ${s.id}"${k==='y'?' checked disabled title="Code đã có"':''}></td>
       <td class="num">${i+1}</td><td class="step">${esc(t)}<div class="help"><b>Công dụng:</b> ${esc(HELP[s.id][i])}</div></td><td class="st"><span class="pill"></span></td>
       <td class="has">${has?esc(has):'<span class="dash">—</span>'}</td><td class="miss">${miss?esc(miss):'<span class="dash">—</span>'}</td><td class="vd">${v?`<span class="pill ${v}v">${VL[v]}</span><div class="why">${esc(why)}</div>`:'<span class="dash">—</span>'}</td><td class="own">${OWN[id]?`<span class="pill own${OWN[id][0]==='Thành'?'t':'h'}">${OWN[id][0]}</span><div class="why">Đợt ${OWN[id][1]}${OWN[id][1]===1?' (cần làm)':' (làm sau)'}</div>`:'<span class="dash">—</span>'}</td></tr>`}).join('')}
@@ -273,7 +276,7 @@ document.getElementById('stages').innerHTML=STAGES.map(g=>`<a class="card ${g.id
 
 function update(){
   document.querySelectorAll('tr[data-id]').forEach(tr=>{const st=steps.find(x=>x.id===tr.dataset.id),k=kOf(st);
-    const hit=filter.startsWith('v:')?tr.dataset.v===filter.slice(2):(k==='d'?'y':k)===filter;tr.className=(k==='d'?'d ':'')+(filter&&hit?'hit':'');tr.dataset.k=k==='d'?'y':k;
+    const hit=filter.startsWith('o:')?tr.dataset.o===filter.slice(2):filter.startsWith('v:')?tr.dataset.v===filter.slice(2):(k==='d'?'y':k)===filter;tr.className=(k==='d'?'d ':'')+(filter&&hit?'hit':'');tr.dataset.k=k==='d'?'y':k;
     const p=tr.querySelector('.st .pill');p.className='pill '+k;p.textContent=LBL[k];
     const box=tr.querySelector('input');if(!box.disabled)box.checked=done.has(st.id)});
   document.querySelectorAll('.story').forEach(a=>{const t=tally(steps.filter(x=>x.story.id===a.dataset.s));
@@ -284,6 +287,7 @@ function update(){
     document.querySelector(`[data-bar="${g.id}"]`).innerHTML=bar(t);
     document.getElementById(g.id).classList.toggle('none',!!filter&&!document.querySelector(`#${g.id} tr.hit`))});
   const t=tally(steps);
+  [['ot','Thành'],['oh','Hậu']].forEach(([i,n])=>document.getElementById(i).textContent=document.querySelectorAll(`tr[data-o="${n}"]`).length);
   ['c','l','b'].forEach(v=>document.getElementById('v'+v).textContent=document.querySelectorAll(`tr[data-v="${v}"]`).length);
 }
 
